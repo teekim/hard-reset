@@ -298,5 +298,21 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     L.click(g); check('library group opens on tap', g.nextElementSibling.hidden === false && g.nextElementSibling.querySelectorAll('.row.lib').length > 0);
     check('no script errors', L.errs.length === 0, L.errs.join(' | '));
   }
+  console.log('\nplayer v11');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
+    const Q = boot({ now: [2026, 11, 28, 20], seed }); await sleep(1500);
+    Q.click(Q.d.getElementById('startCta')); await sleep(300);
+    const segs = Q.d.querySelectorAll('.pl-segs i').length, pips = Q.d.querySelectorAll('#work .pip').length;
+    check('one segment per set in the session', segs > 0 && segs === pips, segs + ' vs ' + pips);
+    check('clock shows elapsed m:ss', /^\d+:\d\d$/.test(Q.d.getElementById('plClock').textContent), Q.d.getElementById('plClock').textContent);
+    check('up-next names the second exercise', Q.d.querySelector('#plUp .t').textContent.length > 0 && Q.d.querySelector('#plUp .k').textContent === 'Up next');
+    Q.click(Q.d.getElementById('plUp')); await sleep(100);
+    const rows = Q.d.querySelectorAll('#plQueue .pq-row');
+    check('queue lists every exercise, first is current', rows.length === Q.d.querySelectorAll('#work .row.ex').length && rows[0].classList.contains('cur'), String(rows.length));
+    Q.click(rows[2]); await sleep(100);
+    check('tapping a queue row jumps there and closes the sheet', !Q.d.getElementById('plQueue') && /^3 /.test(Q.d.querySelector('.pl-count').textContent), Q.d.querySelector('.pl-count').textContent);
+    check('no script errors', Q.errs.length === 0, Q.errs.join(' | '));
+  }
   done();
 })();

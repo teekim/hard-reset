@@ -726,3 +726,50 @@ button.lib-g:focus-visible{outline:2px solid var(--bone);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.jr-seg i,.tm-more .chev,button.lib-g .chev{transition:none}}
 #timer:not(.open) #tmReset{display:none}
 body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+
+/* ---- v11: player — set segments, live clock, up-next card, session queue ---- */
+.pl-top{position:relative}
+.pl-segs{display:flex;gap:6px;margin:2px 16px 0}
+.pl-segs .sg{display:flex;gap:2px;min-width:0}
+.pl-segs i{flex:1;height:4px;border-radius:999px;background:var(--panel-2)}
+.pl-segs .sg.cur i{background:#33485A}
+.pl-segs i.on,.pl-segs .sg.cur i.on{background:var(--accent)}
+.pl-clock{font-size:15px;color:var(--bone);min-width:52px;text-align:right}
+
+.pl-up{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);color:var(--bone);text-align:left;cursor:pointer;font-family:inherit}
+.pl-up .picto,.pq-row .picto{flex:none}
+.pl-up .hd,.pq-row .hd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pl-up .k{font-size:11px;color:var(--muted)}
+.pl-up .t,.pq-row .t{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-up .s,.pq-row .s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-up .q{flex:none;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.pl-up:focus-visible,.pq-row:focus-visible,.pq-x:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.pl-flag{flex:none;width:44px;height:44px;border-radius:var(--r-sm);background:var(--panel-2);position:relative}
+.pl-flag::after{content:"";position:absolute;left:14px;top:13px;width:14px;height:8px;border-left:3px solid var(--done);border-bottom:3px solid var(--done);transform:rotate(-45deg)}
+
+#plQueue{position:absolute;inset:0;z-index:5;background:rgba(4,9,13,.72);display:flex;align-items:flex-end}
+.pq-sheet{width:100%;max-height:82%;display:flex;flex-direction:column;background:#101C26;border-radius:18px 18px 0 0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);animation:pqUp .22s ease}
+@keyframes pqUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.pq-grab{width:44px;height:4px;border-radius:999px;background:var(--line);margin:10px auto 2px}
+.pq-h{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px}
+.pq-h h3{margin:0;font-size:22px}
+.pq-x{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.pq-list{overflow:auto;padding:0 10px 12px}
+.pq-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;background:none;border:0;border-radius:var(--r-sm);color:var(--bone);text-align:left;cursor:pointer;font-family:inherit}
+.pq-row.cur{background:var(--panel-2);box-shadow:inset 3px 0 0 var(--mg)}
+.pq-row.fin .t{color:var(--muted)}
+.pq-row .n{flex:none;font-size:13px;color:var(--muted)}
+.pq-row.fin .n{color:var(--done)}
+@media (prefers-reduced-motion:reduce){.pq-sheet{animation:none}}
+/* up-next stays one slim line so the weight and reps inputs keep their room */
+.pl-up{padding:6px 10px;margin-bottom:8px;gap:10px}
+.pl-up .picto{width:30px;height:30px}
+.pl-up .hd{flex-direction:row;align-items:baseline;gap:8px}
+.pl-up .k{flex:none;font-size:12px}
+.pl-up .t{font-size:14px}
+.pl-up .s{display:none}
+.pl-up .q{padding:4px 9px}
+.pl-flag{width:30px;height:30px}
+.pl-flag::after{left:8px;top:8px;width:11px;height:6px}
+.pl-body{padding-top:14px}
+.pl-segs i{background:#22323F}.pl-segs .sg.cur i{background:#4A6377}
