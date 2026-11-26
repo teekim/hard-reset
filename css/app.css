@@ -773,3 +773,13 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .pl-flag::after{left:8px;top:8px;width:11px;height:6px}
 .pl-body{padding-top:14px}
 .pl-segs i{background:#22323F}.pl-segs .sg.cur i{background:#4A6377}
+
+/* ---- v13: owner photos in the player and library ---- */
+.pl-hero{display:flex;justify-content:center;margin:4px 0 6px}
+.pl-hero .pic.big{display:none}
+.pl-hero.nophoto .pic.big{display:block}
+.pl-photo{height:min(34vh,260px);aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:1px solid var(--line-soft);background:var(--panel);cursor:zoom-in;display:block}
+.lib-photo{width:100%;max-width:320px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:1px solid var(--line-soft);background:var(--panel);display:block;margin:10px 0 4px}
+#photoBox{position:fixed;inset:0;z-index:120;background:rgba(4,9,13,.94);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));cursor:zoom-out}
+#photoBox img{max-width:100%;max-height:100%;border-radius:var(--r)}
+#photoBox button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:#101C26;color:var(--bone);font-size:16px;cursor:pointer}

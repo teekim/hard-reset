@@ -322,5 +322,17 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('accessory rests 60 s', f('Leg extension') === 60 && f('Standing calf raise') === 60);
     check('abs rest 30 s', f('Ab wheel rollout') === 30 && f('Hanging leg raise') === 30 && f('Plank') === 30);
   }
+  console.log('\nphotos');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
+    const H = boot({ now: [2026, 11, 28, 20], seed }); await sleep(1500);          // Saturday → Legs, back squat first
+    H.click(H.d.getElementById('startCta')); await sleep(300);
+    const im = H.d.querySelector('#player .pl-photo');
+    check('player shows the photo for back squat', !!im && /2bea40c7/.test(im.getAttribute('src')), im && im.getAttribute('src'));
+    check('pictogram stays underneath as fallback', !!H.d.querySelector('#player .pl-hero .pic.big'));
+    H.click(H.d.getElementById('plNext')); await sleep(100);
+    check('exercise without a photo shows the pictogram only', !H.d.querySelector('#player .pl-photo') && !!H.d.querySelector('#player .pic.big'));
+    check('no script errors', H.errs.length === 0, H.errs.join(' | '));
+  }
   done();
 })();

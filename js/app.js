@@ -1911,7 +1911,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 12 · 27 Nov 2026';
+  ver.textContent='Version 13 · 27 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2107,6 +2107,26 @@ function openQueue(ex,r,ph){
   q.querySelectorAll('.pq-row').forEach(b=>{ b.onclick=()=>{ pIdx=+b.dataset.i; renderPlayer(); }; });
   const c=q.querySelector('.pq-row.cur'); if(c&&c.scrollIntoView) c.scrollIntoView({block:'center'});
 }
+/* Owner's own generated photos, by exercise. Motivation only — the pictogram and the cue stay the form reference.
+   Hosted off-site for now; if one fails to load the pictogram shows instead. */
+const PHOTO_BASE='https://d8j0ntlcm91z4.cloudfront.net/user_3Bj7Y96YEAFFlDeCbU2PhJxfSlW/';
+const PHOTO={
+  'Barbell bench press':'hf_20261126_170943_e64b8a33-4f6d-4591-a05a-c863921cf162.png',
+  'Pull-up or lat pulldown':'hf_20261126_170942_011c750b-3da5-433e-ab57-d57ad26ee4fd.png',
+  'Back squat':'hf_20261126_170941_2bea40c7-92f7-4673-977c-f5f5300aad69.png'
+};
+const photoUrl = name => PHOTO[name] ? PHOTO_BASE+PHOTO[name] : '';
+/* photo if there is one, pictogram underneath as the fallback */
+function hero(name){
+  const u=photoUrl(name);
+  if(!u) return picto(name,'big');
+  return `<div class="pl-hero"><img class="pl-photo" src="${u}" alt="${t(name)}" decoding="async" onerror="this.parentNode.classList.add('nophoto');this.remove()">${picto(name,'big')}</div>`;
+}
+function openPhoto(u,alt){
+  const o=document.createElement('div'); o.id='photoBox'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',alt);
+  o.innerHTML=`<img src="${u}" alt="${alt}"><button aria-label="${t('Close')}">✕</button>`;
+  o.onclick=()=>o.remove(); document.body.appendChild(o);
+}
 function closeQueue(){ const q=$('plQueue'); if(q) q.remove(); }
 function closePlayer(){ clearInterval(plClockT); playerOpen=false; document.body.classList.remove('player-open'); const p=$('player'); if(p) p.hidden=true; }
 function renderPlayer(){
@@ -2135,7 +2155,7 @@ function renderPlayer(){
     <div class="pl-segs" aria-hidden="true">${ex.map((x,xi)=>{ const ss=r.sets[xi]||[]; return '<span class="sg'+(xi===n?' cur':'')+'" style="flex:'+x.s+'">'+Array.from({length:x.s},(_,q)=>'<i class="'+(ss[q]?'on':'')+'"></i>').join('')+'</span>'; }).join('')}</div>
     <div class="pl-body">
       <div class="pl-count">${pIdx+1} ${t('of')} ${ex.length}</div>
-      ${picto(e.n,'big')}
+      ${hero(e.n)}
       <h2 class="disp pl-name">${t(e.n)}</h2>
       <div class="muscles" style="--mg:${MCOL[e.g]||MCOL.cond}">${e.m.map((m,mi)=>'<span class="mus'+(mi===0?' p':'')+'">'+t(m)+'</span>').join('')}</div>
       <div class="pl-target disp">${e.s} × ${t(e.r[ph])}</div>
@@ -2165,6 +2185,7 @@ function renderPlayer(){
     </div>`;
   $('plClose').onclick=closePlayer;
   $('plUp').onclick=()=>openQueue(ex,r,ph);
+  { const im=p.querySelector('.pl-photo'); if(im) im.onclick=()=>openPhoto(im.src,im.alt); }
   clearInterval(plClockT);
   if(running) plClockT=setInterval(()=>{ const c=$('plClock'); if(!playerOpen||!c){ clearInterval(plClockT); return; } c.textContent=plElapsed(g); },1000);
   $('plPrev').onclick=()=>{ pIdx--; renderPlayer(); };
@@ -2491,7 +2512,7 @@ function renderLibrary(){
       el.innerHTML=`<button class="exhead" aria-expanded="${!!libOpen[e.n]}">${picto(e.n,'row')}
           <span class="hd"><span class="t">${t(e.n)}</span><span class="s">${e.m.map(t).join(' · ')}${sess.length?' · '+sess.join(', '):''}</span></span>
           <span class="chev" aria-hidden="true"></span></button>
-        <span class="exbody"><div class="lib-build">${t(build)}</div><div class="cue">${t(e.c)}</div></span>`;
+        <span class="exbody">${photoUrl(e.n)?`<img class="lib-photo" loading="lazy" src="${photoUrl(e.n)}" alt="${t(e.n)}" onerror="this.remove()">`:''}<div class="lib-build">${t(build)}</div><div class="cue">${t(e.c)}</div></span>`;
       el.querySelector('.exhead').onclick=()=>{ libOpen[e.n]=!libOpen[e.n]; el.classList.toggle('shut',!libOpen[e.n]); el.querySelector('.exhead').setAttribute('aria-expanded',String(!!libOpen[e.n])); };
       set.appendChild(el);
     });
