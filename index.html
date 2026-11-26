@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A121A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hard Reset">
+<title>Hard Reset — 90 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="savebar">
+  <div class="sb-in">
+    <span class="sb-dot" id="saveDot" data-s="ok" aria-hidden="true"></span>
+    <span class="sb-txt"><span id="loadInfo">loading…</span> · <span id="saveState" data-s="ok">saved</span></span>
+    <button id="saveNow" class="sb-btn" data-t="Save now">Save now</button>
+  </div>
+</div>
+
+<div id="err"></div>
+<div class="skel" id="skel" data-t="Loading your log…">Loading your log…</div>
+
+<main id="app" hidden>
+
+<!-- ============ TODAY ============ -->
+<div class="tab" data-tab="today">
+  <div class="hero" id="hero">
+    <button class="ring-btn" id="ringBtn" aria-label="Jump to the session">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-track" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+      </svg>
+      <span class="ring-in">
+        <span class="ring-num disp" id="ringNum">0<small>/0</small></span>
+        <span class="disp type" id="dType">—</span>
+      </span>
+    </button>
+    <div class="hero-meta">
+      <span id="dLabel">—</span>
+      <span class="sep"></span>
+      <span><span data-t="week">week</span> <b id="dWeek">—</b></span>
+      <span class="sep"></span>
+      <span id="dPhase">—</span>
+    </div>
+    <div class="nav">
+      <button id="prev" aria-label="Previous day">‹</button>
+      <button id="today" data-t="Today">Today</button>
+      <button id="next" aria-label="Next day">›</button>
+    </div>
+    <p class="swipe-hint" data-t="Swipe to change day">Swipe to change day</p>
+  </div>
+
+  <div id="motive" class="motive"></div>
+
+  <section aria-labelledby="s0" id="warmSection">
+    <div class="sect-h">
+      <h3 class="disp" id="s0" data-t="Warm-up">Warm-up</h3>
+      <label class="toggle">
+        <input type="checkbox" id="warmSw">
+        <span class="sw" aria-hidden="true"></span>
+        <span id="warmTxt">Off</span>
+      </label>
+    </div>
+    <div class="card" id="warm" hidden></div>
+  </section>
+
+  <section aria-labelledby="s1">
+    <button class="sect-h sect-tog" id="nnTog" aria-expanded="true"><h3 class="disp" id="s1" data-t="Non-negotiables">Non-negotiables</h3><span class="meta" id="m1"></span><span class="chev" aria-hidden="true"></span></button>
+    <div class="nn-bar"><i id="nnFill"></i></div>
+    <div class="card" id="daily"></div>
+  </section>
+
+  <section aria-labelledby="s2" id="sessionSection">
+    <div class="sect-h"><h3 class="disp" id="s2" data-t="Session">Session</h3><span class="meta" id="m2"></span></div>
+    <div class="card" id="work"></div>
+  </section>
+</div>
+
+<!-- ============ PLAN ============ -->
+<div class="tab" data-tab="plan" hidden>
+  <header class="mast">
+    <h1 class="disp h1"><span class="b">Hard</span><span class="b">Reset</span></h1>
+    <div class="eyebrow" id="eyebrow">90 days</div>
+    <div class="range">
+      <span><span class="k" data-t="Days left">Days left</span> <span class="v" id="left">—</span></span>
+      <span><span class="k" data-t="Sessions">Sessions</span> <span class="v" id="sess">—</span></span>
+      <span><span class="k" data-t="Streak">Streak</span> <span class="v" id="streak">—</span></span>
+    </div>
+  </header>
+
+  <section aria-labelledby="gh">
+    <div class="grid-head">
+      <h2 class="disp" id="gh" data-t="The 90">The 90</h2>
+      <span class="meta" id="pct">0%</span>
+    </div>
+    <div class="bar" style="margin-bottom:12px"><i id="barfill" style="width:0%"></i></div>
+    <div class="punch" id="punch" role="group" aria-label="Day grid"></div>
+    <div class="legend">
+      <span data-t="Push"><i class="push"></i>Push</span>
+      <span data-t="Pull"><i class="pull"></i>Pull</span>
+      <span data-t="Legs"><i class="legs"></i>Legs</span>
+      <span data-t="Rest"><i class="rest"></i>Rest</span>
+      <span data-t="Return"><i class="ret"></i>Return</span>
+      <span data-t="Missed"><i class="miss"></i>Missed</span>
+    </div>
+    <p class="hint" data-t="Tap any day to open it. Faded means partly done.">Tap any day to open it. Faded means partly done.</p>
+  </section>
+
+  <section aria-labelledby="s9">
+    <div class="sect-h"><h3 class="disp" id="s9" data-t="Muscles this week">Muscles this week</h3><span class="meta" data-t="tap a region">tap a region</span></div>
+    <div class="card" id="heat"></div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <div class="sect-h"><h3 class="disp" id="s5" data-t="Muscle load this week">Muscle load this week</h3><span class="meta" data-t="sets done / programmed">sets done / programmed</span></div>
+    <div class="card" id="analytics"></div>
+  </section>
+
+  <section aria-labelledby="s10">
+    <div class="sect-h"><h3 class="disp" id="s10" data-t="Milestones">Milestones</h3></div>
+    <div class="card" id="milestones"></div>
+  </section>
+
+  <section aria-labelledby="s12">
+    <div class="sect-h"><h3 class="disp" id="s12" data-t="Exercise library">Exercise library</h3><span class="meta" data-t="what each one builds">what each one builds</span></div>
+    <div class="card" id="library"></div>
+  </section>
+
+  <footer>
+<p class="foot-note" data-t="Legs on all three days, calves three times a week, abs daily. Log the weight on every lift — if the numbers are not moving upward, nothing else in here matters.">Legs on all three days, calves three times a week, abs daily. Log the weight on every lift — if the numbers are not moving upward, nothing else in here matters.</p>
+    <div id="footTools">
+      <button class="act" id="backup" data-t="Copy backup">Copy backup</button>
+      <button class="act" id="restore" data-t="Restore backup">Restore backup</button>
+      <button class="act" id="diag" data-t="Test storage">Test storage</button>
+      <span id="backupMsg"></span>
+    </div>
+    <textarea id="restoreBox" hidden placeholder="Paste your backup here" data-tp="Paste your backup here"></textarea>
+  </footer>
+</div>
+
+<!-- ============ BODY ============ -->
+<div class="tab" data-tab="body" hidden>
+  <section aria-labelledby="s4">
+    <div class="sect-h"><h3 class="disp" id="s4" data-t="Weigh-in">Weigh-in</h3><span class="meta" data-t="Mon, Wed, Fri — fasted">Mon, Wed, Fri — fasted</span></div>
+    <div class="log">
+      <label for="wt" data-t="Weight">Weight</label>
+      <input id="wt" type="number" step="0.1" inputmode="decimal" placeholder="—">
+      <span class="unit">kg</span>
+      <label for="bf" data-t="Body fat">Body fat</label>
+      <input id="bf" type="number" step="0.1" inputmode="decimal" placeholder="—">
+      <span class="unit">%</span>
+      <span class="unit" id="delta"></span>
+    </div>
+    <div class="card chart" id="wchart"></div>
+  </section>
+
+  <section aria-labelledby="s11">
+    <div class="sect-h"><h3 class="disp" id="s11" data-t="Where this is going">Where this is going</h3><span class="meta" id="m11"></span></div>
+    <div class="card" id="physique"></div>
+  </section>
+
+  <section aria-labelledby="s7">
+    <div class="sect-h"><h3 class="disp" id="s7" data-t="Countdown to abs">Countdown to abs</h3><span class="meta" id="m7"></span></div>
+    <div class="card" id="abs"></div>
+  </section>
+
+  <section aria-labelledby="s6">
+    <div class="sect-h"><h3 class="disp" id="s6" data-t="Coach">Coach</h3><span class="meta" id="m6"></span></div>
+    <div class="card" id="coach"></div>
+  </section>
+
+  <section aria-labelledby="s8">
+    <div class="sect-h"><h3 class="disp" id="s8" data-t="Lifts">Lifts</h3><span class="meta" data-t="last 12 sessions">last 12 sessions</span></div>
+    <div class="card" id="lifts"></div>
+  </section>
+</div>
+
+<!-- ============ FOOD ============ -->
+<div class="tab" data-tab="food" hidden>
+  <section aria-labelledby="s3">
+    <div class="sect-h"><h3 class="disp" id="s3" data-t="Food">Food</h3><span class="meta" id="m3"></span></div>
+    <div class="card" id="food"></div>
+  </section>
+</div>
+
+</main>
+
+<div id="dock">
+  <div id="timer">
+    <div class="tm-in">
+      <span id="tmDisp" class="mono">0:00</span>
+      <span id="tmLabel" data-t="Rest timer">Rest timer</span>
+      <button class="tm-btn go" id="tmGo">Start</button>
+      <button class="tm-btn" id="tmReset" data-t="Reset">Reset</button>
+      <div class="tm-pre">
+        <button class="tm-btn" id="tmVoice" aria-pressed="true" title="Spoken countdown">Voice</button>
+        <button data-s="60">1:00</button>
+        <button data-s="90">1:30</button>
+        <button data-s="120">2:00</button>
+        <button data-s="150">2:30</button>
+        <button data-s="180">3:00</button>
+      </div>
+    </div>
+  </div>
+  <nav id="tabs" aria-label="Sections">
+    <button data-go="today" aria-current="page" data-t="Today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Today</button>
+    <button data-go="plan" data-t="Plan"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>Plan</button>
+    <button data-go="body" data-t="Body"><svg viewBox="0 0 24 24"><path d="M4 17l5-6 4 4 7-9"/></svg>Body</button>
+    <button data-go="food" data-t="Food"><svg viewBox="0 0 24 24"><path d="M6 3v8a3 3 0 006 0V3M9 3v18M17 3c-2 2-2 6-2 8h2v10"/></svg>Food</button>
+  </nav>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

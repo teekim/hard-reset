@@ -1,0 +1,2422 @@
+/* ===================== i18n =====================
+   English is the source of truth and the key. Spanish lives in I18N.es.
+   t() translates a whole string; wrap anything the user reads. State keys
+   (exercise names etc.) stay English — only display goes through t(). */
+const I18N = { es: {"Push + Quads": "Empuje + Cuádriceps", "Barbell bench press": "Press de banca con barra", "Chest": "Pecho", "Front delts": "Deltoide anterior", "Triceps": "Tríceps", "Shoulder blades pinned back and down into the bench. Bar to the lower chest, elbows about 45° from the torso — not flared straight out. Drive your feet into the floor.": "Escápulas retraídas y pegadas al banco. La barra baja al pecho bajo, codos a unos 45° del torso — no abiertos del todo. Empuja el suelo con los pies.", "Incline dumbbell press": "Press inclinado con mancuernas", "Upper chest": "Pecho superior", "Bench at 30°, no steeper, or it becomes a shoulder press. Start at chest level, press up and slightly inward. Do not clank the dumbbells at the top.": "Banco a 30°, no más, o se convierte en press de hombros. Empieza a la altura del pecho, empuja arriba y un poco hacia dentro. No choques las mancuernas arriba.", "Seated dumbbell shoulder press": "Press de hombros sentado con mancuernas", "Side delts": "Deltoide lateral", "Back flat against the pad. Press from ear height and stop just short of lockout so the delts hold the tension instead of the joints.": "Espalda plana contra el respaldo. Empuja desde la altura de la oreja y para justo antes de bloquear para que el deltoide mantenga la tensión y no la articulación.", "Cable lateral raise": "Elevación lateral en polea", "Cable running behind your body, lead with the elbow, stop at shoulder height. Light weight — if you are swinging, it is too heavy. This is the lift that widens your shoulders and narrows your waist by comparison.": "El cable pasa por detrás del cuerpo, guía con el codo, para a la altura del hombro. Peso ligero — si balanceas, es demasiado. Este es el ejercicio que ensancha los hombros y estrecha la cintura por comparación.", "Bulgarian split squat": "Sentadilla búlgara", "Quads": "Cuádriceps", "Glutes": "Glúteos", "Adductors": "Aductores", "Rear foot on the bench, front foot far enough forward that the shin stays roughly vertical. Drop straight down, drive through the front heel. Brutal, and the single best quad and glute builder in the programme.": "Pie trasero en el banco, pie delantero lo bastante adelante para que la espinilla quede casi vertical. Baja recto, empuja con el talón delantero. Brutal, y el mejor constructor de cuádriceps y glúteo del programa.", "Leg extension": "Extensión de cuádriceps", "Squeeze hard for a full second at the top, then lower over 2–3 seconds. The slow negative is where the quad growth comes from.": "Aprieta fuerte un segundo arriba, luego baja en 2–3 segundos. La negativa lenta es de donde sale el crecimiento del cuádriceps.", "Standing calf raise — heavy": "Elevación de talones de pie — pesado", "Gastrocnemius": "Gemelos", "Heaviest calf work of the week. Three-second pause at the very bottom with the heel dropped as far as it goes, then drive up and hold two seconds at the top. The loaded stretch is what builds them — bouncing is wasted effort.": "El trabajo de gemelo más pesado de la semana. Pausa de tres segundos abajo del todo con el talón lo más bajo posible, luego sube y aguanta dos segundos arriba. El estiramiento con carga es lo que los construye — rebotar es esfuerzo perdido.", "Rope triceps pushdown": "Extensión de tríceps con cuerda", "Elbows locked to your sides the whole set. Spread the rope apart at the bottom, full stretch at the top.": "Codos pegados a los costados toda la serie. Separa la cuerda abajo, estira del todo arriba.", "Weighted hanging knee raise": "Elevación de rodillas colgado con peso", "Lower abs": "Abdominales inferiores", "Hip flexors": "Flexores de cadera", "Dumbbell held between the feet. Curl the pelvis up toward the ribs — if the legs are just swinging forward, you are using hip flexors, not abs.": "Mancuerna entre los pies. Enrolla la pelvis hacia las costillas — si las piernas solo se balancean hacia delante, estás usando los flexores de cadera, no el abdomen.", "Cable crunch": "Crunch en polea", "Upper abs": "Abdominales superiores", "Kneel, rope beside your ears, hips locked. Crunch the ribs toward the hips and let the spine round. If the hips move, it is a lat pulldown.": "De rodillas, cuerda junto a las orejas, caderas fijas. Lleva las costillas hacia la cadera y deja que la columna se redondee. Si la cadera se mueve, es un jalón dorsal.", "Treadmill 15 min, 10–12% incline, 5.5 km/h, hands off the rails": "Cinta 15 min, 10–12% de inclinación, 5,5 km/h, sin agarrarte", "Bike: 8 rounds of 30 s hard / 60 s easy. Hard means you could not talk": "Bici: 8 rondas de 30 s fuerte / 60 s suave. Fuerte significa que no podrías hablar", "Bike: 10 rounds of 30 s hard / 60 s easy": "Bici: 10 rondas de 30 s fuerte / 60 s suave", "Pull + Hamstrings": "Tirón + Isquios", "Pull-up or lat pulldown": "Dominadas o jalón al pecho", "Lats": "Dorsales", "Biceps": "Bíceps", "Mid back": "Espalda media", "Chest up, pull the elbows down and back toward the ribs rather than thinking hands-to-bar. Full stretch at the top of every rep. Lat width is what creates the V-taper.": "Pecho arriba, lleva los codos abajo y atrás hacia las costillas en vez de pensar en manos a la barra. Estiramiento completo arriba en cada repetición. La anchura dorsal es lo que crea la forma de V.", "Barbell or chest-supported row": "Remo con barra o con apoyo de pecho", "Rear delts": "Deltoide posterior", "Torso around 45°, pull to the belly button, hold a beat. If your lower back is jerking the weight, drop the load.": "Torso a unos 45°, tira hacia el ombligo, aguanta un instante. Si la lumbar tira del peso a tirones, baja la carga.", "Seated cable row": "Remo sentado en polea", "Neutral spine, do not lean back past vertical. Squeeze the shoulder blades together for a full second before letting the weight travel forward.": "Columna neutra, no te eches atrás más allá de la vertical. Junta las escápulas un segundo entero antes de dejar que el peso vuelva.", "Barbell hip thrust": "Hip thrust con barra", "Hamstrings": "Isquios", "Shoulder blades on the bench, chin tucked. Drive through the heels until hips are level with knees and shoulders, then squeeze hard. Use a pad or it will hurt.": "Escápulas en el banco, barbilla recogida. Empuja con los talones hasta que la cadera quede al nivel de rodillas y hombros, y aprieta fuerte. Usa una almohadilla o dolerá.", "Lying leg curl": "Curl femoral tumbado", "Hips pressed into the pad so they cannot lift. Curl fast, lower over 3 seconds. Pointed toes shift more work onto the hamstrings.": "Caderas pegadas al banco para que no se levanten. Sube rápido, baja en 3 segundos. Con los pies en punta trabajan más los isquios.", "Seated calf raise — volume": "Elevación de talones sentado — volumen", "Soleus": "Sóleo", "Bent knee targets the soleus underneath, which pushes the whole calf outward and adds width. Two-second pause at the bottom stretch, full squeeze at the top. It should burn badly.": "Con la rodilla doblada trabaja el sóleo, debajo, que empuja todo el gemelo hacia fuera y añade anchura. Pausa de dos segundos abajo, contracción completa arriba. Debe quemar mucho.", "Face pull": "Face pull", "Rotator cuff": "Manguito rotador", "Traps": "Trapecios", "Rope at eye height. Pull toward the forehead, rotate so knuckles finish facing backward. This one is for shoulder health — light and high-rep.": "Cuerda a la altura de los ojos. Tira hacia la frente y rota para que los nudillos acaben mirando atrás. Este es para la salud del hombro — ligero y de muchas repeticiones.", "Dumbbell curl": "Curl con mancuernas", "Elbows pinned to the ribs, zero swing. Turn the pinky up at the top for the full contraction.": "Codos pegados a las costillas, cero balanceo. Gira el meñique hacia arriba al final para la contracción completa.", "Hammer curl": "Curl martillo", "Brachialis": "Braquial", "Forearms": "Antebrazos", "Neutral grip, thumbs up throughout. Hits the brachialis under the biceps, which pushes the biceps up and thickens the arm from the side.": "Agarre neutro, pulgares arriba todo el rato. Trabaja el braquial bajo el bíceps, que lo empuja hacia arriba y engrosa el brazo visto de lado.", "Weighted decline sit-up": "Abdominales en banco declinado con peso", "Plate on the chest. Roll up one vertebra at a time rather than snapping up, and lower under control — do not drop back.": "Disco en el pecho. Sube vértebra a vértebra en vez de de golpe, y baja con control — no te dejes caer.", "Plank": "Plancha", "Deep core": "Core profundo", "Obliques": "Oblicuos", "Ribs down, glutes squeezed, one straight line head to heels. The moment the lower back sags, the set is over.": "Costillas abajo, glúteos apretados, una línea recta de la cabeza a los talones. En cuanto la lumbar se hunde, la serie ha terminado.", "Rower 15 min steady, 22–24 strokes per minute, conversational": "Remo 15 min constante, 22–24 paladas por minuto, a ritmo de conversación", "Rower 12 min: 40 s hard / 80 s easy": "Remo 12 min: 40 s fuerte / 80 s suave", "Rower 15 min: 40 s hard / 80 s easy": "Remo 15 min: 40 s fuerte / 80 s suave", "Legs — heavy": "Pierna — pesado", "Back squat": "Sentadilla con barra", "Core": "Core", "Bar on the rear delts, brace hard before unracking. Sit down and back, break parallel if mobility allows, knees tracking over the toes. Depth builds legs — half squats do not.": "Barra sobre el deltoide posterior, aprieta fuerte el core antes de sacarla. Siéntate hacia abajo y atrás, rompe el paralelo si la movilidad lo permite, rodillas siguiendo la punta del pie. La profundidad construye pierna — media sentadilla, media pierna.", "Romanian deadlift": "Peso muerto rumano", "Lower back": "Lumbar", "Soft knees, bar dragging close to the legs, hips pushed back until you feel a real hamstring stretch. Flat back throughout. Stop when the stretch runs out, not when the bar hits the floor.": "Rodillas blandas, la barra rozando las piernas, cadera atrás hasta notar un estiramiento real en los isquios. Espalda plana todo el rato. Para cuando se acabe el estiramiento, no cuando la barra toque el suelo.", "Leg press": "Prensa de piernas", "Feet mid-platform, shoulder-width. Lower until the hips start to tuck under, no further. Never lock the knees at the top.": "Pies a media plataforma, a la anchura de los hombros. Baja hasta que la cadera empiece a despegarse, no más. Nunca bloquees las rodillas arriba.", "Walking lunge": "Zancadas caminando", "Long stride, upright torso, back knee brushing the floor. Drive through the front heel. Add dumbbells once bodyweight feels easy.": "Paso largo, torso erguido, la rodilla trasera rozando el suelo. Empuja con el talón delantero. Añade mancuernas cuando el peso corporal se quede corto.", "Squeeze a full second at the top, lower over 2–3 seconds. The slow negative is the growth stimulus.": "Aprieta un segundo entero arriba, baja en 2–3 segundos. La negativa lenta es el estímulo de crecimiento.", "Standing calf raise": "Elevación de talones de pie", "Full stretch at the bottom, two-second pause at the top. Straight knee targets the gastrocnemius — the part that gives calves their shape.": "Estiramiento completo abajo, pausa de dos segundos arriba. Con la rodilla recta trabaja el gastrocnemio — la parte que da forma al gemelo.", "Seated calf raise": "Elevación de talones sentado", "Bent knee shifts work to the soleus, which adds width to the lower leg. Same rule: pause and squeeze at the top.": "Con la rodilla doblada el trabajo pasa al sóleo, que añade anchura a la pantorrilla. Misma regla: pausa y aprieta arriba.", "Ab wheel rollout": "Rueda abdominal", "Start from the knees. Tuck the pelvis, keep ribs down. Roll out only as far as you can without the lower back arching, then pull back with the abs.": "Empieza de rodillas. Recoge la pelvis, costillas abajo. Avanza solo hasta donde puedas sin que la lumbar se arquee, y vuelve tirando con el abdomen.", "Hanging leg raise": "Elevación de piernas colgado", "Legs straight if flexibility allows, bent if not. Curl the pelvis up at the top, control the descent, no swinging.": "Piernas rectas si la flexibilidad lo permite, dobladas si no. Enrolla la pelvis arriba, controla la bajada, sin balanceo.", "10 min easy walk to flush the legs": "10 min de paseo suave para soltar las piernas", "Sled push 10 × 20 m, or stair climber 10 min at a pace you can hold": "Trineo 10 × 20 m, o escaladora 10 min a un ritmo que aguantes", "Sled push 12 × 20 m, or stair climber 12 min": "Trineo 12 × 20 m, o escaladora 12 min", "Recovery + core": "Recuperación + core", "Easy movement 20–30 min": "Movimiento suave 20–30 min", "Aerobic base": "Base aeróbica", "Zone 2 — you should be able to hold a conversation throughout. This is recovery and fat loss, not a workout. Do not turn it into one.": "Zona 2 — deberías poder mantener una conversación todo el rato. Esto es recuperación y pérdida de grasa, no un entrenamiento. No lo conviertas en uno.", "Hollow hold": "Hollow hold", "Lower back pressed flat into the floor, arms overhead, legs extended, ribs pulled down. If the back lifts, bend the knees to shorten the lever.": "Lumbar pegada al suelo, brazos por encima de la cabeza, piernas extendidas, costillas abajo. Si la espalda se levanta, dobla las rodillas para acortar la palanca.", "Reverse crunch": "Crunch invertido", "Lift the hips off the floor toward the ceiling, not just the knees toward the chest. A small range done properly beats a big sloppy one.": "Levanta la cadera del suelo hacia el techo, no solo las rodillas hacia el pecho. Un rango corto bien hecho vale más que uno grande y sucio.", "Side plank": "Plancha lateral", "Feet stacked, hips pushed high, body in one line. Do not let the hips rotate forward or drift back.": "Pies apilados, cadera alta, cuerpo en una línea. No dejes que la cadera rote hacia delante ni se vaya atrás.", "Dead bug": "Dead bug", "Lower back glued to the floor throughout. Extend opposite arm and leg slowly, breathing out on the extension. Slow beats fast.": "Lumbar pegada al suelo todo el rato. Extiende brazo y pierna contrarios despacio, soltando el aire al extender. Lento gana a rápido.", "Return — full body": "Vuelta — cuerpo completo", "Light. Two warm-up sets with the bar, then three working sets at about 60% of your last logged weight. Full depth, controlled. The goal today is to remind the pattern, not to test it.": "Ligero. Dos series de calentamiento con la barra, luego tres series de trabajo al 60% de tu último peso registrado. Profundidad completa, controlado. Hoy el objetivo es recordar el patrón, no ponerlo a prueba.", "Around 60% of your last bench. Pause briefly on the chest. Leave three reps in the tank on every set — if you could not do three more, it is too heavy for a return day.": "Alrededor del 60% de tu último press. Pausa breve en el pecho. Deja tres repeticiones en la recámara en cada serie — si no podrías hacer tres más, es demasiado para un día de vuelta.", "Moderate weight, full squeeze at the top. Your back loses tightness fastest during a break; this wakes it up.": "Peso moderado, contracción completa arriba. La espalda es lo que antes pierde tensión en un parón; esto la despierta.", "Light and slow. The hamstrings will be the sorest thing tomorrow if you push this, so do not. Two sets, stop well short of a real stretch limit.": "Ligero y lento. Los isquios serán lo más dolorido mañana si fuerzas esto, así que no lo hagas. Dos series, para bastante antes del límite del estiramiento.", "Dumbbells you could press for fifteen. Shoulders are the joint most likely to complain after time off — keep it clean.": "Mancuernas que podrías empujar quince veces. El hombro es la articulación que más protesta tras un parón — hazlo limpio.", "Light. Three-second lowering.": "Ligero. Bajada de tres segundos.", "Moderate, full range, two-second pause at the top. Calves recover fast — these can be close to normal.": "Moderado, rango completo, pausa de dos segundos arriba. Los gemelos se recuperan rápido — estos pueden ir casi como siempre.", "Ribs down, glutes squeezed. If you shake, that is fine — it is day one.": "Costillas abajo, glúteos apretados. Si tiemblas, no pasa nada — es el primer día.", "Hanging knee raise": "Elevación de rodillas colgado", "Bodyweight only today.": "Solo peso corporal hoy.", "10 min easy walk": "10 min de paseo suave", "5 min bike or rower": "5 min de bici o remo", "Easy enough to talk. The job is a light sweat, nothing more.": "Lo bastante suave para hablar. El objetivo es un sudor ligero, nada más.", "Arm circles": "Círculos de brazos", "15 small forward, 15 small backward, then 10 big each way. Shoulders only, no shrugging.": "15 pequeños hacia delante, 15 hacia atrás, luego 10 grandes en cada sentido. Solo hombros, sin encoger.", "Band pull-apart": "Aperturas con banda", "20 reps, band at chest height, arms straight. Squeeze the shoulder blades at the end of each rep.": "20 repeticiones, banda a la altura del pecho, brazos rectos. Junta las escápulas al final de cada una.", "Scapular push-up": "Flexión escapular", "10 reps in a push-up position. Arms stay locked — only the shoulder blades move, together then apart.": "10 repeticiones en posición de flexión. Brazos bloqueados — solo se mueven las escápulas, juntas y separadas.", "Empty bar bench": "Press con barra vacía", "15 reps with the bar, same bar path you will use loaded. Pause on the chest for the last 5.": "15 repeticiones con la barra, mismo recorrido que usarás con carga. Pausa en el pecho en las últimas 5.", "Bodyweight squat": "Sentadilla sin peso", "10 slow reps, heels down, to full depth. Split squats come later and they will not forgive cold hips.": "10 repeticiones lentas, talones en el suelo, profundidad completa. Las búlgaras vienen después y no perdonan una cadera fría.", "Easy pace. Rower if there is one — it warms the back you are about to train.": "Ritmo suave. Remo si lo hay — calienta la espalda que vas a entrenar.", "Dead hang": "Colgarse de la barra", "30 s from the pull-up bar, shoulders relaxed. Decompresses the spine and wakes the grip.": "30 s colgado de la barra de dominadas, hombros relajados. Descomprime la columna y despierta el agarre.", "20 reps, straight arms, squeeze at the end.": "20 repeticiones, brazos rectos, aprieta al final.", "Scapular pull-up": "Dominada escapular", "10 reps hanging: pull the shoulder blades down and together without bending the elbows. This is the first inch of every pull-up.": "10 repeticiones colgado: lleva las escápulas abajo y juntas sin doblar los codos. Es el primer centímetro de cada dominada.", "Cat-cow": "Gato-vaca", "10 slow reps on all fours, moving one vertebra at a time.": "10 repeticiones lentas a cuatro patas, moviendo vértebra a vértebra.", "Glute bridge": "Puente de glúteo", "15 reps, 2 s squeeze at the top. Primes the hip thrusts so the first working set is not the warm-up.": "15 repeticiones, 2 s apretando arriba. Prepara los hip thrust para que la primera serie de trabajo no sea el calentamiento.", "5 min bike": "5 min de bici", "Easy pace. Do not skip this one — cold knees under a squat bar is how the plan ends.": "Ritmo suave. No te saltes este — rodillas frías bajo una barra de sentadilla es como se acaba el plan.", "Leg swings": "Balanceos de pierna", "10 per leg forward and back, then 10 per leg side to side. Hold something, stay tall.": "10 por pierna adelante y atrás, luego 10 por pierna de lado a lado. Agárrate a algo, mantente erguido.", "15 reps, each one a little deeper than the last. Knees out, chest up.": "15 repeticiones, cada una un poco más profunda que la anterior. Rodillas afuera, pecho arriba.", "10 per leg, no weight, back knee kissing the floor.": "10 por pierna, sin peso, la rodilla trasera rozando el suelo.", "Empty bar squat": "Sentadilla con barra vacía", "10 reps with the bar, then two ramp-up sets: about 50% × 5 and 75% × 3 before your first working set.": "10 repeticiones con la barra, luego dos series de aproximación: unas 50% × 5 y 75% × 3 antes de la primera serie de trabajo.", "Bodyweight calf raise": "Elevación de talones sin peso", "20 reps off a step, full stretch at the bottom, pause at the top.": "20 repeticiones en un escalón, estiramiento completo abajo, pausa arriba.", "8 min bike or rower": "8 min de bici o remo", "Longer than usual — you have been away and everything is stiff.": "Más largo de lo normal — has estado fuera y todo está rígido.", "10 slow reps.": "10 repeticiones lentas.", "10 per leg each direction.": "10 por pierna en cada sentido.", "20 reps.": "20 repeticiones.", "15 reps, going deeper each rep.": "15 repeticiones, cada vez más profundo.", "10 reps, then one ramp-up set at 50%.": "10 repeticiones, luego una serie de aproximación al 50%.", "15 reps.": "15 repeticiones.", "Hip flexor stretch": "Estiramiento de flexores de cadera", "45 s per side, back knee down, squeeze the glute of the kneeling leg. Counters the desk.": "45 s por lado, rodilla trasera en el suelo, aprieta el glúteo de la pierna de atrás. Deshace la silla.", "Thoracic rotation": "Rotación torácica", "10 per side on all fours, hand behind head, elbow to the ceiling.": "10 por lado a cuatro patas, mano tras la cabeza, codo hacia el techo.", "Protein hit": "Proteína cumplida", "175 g. Four palm-sized portions of meat, fish or eggs plus two shakes gets you there. This is the one number that never moves.": "175 g. Cuatro porciones del tamaño de la palma de carne, pescado o huevos más dos batidos te llevan ahí. Es el único número que nunca se mueve.", "Calories logged": "Calorías registradas", "2,450 today. Log everything — the oil in the pan, the bites while cooking, the handful of nuts.": "2.450 hoy. Registra todo — el aceite de la sartén, los bocados mientras cocinas, el puñado de frutos secos.", "2,050 today. Log everything — the oil in the pan, the bites while cooking, the handful of nuts.": "2.050 hoy. Registra todo — el aceite de la sartén, los bocados mientras cocinas, el puñado de frutos secos.", "3 L water": "3 L de agua", "A 1 L bottle emptied three times. First one gone before lunch.": "Una botella de 1 L vaciada tres veces. La primera, antes de comer.", "Steps target": "Objetivo de pasos", "8,000 steps. Walk home from the station, take the stairs, one call on foot. Rest days are where this matters most.": "8.000 pasos. Vuelve andando desde la estación, sube escaleras, una llamada caminando. Los días de descanso es donde más cuenta.", "10,000 steps. Walk home from the station, take the stairs, one call on foot. Rest days are where this matters most.": "10.000 pasos. Vuelve andando desde la estación, sube escaleras, una llamada caminando. Los días de descanso es donde más cuenta.", "12,000 steps. Walk home from the station, take the stairs, one call on foot. Rest days are where this matters most.": "12.000 pasos. Vuelve andando desde la estación, sube escaleras, una llamada caminando. Los días de descanso es donde más cuenta.", "Abs done": "Abdomen hecho", "Covered in tonight’s session — the two ab moves at the end of the list. Do not skip them because the lifts are finished.": "Cubierto en la sesión de esta noche — los dos ejercicios de abdomen al final de la lista. No te los saltes porque los levantamientos ya estén hechos.", "10 min at home: hollow hold 3 × 30 s, reverse crunch 3 × 15, side plank 3 × 30 s each side, dead bug 3 × 10 each side. They are in the Session card below with cues.": "10 min en casa: hollow hold 3 × 30 s, crunch invertido 3 × 15, plancha lateral 3 × 30 s por lado, dead bug 3 × 10 por lado. Están en la tarjeta de Sesión más abajo, con indicaciones.", "7–8 h sleep": "7–8 h de sueño", "Lights out 23:30. Phone charging outside the bedroom. Sleep is where the muscle is actually kept.": "Luces fuera a las 23:30. El móvil cargando fuera del dormitorio. Dormir es donde se conserva el músculo.", "Lights out 22:45. Phone charging outside the bedroom. Sleep is where the muscle is actually kept.": "Luces fuera a las 22:45. El móvil cargando fuera del dormitorio. Dormir es donde se conserva el músculo.", "Zero liquid calories": "Cero calorías líquidas", "Water, black coffee, tea. No juice, no sugared coffee, no beer. Through week 12 — then we talk.": "Agua, café solo, té. Sin zumo, sin café con azúcar, sin cerveza. Hasta la semana 12 — luego hablamos.", "70 g oats in milk, 1 scoop whey, banana, 15 g peanut butter": "70 g de avena con leche, 1 cacito de whey, plátano, 15 g de crema de cacahuete", "180 g chicken breast, 150 g rice, peppers, kimchi": "180 g de pechuga de pollo, 150 g de arroz, pimientos, kimchi", "180 g lean beef, 150 g potatoes, spinach — straight after the gym": "180 g de ternera magra, 150 g de patata, espinacas — justo después del gimnasio", "4-egg omelette, spinach, 2 slices wholegrain toast": "Tortilla de 4 huevos, espinacas, 2 tostadas integrales", "180 g ground chicken, 150 g rice, cabbage, ginger + soy": "180 g de pollo picado, 150 g de arroz, col, jengibre + soja", "200 g cod, 150 g rice, broccoli, sesame — straight after the gym": "200 g de bacalao, 150 g de arroz, brócoli, sésamo — justo después del gimnasio", "70 g oats in milk, 1 scoop whey, banana, 20 g walnuts": "70 g de avena con leche, 1 cacito de whey, plátano, 20 g de nueces", "180 g lean beef, 150 g rice, onion + peppers": "180 g de ternera magra, 150 g de arroz, cebolla + pimientos", "200 g roast chicken, 180 g potatoes, roasted vegetables — straight after the gym": "200 g de pollo asado, 180 g de patata, verduras asadas — justo después del gimnasio", "3 eggs in tomato + pepper sauce, 1 slice wholegrain": "3 huevos en salsa de tomate y pimiento, 1 tostada integral", "150 g salmon, 120 g rice, edamame, cucumber": "150 g de salmón, 120 g de arroz, edamame, pepino", "Free meal — under 800 kcal, protein in it, no alcohol": "Comida libre — menos de 800 kcal, con proteína, sin alcohol", "3 eggs + 2 whites, 1 slice wholegrain toast, ½ avocado": "3 huevos + 2 claras, 1 tostada integral, ½ aguacate", "180 g chicken breast, big salad, 100 g chickpeas, olive oil + lemon": "180 g de pechuga de pollo, ensalada grande, 100 g de garbanzos, aceite de oliva + limón", "170 g salmon, broccoli + mushrooms, 120 g sweet potato": "170 g de salmón, brócoli + champiñones, 120 g de boniato", "250 g Greek yogurt, 30 g granola, blueberries": "250 g de yogur griego, 30 g de granola, arándanos", "2 tins tuna, 1 slice wholegrain, cucumber + tomato salad": "2 latas de atún, 1 tostada integral, ensalada de pepino y tomate", "200 g chicken thigh (skin off), roasted cauliflower, 100 g quinoa": "200 g de contramuslo de pollo (sin piel), coliflor asada, 100 g de quinoa", "Smoothie: 1 scoop whey, 250 ml milk, blueberries, spinach, 15 g oats": "Batido: 1 cacito de whey, 250 ml de leche, arándanos, espinacas, 15 g de avena", "Leftover chicken 180 g, big salad, 100 g lentils": "180 g de pollo de ayer, ensalada grande, 100 g de lentejas", "200 g turkey or chicken meatballs, courgette noodles, tomato sauce": "200 g de albóndigas de pavo o pollo, espaguetis de calabacín, salsa de tomate", "200 g Greek yogurt + 10 g almonds": "200 g de yogur griego + 10 g de almendras", "Apple + 3 rice cakes with honey — fuel for the session": "Manzana + 3 tortitas de arroz con miel — combustible para la sesión", "150 g cottage cheese, then lights out": "150 g de queso cottage, y a dormir", "1 scoop whey in water + apple": "1 cacito de whey en agua + manzana", "2 boiled eggs, or 150 g edamame": "2 huevos cocidos, o 150 g de edamame", "Casein or whey in water": "Caseína o whey en agua", "Breakfast": "Desayuno", "Mid-morning": "Media mañana", "Lunch": "Comida", "Mid-afternoon": "Media tarde", "Dinner": "Cena", "Evening": "Noche", "Back": "Espalda", "Shoulders": "Hombros", "Arms": "Brazos", "Hams / Glutes": "Isquios / Glúteos", "Calves": "Gemelos", "Conditioning": "Cardio", "Chest thickness and the line down the middle of the pecs. The strength lift for the upper body — when this goes up, everything pressing goes up.": "Grosor de pecho y la línea central entre los pectorales. El levantamiento de fuerza del tren superior — cuando sube, sube todo lo que empuja.", "Upper chest, the shelf under the collarbones. Without it a chest looks bottom-heavy.": "Pecho superior, la repisa bajo las clavículas. Sin él, un pecho parece cargado hacia abajo.", "Front and side delts — the cap that makes shoulders look wider than the waist.": "Deltoide anterior y lateral — la cúpula que hace que los hombros parezcan más anchos que la cintura.", "Side delts only. The single biggest lever on the V-taper; narrow waist plus capped shoulders is the whole look.": "Solo deltoide lateral. La palanca más grande de la forma de V; cintura estrecha más hombros redondeados es todo el look.", "Quads and glutes one leg at a time. Fixes the size difference between legs and builds the teardrop above the knee.": "Cuádriceps y glúteo, una pierna cada vez. Corrige la diferencia entre piernas y construye la lágrima sobre la rodilla.", "Quad isolation, especially the teardrop. Where quad definition comes from once fat is off.": "Aislamiento de cuádriceps, sobre todo la lágrima. De aquí sale la definición cuando la grasa se va.", "Gastrocnemius — the diamond shape of the calf. Needs heavy load and a full stretch.": "Gastrocnemio — la forma de diamante del gemelo. Necesita carga pesada y estiramiento completo.", "Soleus, under the gastroc. Pushes the whole calf outward and adds width from the side.": "Sóleo, bajo el gastrocnemio. Empuja todo el gemelo hacia fuera y añade anchura de lado.", "Lateral head of the triceps — the horseshoe on the outside of the arm. Triceps are two-thirds of arm size.": "Cabeza lateral del tríceps — la herradura por fuera del brazo. El tríceps es dos tercios del tamaño del brazo.", "Lower abs and the deep core. The bottom two of the six-pack, the last to show.": "Abdominales inferiores y core profundo. Los dos de abajo del six-pack, los últimos en aparecer.", "Lower abs under more load than knee raises. Builds the thickness that shows through at 11%.": "Abdominales inferiores con más carga que las elevaciones de rodilla. Construye el grosor que se nota al 11%.", "Upper abs with weight. Loaded abs grow thicker and show through earlier than high-rep bodyweight work.": "Abdominales superiores con peso. El abdomen cargado se hace más grueso y se marca antes que el trabajo sin peso de muchas repeticiones.", "Lat width — the V. Back width is what makes the waist look small from the front.": "Anchura dorsal — la V. La anchura de espalda es lo que hace que la cintura parezca pequeña de frente.", "Mid-back thickness, rear delts, lats. The back you see from the side and the posture that makes a chest look bigger.": "Grosor de espalda media, deltoide posterior, dorsales. La espalda que se ve de lado y la postura que hace que el pecho parezca más grande.", "Lats and mid-back with constant tension. Detail between the shoulder blades.": "Dorsales y espalda media con tensión constante. Detalle entre las escápulas.", "Glutes, directly. The strongest glute builder there is and it protects the lower back on squats.": "Glúteos, directamente. El mejor constructor de glúteo que existe y protege la lumbar en la sentadilla.", "Hamstring isolation. Hamstrings are half the leg from the side and most people never train them.": "Aislamiento de isquios. Los isquios son la mitad de la pierna vista de lado y casi nadie los entrena.", "Rear delts and rotator cuff. Keeps the shoulders healthy under pressing and rounds out the delt from behind.": "Deltoide posterior y manguito rotador. Mantiene el hombro sano bajo los press y redondea el deltoide por detrás.", "Biceps peak. Turn the pinky up at the top for the full contraction.": "Pico del bíceps. Gira el meñique arriba al final para la contracción completa.", "Brachialis and forearms. The brachialis sits under the biceps and pushes it up — thicker arm from the side.": "Braquial y antebrazos. El braquial está bajo el bíceps y lo empuja hacia arriba — brazo más grueso de lado.", "Upper abs under load through a long range. Builds the top four.": "Abdominales superiores con carga y rango largo. Construye los cuatro de arriba.", "Deep core and the ability to stay rigid under a bar. Does not build visible abs on its own; it builds the base.": "Core profundo y la capacidad de mantenerte rígido bajo una barra. No construye abdomen visible por sí solo; construye la base.", "Quads, glutes, core. The leg builder. Depth is non-negotiable — half squats build half legs.": "Cuádriceps, glúteos, core. El constructor de pierna. La profundidad no se negocia — media sentadilla, media pierna.", "Hamstrings and glutes through a loaded stretch. The hamstring sweep seen from behind.": "Isquios y glúteos en estiramiento con carga. La curva del isquio vista por detrás.", "Quads with the back supported, so the load can go high without the spine limiting it.": "Cuádriceps con la espalda apoyada, así la carga puede subir sin que la columna limite.", "Quads, glutes and balance. Separation between the quad heads.": "Cuádriceps, glúteos y equilibrio. Separación entre las cabezas del cuádriceps.", "Deep core, upper abs, lats. Hardest ab move here — the one that produces thickness.": "Core profundo, abdominales superiores, dorsales. El ejercicio de abdomen más duro de aquí — el que da grosor.", "Recovery and fat loss. Zone 2 — the calories that come off between sessions.": "Recuperación y pérdida de grasa. Zona 2 — las calorías que se van entre sesiones.", "Deep core, the brace the whole six-pack sits on.": "Core profundo, el bloqueo sobre el que se asienta todo el six-pack.", "Lower abs with no equipment. Lift the hips, not the knees.": "Abdominales inferiores sin material. Levanta la cadera, no las rodillas.", "Obliques — the frame around the six-pack. They are what makes a midsection look finished.": "Oblicuos — el marco del six-pack. Son lo que hace que un abdomen parezca terminado.", "Deep core with the spine protected. Teaches the brace you need under a squat bar.": "Core profundo con la columna protegida. Enseña el bloqueo que necesitas bajo una barra de sentadilla.", "Spinal mobility. Warm-up only.": "Movilidad de columna. Solo calentamiento.", "Rear delts and upper back activation. Warm-up only.": "Activación de deltoide posterior y espalda alta. Solo calentamiento.", "Shoulder joint warm-up.": "Calentamiento de la articulación del hombro.", "Grip and spinal decompression. Warm-up only.": "Agarre y descompresión de columna. Solo calentamiento.", "Hip mobility before squatting.": "Movilidad de cadera antes de la sentadilla.", "Warm-up or conditioning.": "Calentamiento o cardio.", "Warm-up or conditioning. Trains the back while it burns.": "Calentamiento o cardio. Entrena la espalda mientras quema.", "Hip flexors — undoes the chair.": "Flexores de cadera — deshace la silla.", "Glute activation before hip thrusts and squats.": "Activación de glúteo antes de hip thrust y sentadilla.", "Shoulder blade control — the first inch of a pull-up and the last inch of a push-up.": "Control escapular — el primer centímetro de una dominada y el último de una flexión.", "Today": "Hoy", "Plan": "Plan", "Body": "Cuerpo", "Food": "Comida", "Save now": "Guardar", "Saving…": "Guardando…", "Saved ✓": "Guardado ✓", "Failed": "Falló", "No storage": "Sin almacenamiento", "saved": "guardado", "queued": "en cola", "saving…": "guardando…", "retrying…": "reintentando…", "not saving": "no guarda", "paused": "pausado", "FAILED": "FALLÓ", "no storage": "sin almacenamiento", "new log": "registro nuevo", "LOG NOT READ": "REGISTRO NO LEÍDO", "LOG WAS LOST": "REGISTRO PERDIDO", "day loaded": "día cargado", "days loaded": "días cargados", "loading…": "cargando…", "Loading your log…": "Cargando tu registro…", "Swipe to change day": "Desliza para cambiar de día", "week": "semana", "Previous day": "Día anterior", "Next day": "Día siguiente", "Warm-up": "Calentamiento", "Off": "No", "On": "Sí", "Non-negotiables": "Innegociables", "Session": "Sesión", "Muscles this week": "Músculos esta semana", "tap a region": "toca una zona", "Muscle load this week": "Carga muscular esta semana", "sets done / programmed": "series hechas / programadas", "Milestones": "Hitos", "Exercise library": "Biblioteca de ejercicios", "what each one builds": "qué construye cada uno", "The 90": "Los 90", "Days left": "Días restantes", "Sessions": "Sesiones", "Streak": "Racha", "Missed": "Fallado", "Rest": "Descanso", "Return": "Vuelta", "Random": "Aleatorio", "Push": "Empuje", "Pull": "Tirón", "Legs": "Pierna", "Recovery": "Recuperación", "Tap any day to open it. Faded means partly done.": "Toca cualquier día para abrirlo. Apagado significa a medias.", "Weigh-in": "Pesaje", "Mon, Wed, Fri — fasted": "Lun, mié, vie — en ayunas", "Weight": "Peso", "Body fat": "Grasa corporal", "Where this is going": "Hacia dónde va esto", "Countdown to abs": "Cuenta atrás para el abdomen", "Coach": "Coach", "Lifts": "Levantamientos", "last 12 sessions": "últimas 12 sesiones", "Copy backup": "Copiar copia de seguridad", "Restore backup": "Restaurar copia", "Test storage": "Probar almacenamiento", "Restart plan from today": "Reiniciar el plan desde hoy", "Erase all 90 days": "Borrar los 90 días", "Tap again — today becomes day 1": "Toca otra vez — hoy pasa a ser el día 1", "Tap again — this cannot be undone": "Toca otra vez — no se puede deshacer", "Paste your backup here": "Pega aquí tu copia de seguridad", "Rest timer": "Temporizador de descanso", "Start": "Iniciar", "Pause": "Pausa", "Restart": "Reiniciar", "Reset": "Reset", "Voice": "Voz", "Muted": "Silencio", "Legs on all three days, calves three times a week, abs daily. Log the weight on every lift — if the numbers are not moving upward, nothing else in here matters.": "Pierna los tres días, gemelos tres veces por semana, abdomen a diario. Registra el peso en cada levantamiento — si los números no suben, nada más de aquí importa.", "Start workout": "Empezar entrenamiento", "Continue workout": "Continuar entrenamiento", "Resume workout": "Retomar entrenamiento", "Start session": "Empezar sesión", "Finish session": "Terminar sesión", "Log again": "Registrar otra", "Clear": "Borrar", "Gym": "Gimnasio", "In the gym": "En el gimnasio", "Session logged": "Sesión registrada", "Planned": "Previsto", "Started": "Empezó", "running": "en marcha", "min": "min", "your average": "tu media", "over": "en", "sessions": "sesiones", "Session type": "Tipo de sesión", "Scheduled for this weekday": "Programado para este día", "Changed from": "Cambiado desde", "— tap it to go back.": "— tócalo para volver.", "One of each pattern, 3 × 10. Tap Random again to shuffle. Tap the scheduled day to go back.": "Uno de cada patrón, 3 × 10. Toca Aleatorio otra vez para barajar. Toca el día programado para volver.", "How to do it": "Cómo se hace", "Watch form": "Ver técnica", "first time": "primera vez", "last": "último", "PB": "RP", "Repeat": "Repetir", "Deload": "Descarga", "Estimate": "Estimación", "Finisher": "Remate", "Week-1 estimate — adjust after your first set.": "Estimación de la semana 1 — ajusta tras la primera serie.", "Repeat this weight until you hit the top of the range on every set.": "Repite este peso hasta llegar al tope del rango en todas las series.", "Short of the range twice — back off 10% and build again.": "Por debajo del rango dos veces — baja un 10% y vuelve a subir.", "Per hand.": "Por mano.", "Reset session": "Reiniciar sesión", "Tap again to clear": "Toca otra vez para borrar", "Reset whole day": "Reiniciar el día entero", "Tap again — also clears food, habits, weigh-in": "Toca otra vez — borra también comida, hábitos y pesaje", "Start this session over — clears every set, logged weight and warm-up tick for this day.": "Empieza esta sesión de cero — borra cada serie, peso registrado y calentamiento de este día.", "30s work": "30 s trabajo", "60s easy": "60 s suave", "Search YouTube for": "Buscar en YouTube", "proper form": "técnica correcta", "Copy link": "Copiar enlace", "Open": "Abrir", "Close": "Cerrar", "Copied ✓": "Copiado ✓", "Select above and copy": "Selecciona arriba y copia", "steps today": "pasos hoy", "target hit": "objetivo cumplido", "to go": "faltan", "of": "de", "days since you last lifted": "días desde tu último entrenamiento", "Do Return session today": "Hacer sesión de Vuelta hoy", "Or shuffle a full body": "O baraja un cuerpo completo", "Do not pick the rotation back up at full weight — that is how comebacks end in week one. Do a <b>Return</b> session today: full body, 60% loads, nothing to failure. Your next normal session eases in at 85%, then you are back to full numbers.": "No retomes la rotación a peso completo — así acaban las vueltas en la primera semana. Haz hoy una sesión de <b>Vuelta</b>: cuerpo completo, cargas al 60%, nada al fallo. La siguiente sesión normal entra al 85%, y después vuelves a los números completos.", "sessions missed this week": "sesiones falladas esta semana", "Missed:": "Fallado:", "Today is a rest day, so it is the right day to make it up. Do the missed session now and continue the normal rotation from tomorrow.": "Hoy es día de descanso, así que es el día para recuperarla. Haz la sesión fallada ahora y sigue la rotación normal desde mañana.", "today": "hoy", "Do": "Hacer", "Close player": "Cerrar reproductor", "done": "hecho", "Log set": "Registrar serie", "Finish workout": "Terminar entrenamiento", "Next:": "Siguiente:", "‹ Prev": "‹ Anterior", "Next ›": "Siguiente ›", "Holding…": "Aguantando…", "rest": "descanso", "Skip": "Saltar", "Last time": "La última vez", "best": "mejor", "each": "cada", "of_": "de", "Session complete": "Sesión completa", "kg lifted": "kg levantados", "new best": "nuevo récord", "new bests": "nuevos récords", "vs last": "vs último", "Done": "Hecho", "Banked. Protein, water, bed by 23:00 — that is where this session actually gets built.": "En el banco. Proteína, agua, a la cama a las 23:00 — ahí es donde se construye esta sesión.", "Most of it done. Log what is missing or leave it — the next session matters more than this one.": "Casi todo hecho. Registra lo que falte o déjalo — la próxima sesión importa más que esta.", "Short session logged. It still counts. Back on schedule next time.": "Sesión corta registrada. Cuenta igual. La próxima, al horario.", "New best": "Nuevo récord", "Session logged. That is the whole job — nothing else today can undo it.": "Sesión registrada. Ese es todo el trabajo — nada de hoy puede deshacerlo.", "Done. The work is banked and the weight goes up next time.": "Hecho. El trabajo está en el banco y el peso sube la próxima vez.", "Finished. Three of these a week for thirteen weeks is what changes the mirror.": "Terminado. Tres de estas a la semana durante trece semanas es lo que cambia el espejo.", "Last few sets. This is the part everyone shortens — do not.": "Últimas series. Esta es la parte que todo el mundo recorta — tú no.", "You are through the hard part. Finish the accessories properly.": "Ya pasaste lo duro. Termina los accesorios como toca.", "Nearly there. The final sets are the ones that actually drive the adaptation.": "Casi. Las últimas series son las que de verdad provocan la adaptación.", "Already started. Momentum is doing the work now — keep ticking.": "Ya has empezado. Ahora la inercia hace el trabajo — sigue marcando.", "In it. Beat one number from last session and today counts.": "Dentro. Supera un número de la última sesión y hoy cuenta.", "Halfway is not done. Keep the rest periods honest and push on.": "La mitad no es el final. Descansos honestos y sigue.", "Deload week — same weights, fewer sets. Resist the urge to add more. This is what lets weeks 10 to 13 be heavy.": "Semana de descarga — mismos pesos, menos series. Resiste la tentación de añadir. Esto es lo que permite que las semanas 10 a 13 sean pesadas.", "Push day": "Día de empuje", "Pull day": "Día de tirón", "Leg day": "Día de pierna", ". You will not feel like it beforehand and you will not regret it afterwards.": ". Antes no te apetecerá y después no te arrepentirás.", "Ninety minutes. That is the entire ask today.": "Noventa minutos. Eso es todo lo que se pide hoy.", "The session you do not feel like doing is the one that separates week 13 from week 3.": "La sesión que no te apetece es la que separa la semana 13 de la semana 3.", "Start with the warm-up. Deciding whether to train is the hardest set of the day.": "Empieza por el calentamiento. Decidir si entrenas es la serie más dura del día.", "Turn up and do the first exercise. The rest follows on its own.": "Preséntate y haz el primer ejercicio. El resto viene solo.", "days unbroken. Rest days are where the fat actually comes off — hit your steps and protect it.": "días seguidos. Los días de descanso es donde de verdad se va la grasa — cumple los pasos y protégelo.", "Weeks six to nine are where people quit. You are in it. Nothing dramatic today — just steps, protein, and sleep.": "Entre la semana seis y la nueve es donde la gente lo deja. Estás ahí. Nada dramático hoy — pasos, proteína y dormir.", "Rest day. Steps, protein, sleep. The unglamorous three that decide this.": "Día de descanso. Pasos, proteína, sueño. Los tres poco glamurosos que deciden esto.", "No lifting today. That does not mean nothing — walk and eat properly.": "Hoy no se levanta. Eso no significa nada de nada — camina y come bien.", "days left. The ones with no session are still part of the count.": "días restantes. Los que no tienen sesión también cuentan.", "Return day done. You will be sore tomorrow and that is normal. Next session: ease in at 85%, then the plan resumes.": "Día de vuelta hecho. Mañana tendrás agujetas y es normal. Próxima sesión: entra al 85% y luego el plan sigue.", "Return day. Light on purpose. Leave three reps in the tank on everything and walk out feeling like you could have done more — that is the point.": "Día de vuelta. Ligero a propósito. Deja tres repeticiones en la recámara en todo y sal con la sensación de que podrías haber hecho más — de eso se trata.", "Rate of loss": "Ritmo de pérdida", "Calorie call": "Decisión de calorías", "Adjusted targets": "Objetivos ajustados", "Composition": "Composición", "Missed sessions": "Sesiones falladas", "Steps this week": "Pasos esta semana", "needs more data": "faltan datos", "Log at least four weigh-ins to get a read on your rate.": "Registra al menos cuatro pesajes para leer tu ritmo.", "Keep logging — needs about ten days of weigh-ins before the trend is meaningful.": "Sigue registrando — hacen falta unos diez días de pesajes para que la tendencia signifique algo.", "Change nothing.": "No cambies nada.", "On target at": "En objetivo a", "kg/week": "kg/semana", "Training days": "Días de entreno", "rest days": "días de descanso", "Protein stays 175 g.": "La proteína se queda en 175 g.", "Two weigh-ins draw the line. Three a week, fasted, same scale.": "Dos pesajes dibujan la línea. Tres por semana, en ayunas, misma báscula.", "since": "desde", "trend": "tendencia", "Weight over time": "Peso en el tiempo", "since your first weigh-in": "desde tu primer pesaje", "Log weights on your lifts and the trends appear here after the second session.": "Registra pesos en tus levantamientos y las tendencias aparecen aquí tras la segunda sesión.", "flat": "plano", "needs a reading": "falta una lectura", "Log a body-fat reading": "Registra una lectura de grasa corporal", "Enter weight and body fat below and this fills in — including the date you should hit each milestone.": "Introduce peso y grasa corporal abajo y esto se rellena — incluida la fecha en que deberías alcanzar cada hito.", "now": "ahora", "measured": "medido", "planned": "previsto", "Toward a visible six-pack (10%)": "Hacia un six-pack visible (10%)", "reached": "alcanzado", "kg to go": "kg por perder", "weeks": "semanas", "under a week": "menos de una semana", "Top abs appear": "Aparecen los abdominales de arriba", "Four-pack visible": "Four-pack visible", "Six-pack in good light": "Six-pack con buena luz", "Six-pack visible": "Six-pack visible", "Defined at rest": "Definido en reposo", "Upper two show in good light.": "Los dos de arriba se ven con buena luz.", "Clear definition standing relaxed.": "Definición clara de pie, relajado.", "Full set visible, not yet at rest.": "Set completo visible, aún no en reposo.", "Showing most of the time. This is the goal.": "Se ve casi siempre. Este es el objetivo.", "Obliques start to show.": "Empiezan a verse los oblicuos.", "Dates assume the planned 0.45 kg/week. Once you have two weeks of weigh-ins these switch to your measured rate. Scale body-fat readings drift by several points, so trust the direction more than the number.": "Las fechas asumen los 0,45 kg/semana previstos. Con dos semanas de pesajes pasan a tu ritmo medido. Las lecturas de grasa de la báscula bailan varios puntos, así que fíate más de la dirección que del número.", "you are at the start": "estás al principio", "you are at stage": "estás en la fase", "Now": "Ahora", "Top abs": "Abdomen alto", "Four-pack": "Four-pack", "Six-pack": "Six-pack", "Visible": "Visible", "Defined": "Definido", "body fat": "de grasa corporal", "You are here": "Estás aquí", "Reached": "Alcanzado", "at your current rate": "a tu ritmo actual", "kg of fat to go": "kg de grasa por perder", "Stage": "Fase", "Flat midsection. Shoulders and arms read as one line.": "Abdomen plano. Hombros y brazos se leen como una sola línea.", "Upper two abs show in good light. Shoulders start to cap.": "Los dos abdominales de arriba se ven con buena luz. Los hombros empiezan a redondearse.", "Waist clearly narrower than the shoulders. Chest line separates.": "Cintura claramente más estrecha que los hombros. La línea del pecho se separa.", "Full set in good light. Arms look bigger without growing — the fat over them is gone.": "Set completo con buena luz. Los brazos parecen más grandes sin crecer — la grasa de encima se ha ido.", "Six-pack standing relaxed. Obliques. This is the goal.": "Six-pack de pie y relajado. Oblicuos. Este es el objetivo.", "Cut at rest, serratus showing. Past the goal — hold it, do not chase it.": "Marcado en reposo, serrato visible. Más allá del objetivo — mantenlo, no lo persigas.", "A schematic of how the shape changes as fat comes off while lean mass holds — not a photo of you. Dates come from your weigh-in trend and move as you do.": "Un esquema de cómo cambia la forma cuando la grasa baja y la masa magra se mantiene — no es una foto tuya. Las fechas salen de tu tendencia de pesajes y se mueven contigo.", "First session": "Primera sesión", "Three in a week": "Tres en una semana", "10 sessions": "10 sesiones", "First new best": "Primer récord", "7-day streak": "Racha de 7 días", "10 weigh-ins": "10 pesajes", "Halfway": "Mitad del camino", "Deload honoured": "Descarga respetada", "30 sessions": "30 sesiones", "90 days done": "90 días hechos", "Each group has its own colour. It brightens with sets this week against a weekly target — anything still dim on Sunday is what next week should hit first.": "Cada grupo tiene su color. Se ilumina con las series de esta semana frente a un objetivo semanal — lo que siga apagado el domingo es lo primero que debe tocar la semana que viene.", "sets this week": "series esta semana", "Calories": "Calorías", "Protein": "Proteína", "Log": "Registrar", "Logged": "Registrado", "logged": "registrado", "Pre-workout": "Pre-entreno", "kcal": "kcal", "g protein": "g de proteína", "Finish by": "Termina antes de", "Lights out": "Luces fuera", "Copied — paste it somewhere safe.": "Copiado — pégalo en un sitio seguro.", "Backup restored.": "Copia restaurada.", "That is not a valid backup.": "Eso no es una copia válida.", "Paste a backup, then tap Restore again.": "Pega una copia y toca Restaurar otra vez.", "Log erased.": "Registro borrado.", "Day 1 is now": "El día 1 es ahora", "Lift history, PBs and weigh-ins kept.": "Historial, récords y pesajes conservados.", "Language": "Idioma"} };
+let LANG = 'en';
+function t(s){ if(LANG==='en' || s==null) return s; const d=I18N[LANG]; return (d && d[s]!==undefined) ? d[s] : s; }
+const LOCALE = () => LANG==='es' ? 'es-ES' : 'en-GB';
+const SESSION_LABEL = k => t({push:'Push',pull:'Pull',legs:'Legs',return:'Return',random:'Random',rest:'Rest'}[k] || k);
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const key=el.dataset.t;
+    /* replace only the last text node so icons inside buttons survive */
+    const nodes=[...el.childNodes].filter(n=>n.nodeType===3 && n.textContent.trim());
+    if(nodes.length) nodes[nodes.length-1].textContent=t(key); else el.textContent=t(key);
+  });
+  document.querySelectorAll('[data-tp]').forEach(el=>{ el.placeholder=t(el.dataset.tp); });
+  document.querySelectorAll('.langsw button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG));
+  if(typeof paint==='function' && $('tmGo')) paint();
+}
+function setLang(l){
+  LANG = l==='es' ? 'es' : 'en';
+  state.opt.lang=LANG; try{ localStorage.setItem('hardreset-lang',LANG); }catch(e){}
+  applyLang();
+  const lib=$('library'); if(lib) delete lib.dataset.built;   /* static content re-renders in the new language */
+  save(); renderAll(); paintSave(); paintVoice();
+}
+
+/* ===================== schedule ===================== */
+const DEFAULT_START='2026-08-25', DAYS = 90, KEY = 'hardreset-v4';
+let START = new Date(2026,7,25);          /* overwritten from state.opt.start after load */
+function applyStart(){
+  const k=(state.opt&&state.opt.start)||DEFAULT_START;
+  const [y,m,d]=k.split('-').map(Number);
+  START=new Date(y,m-1,d);
+}
+const endDate = ()=>addDays(START,DAYS-1);
+const fmtD = d => d.toLocaleDateString(LOCALE(),{day:'numeric',month:'short'});
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays = (d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+const dayIndex = d => Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/86400000);
+const weekOf  = i => Math.floor(Math.max(i,0)/7)+1;
+const phaseOf = i => i<28?0:i<56?1:2;
+const DELOAD_WEEK = 9;                       /* planned back-off week */
+const isDeload = i => weekOf(i)===DELOAD_WEEK;
+/* deload keeps the weight but cuts the sets — recovery, not a week off */
+const deloadSets = n => Math.max(2, Math.ceil(n*0.65));
+const PHASE_NAME = ['Foundation','Build','Sharpen'];
+Object.assign(I18N.es,{Foundation:'Base',Build:'Construcción',Sharpen:'Afinado','Do not chase them. Pick the rotation back up with':'No las persigas. Retoma la rotación con','today and carry on from there.':'hoy y sigue desde ahí.','Today is a rest day, so it is the right day to make it up. Do the missed session now and continue the normal rotation from tomorrow.':'Hoy es día de descanso, así que es el día para recuperarla. Haz la sesión fallada ahora y sigue la rotación normal desde mañana.'});
+const STEPS = ['8,000 steps','10,000 steps','12,000 steps'];
+const $ = id => document.getElementById(id);
+
+/* ===================== muscle taxonomy ===================== */
+/* one colour per muscle group — used in rows, the player, the load bars and the heatmap */
+const MCOL = { chest:'#FF6F7D', shoulders:'#FFA94D', arms:'#FFD84D', core:'#9FE870',
+               back:'#3DD6C4', quads:'#58A6FF', post:'#A78BFA', calves:'#F06BC5', cond:'#93A9B8' };
+const GROUPS = {
+  chest:'Chest', back:'Back', shoulders:'Shoulders', arms:'Arms',
+  quads:'Quads', post:'Hams / Glutes', calves:'Calves', core:'Core', cond:'Conditioning'
+};
+
+/* ex: n name, s sets, r reps by phase, g analytics bucket, m [primary, ...secondary], c cue */
+const E = (n,s,r,g,m,c)=>({n,s,r,g,m,c});
+
+const PUSH = { key:'push', name:'Push + Quads', ex:[
+  E('Barbell bench press',3,['8–10','6–8','6–8'],'chest',['Chest','Front delts','Triceps'],
+    'Shoulder blades pinned back and down into the bench. Bar to the lower chest, elbows about 45° from the torso — not flared straight out. Drive your feet into the floor.'),
+  E('Incline dumbbell press',3,['10','8–10','10'],'chest',['Upper chest','Front delts'],
+    'Bench at 30°, no steeper, or it becomes a shoulder press. Start at chest level, press up and slightly inward. Do not clank the dumbbells at the top.'),
+  E('Seated dumbbell shoulder press',3,['10','8','10'],'shoulders',['Front delts','Side delts','Triceps'],
+    'Back flat against the pad. Press from ear height and stop just short of lockout so the delts hold the tension instead of the joints.'),
+  E('Cable lateral raise',3,['15','15','15'],'shoulders',['Side delts'],
+    'Cable running behind your body, lead with the elbow, stop at shoulder height. Light weight — if you are swinging, it is too heavy. This is the lift that widens your shoulders and narrows your waist by comparison.'),
+  E('Bulgarian split squat',3,['10/leg','12/leg','12/leg'],'quads',['Quads','Glutes','Adductors'],
+    'Rear foot on the bench, front foot far enough forward that the shin stays roughly vertical. Drop straight down, drive through the front heel. Brutal, and the single best quad and glute builder in the programme.'),
+  E('Leg extension',3,['15','15','20'],'quads',['Quads'],
+    'Squeeze hard for a full second at the top, then lower over 2–3 seconds. The slow negative is where the quad growth comes from.'),
+  E('Standing calf raise — heavy',4,['12','10','12'],'calves',['Gastrocnemius'],
+    'Heaviest calf work of the week. Three-second pause at the very bottom with the heel dropped as far as it goes, then drive up and hold two seconds at the top. The loaded stretch is what builds them — bouncing is wasted effort.'),
+  E('Rope triceps pushdown',3,['12','12','12–15'],'arms',['Triceps'],
+    'Elbows locked to your sides the whole set. Spread the rope apart at the bottom, full stretch at the top.'),
+  E('Weighted hanging knee raise',3,['12','12','15'],'core',['Lower abs','Hip flexors'],
+    'Dumbbell held between the feet. Curl the pelvis up toward the ribs — if the legs are just swinging forward, you are using hip flexors, not abs.'),
+  E('Cable crunch',3,['15','15','20'],'core',['Upper abs'],
+    'Kneel, rope beside your ears, hips locked. Crunch the ribs toward the hips and let the spine round. If the hips move, it is a lat pulldown.')
+], fin:['Treadmill 15 min, 10–12% incline, 5.5 km/h, hands off the rails','Bike: 8 rounds of 30 s hard / 60 s easy. Hard means you could not talk','Bike: 10 rounds of 30 s hard / 60 s easy'] };
+
+const PULL = { key:'pull', name:'Pull + Hamstrings', ex:[
+  E('Pull-up or lat pulldown',3,['8–10','6–8','AMRAP'],'back',['Lats','Biceps','Mid back'],
+    'Chest up, pull the elbows down and back toward the ribs rather than thinking hands-to-bar. Full stretch at the top of every rep. Lat width is what creates the V-taper.'),
+  E('Barbell or chest-supported row',3,['10','8','10'],'back',['Mid back','Lats','Rear delts'],
+    'Torso around 45°, pull to the belly button, hold a beat. If your lower back is jerking the weight, drop the load.'),
+  E('Seated cable row',3,['12','10','12'],'back',['Mid back','Lats'],
+    'Neutral spine, do not lean back past vertical. Squeeze the shoulder blades together for a full second before letting the weight travel forward.'),
+  E('Barbell hip thrust',3,['10','8','10'],'post',['Glutes','Hamstrings'],
+    'Shoulder blades on the bench, chin tucked. Drive through the heels until hips are level with knees and shoulders, then squeeze hard. Use a pad or it will hurt.'),
+  E('Lying leg curl',3,['15','12','15'],'post',['Hamstrings'],
+    'Hips pressed into the pad so they cannot lift. Curl fast, lower over 3 seconds. Pointed toes shift more work onto the hamstrings.'),
+  E('Seated calf raise — volume',4,['20','20','25'],'calves',['Soleus'],
+    'Bent knee targets the soleus underneath, which pushes the whole calf outward and adds width. Two-second pause at the bottom stretch, full squeeze at the top. It should burn badly.'),
+  E('Face pull',3,['15','15','15'],'shoulders',['Rear delts','Rotator cuff','Traps'],
+    'Rope at eye height. Pull toward the forehead, rotate so knuckles finish facing backward. This one is for shoulder health — light and high-rep.'),
+  E('Dumbbell curl',3,['12','10','12'],'arms',['Biceps'],
+    'Elbows pinned to the ribs, zero swing. Turn the pinky up at the top for the full contraction.'),
+  E('Hammer curl',2,['12','12','15'],'arms',['Brachialis','Forearms'],
+    'Neutral grip, thumbs up throughout. Hits the brachialis under the biceps, which pushes the biceps up and thickens the arm from the side.'),
+  E('Weighted decline sit-up',3,['12','12','15'],'core',['Upper abs'],
+    'Plate on the chest. Roll up one vertebra at a time rather than snapping up, and lower under control — do not drop back.'),
+  E('Plank',3,['45s','60s','75s'],'core',['Deep core','Obliques'],
+    'Ribs down, glutes squeezed, one straight line head to heels. The moment the lower back sags, the set is over.')
+], fin:['Rower 15 min steady, 22–24 strokes per minute, conversational','Rower 12 min: 40 s hard / 80 s easy','Rower 15 min: 40 s hard / 80 s easy'] };
+
+const LEGS = { key:'legs', name:'Legs — heavy', ex:[
+  E('Back squat',4,['8–10','6–8','8'],'quads',['Quads','Glutes','Core'],
+    'Bar on the rear delts, brace hard before unracking. Sit down and back, break parallel if mobility allows, knees tracking over the toes. Depth builds legs — half squats do not.'),
+  E('Romanian deadlift',3,['10','8','10'],'post',['Hamstrings','Glutes','Lower back'],
+    'Soft knees, bar dragging close to the legs, hips pushed back until you feel a real hamstring stretch. Flat back throughout. Stop when the stretch runs out, not when the bar hits the floor.'),
+  E('Leg press',3,['12','12','15'],'quads',['Quads','Glutes'],
+    'Feet mid-platform, shoulder-width. Lower until the hips start to tuck under, no further. Never lock the knees at the top.'),
+  E('Walking lunge',3,['12/leg','14/leg','16/leg'],'quads',['Quads','Glutes','Adductors'],
+    'Long stride, upright torso, back knee brushing the floor. Drive through the front heel. Add dumbbells once bodyweight feels easy.'),
+  E('Leg extension',3,['15','15','20'],'quads',['Quads'],
+    'Squeeze a full second at the top, lower over 2–3 seconds. The slow negative is the growth stimulus.'),
+  E('Standing calf raise',4,['15','15','20'],'calves',['Gastrocnemius'],
+    'Full stretch at the bottom, two-second pause at the top. Straight knee targets the gastrocnemius — the part that gives calves their shape.'),
+  E('Seated calf raise',3,['20','20','25'],'calves',['Soleus'],
+    'Bent knee shifts work to the soleus, which adds width to the lower leg. Same rule: pause and squeeze at the top.'),
+  E('Ab wheel rollout',3,['10','12','15'],'core',['Deep core','Upper abs'],
+    'Start from the knees. Tuck the pelvis, keep ribs down. Roll out only as far as you can without the lower back arching, then pull back with the abs.'),
+  E('Hanging leg raise',3,['12','12','15'],'core',['Lower abs'],
+    'Legs straight if flexibility allows, bent if not. Curl the pelvis up at the top, control the descent, no swinging.')
+], fin:['10 min easy walk to flush the legs','Sled push 10 × 20 m, or stair climber 10 min at a pace you can hold','Sled push 12 × 20 m, or stair climber 12 min'] };
+
+const REST = { key:'rest', name:'Recovery + core', ex:[
+  E('Easy movement 20–30 min',1,['walk / swim / cycle','walk / swim / cycle','walk / swim / cycle'],'cond',['Aerobic base'],
+    'Zone 2 — you should be able to hold a conversation throughout. This is recovery and fat loss, not a workout. Do not turn it into one.'),
+  E('Hollow hold',3,['30s','40s','45s'],'core',['Deep core','Upper abs'],
+    'Lower back pressed flat into the floor, arms overhead, legs extended, ribs pulled down. If the back lifts, bend the knees to shorten the lever.'),
+  E('Reverse crunch',3,['15','18','20'],'core',['Lower abs'],
+    'Lift the hips off the floor toward the ceiling, not just the knees toward the chest. A small range done properly beats a big sloppy one.'),
+  E('Side plank',3,['30s/side','40s/side','45s/side'],'core',['Obliques','Deep core'],
+    'Feet stacked, hips pushed high, body in one line. Do not let the hips rotate forward or drift back.'),
+  E('Dead bug',3,['10/side','12/side','12/side'],'core',['Deep core'],
+    'Lower back glued to the floor throughout. Extend opposite arm and leg slowly, breathing out on the extension. Slow beats fast.')
+], fin:null };
+
+/* colour identity per session type */
+const RETURN = { key:'return', name:'Return — full body', ex:[
+  E('Back squat',3,['8','8','8'],'quads',['Quads','Glutes','Core'],
+    'Light. Two warm-up sets with the bar, then three working sets at about 60% of your last logged weight. Full depth, controlled. The goal today is to remind the pattern, not to test it.'),
+  E('Barbell bench press',3,['8','8','8'],'chest',['Chest','Front delts','Triceps'],
+    'Around 60% of your last bench. Pause briefly on the chest. Leave three reps in the tank on every set — if you could not do three more, it is too heavy for a return day.'),
+  E('Barbell or chest-supported row',3,['10','10','10'],'back',['Mid back','Lats','Rear delts'],
+    'Moderate weight, full squeeze at the top. Your back loses tightness fastest during a break; this wakes it up.'),
+  E('Romanian deadlift',2,['10','10','10'],'post',['Hamstrings','Glutes','Lower back'],
+    'Light and slow. The hamstrings will be the sorest thing tomorrow if you push this, so do not. Two sets, stop well short of a real stretch limit.'),
+  E('Seated dumbbell shoulder press',2,['10','10','10'],'shoulders',['Front delts','Side delts','Triceps'],
+    'Dumbbells you could press for fifteen. Shoulders are the joint most likely to complain after time off — keep it clean.'),
+  E('Lying leg curl',2,['12','12','12'],'post',['Hamstrings'],'Light. Three-second lowering.'),
+  E('Standing calf raise',3,['15','15','15'],'calves',['Gastrocnemius'],'Moderate, full range, two-second pause at the top. Calves recover fast — these can be close to normal.'),
+  E('Plank',3,['45s','45s','45s'],'core',['Deep core','Obliques'],'Ribs down, glutes squeezed. If you shake, that is fine — it is day one.'),
+  E('Hanging knee raise',2,['12','12','12'],'core',['Lower abs','Hip flexors'],'Bodyweight only today.')
+], fin:['10 min easy walk','10 min easy walk','10 min easy walk'] };
+
+const ACCENT = { push:'#FF6B2C', pull:'#4FA8E8', legs:'#F5C542', rest:'#35C48C', return:'#B98CF5', random:'#FF8FAB' };
+
+const SESSION = { 2:PUSH, 4:PULL, 6:LEGS };
+const BYKEY = { push:PUSH, pull:PULL, legs:LEGS, rest:REST, return:RETURN };
+/* one of each pattern, drawn from the programme, 3 × 10 everywhere. For a day
+   off the rotation when you just want to train. */
+const RANDOM_POOL = {
+  push:['Barbell bench press','Incline dumbbell press','Seated dumbbell shoulder press'],
+  pull:['Pull-up or lat pulldown','Barbell or chest-supported row','Seated cable row'],
+  legs:['Back squat','Leg press','Bulgarian split squat','Walking lunge'],
+  hinge:['Romanian deadlift','Barbell hip thrust','Lying leg curl'],
+  small:['Cable lateral raise','Face pull','Rope triceps pushdown','Dumbbell curl','Hammer curl','Leg extension'],
+  calves:['Standing calf raise','Seated calf raise'],
+  core:['Hanging leg raise','Cable crunch','Ab wheel rollout','Weighted decline sit-up','Plank']
+};
+function shuffleWorkout(seed){
+  let s=seed>>>0 || 1; const rnd=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; };
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const names=[pick(RANDOM_POOL.push),pick(RANDOM_POOL.pull),pick(RANDOM_POOL.legs),pick(RANDOM_POOL.hinge),pick(RANDOM_POOL.small),pick(RANDOM_POOL.calves),pick(RANDOM_POOL.core)];
+  return names;
+}
+function randomSession(names){
+  const ex=names.map(n=>{ const e=findExercise(n); if(!e) return null;
+    const timed=/s$/.test(String(e.r[0]));
+    return {...e, s:3, r: timed ? e.r : ['10','10','10']}; }).filter(Boolean);
+  return { key:'random', name:'Random full body', ex, fin:['10 min easy walk','10 min easy walk','10 min easy walk'] };
+}
+const sessionFor = d => {
+  const r = (typeof state!=='undefined' && state.d) ? state.d[ymd(d)] : null;
+  if(r && r.override==='random' && Array.isArray(r.randomEx)) return randomSession(r.randomEx);
+  if(r && r.override && BYKEY[r.override]) return BYKEY[r.override];
+  return SESSION[d.getDay()] || REST;
+};
+function setRandom(date, reseed){
+  const r=rec(ymd(date));
+  const seed=(reseed? Date.now() : (dayIndex(date)+1)*7919) & 0xffffffff;
+  r.override='random'; r.randomEx=shuffleWorkout(seed);
+  r.sets={}; r.load={}; r.warm={}; r.open={};
+  save(); flush(true); renderAll();
+}
+const isLifting = d => sessionFor(d).key!=='rest';
+
+/* ===================== warm-ups ===================== */
+const WARM = {
+  push:[['5 min bike or rower','Easy enough to talk. The job is a light sweat, nothing more.',300],
+        ['Arm circles','15 small forward, 15 small backward, then 10 big each way. Shoulders only, no shrugging.',0],
+        ['Band pull-apart','20 reps, band at chest height, arms straight. Squeeze the shoulder blades at the end of each rep.',0],
+        ['Scapular push-up','10 reps in a push-up position. Arms stay locked — only the shoulder blades move, together then apart.',0],
+        ['Empty bar bench','15 reps with the bar, same bar path you will use loaded. Pause on the chest for the last 5.',0],
+        ['Bodyweight squat','10 slow reps, heels down, to full depth. Split squats come later and they will not forgive cold hips.',0]],
+  pull:[['5 min bike or rower','Easy pace. Rower if there is one — it warms the back you are about to train.',300],
+        ['Dead hang','30 s from the pull-up bar, shoulders relaxed. Decompresses the spine and wakes the grip.',30],
+        ['Band pull-apart','20 reps, straight arms, squeeze at the end.',0],
+        ['Scapular pull-up','10 reps hanging: pull the shoulder blades down and together without bending the elbows. This is the first inch of every pull-up.',0],
+        ['Cat-cow','10 slow reps on all fours, moving one vertebra at a time.',0],
+        ['Glute bridge','15 reps, 2 s squeeze at the top. Primes the hip thrusts so the first working set is not the warm-up.',0]],
+  legs:[['5 min bike','Easy pace. Do not skip this one — cold knees under a squat bar is how the plan ends.',300],
+        ['Leg swings','10 per leg forward and back, then 10 per leg side to side. Hold something, stay tall.',0],
+        ['Bodyweight squat','15 reps, each one a little deeper than the last. Knees out, chest up.',0],
+        ['Walking lunge','10 per leg, no weight, back knee kissing the floor.',0],
+        ['Empty bar squat','10 reps with the bar, then two ramp-up sets: about 50% × 5 and 75% × 3 before your first working set.',0],
+        ['Bodyweight calf raise','20 reps off a step, full stretch at the bottom, pause at the top.',0]],
+  return:[['8 min bike or rower','Longer than usual — you have been away and everything is stiff.',480],
+        ['Cat-cow','10 slow reps.',0],
+        ['Leg swings','10 per leg each direction.',0],
+        ['Band pull-apart','20 reps.',0],
+        ['Bodyweight squat','15 reps, going deeper each rep.',0],
+        ['Empty bar squat','10 reps, then one ramp-up set at 50%.',0],
+        ['Empty bar bench','15 reps.',0]],
+  rest:[['Cat-cow','10 slow reps.',0],
+        ['Hip flexor stretch','45 s per side, back knee down, squeeze the glute of the kneeling leg. Counters the desk.',45],
+        ['Thoracic rotation','10 per side on all fours, hand behind head, elbow to the ceiling.',0]]
+};
+
+/* ===================== daily + food ===================== */
+/* [title, subtext — or a function of (isTrain, phase) when it depends on the day] */
+/* [title, subtext, when] — subtext and when may be functions of (isTrain, phase) */
+const DAILY = [
+  ['Protein hit', '175 g. Four palm-sized portions of meat, fish or eggs plus two shakes gets you there. This is the one number that never moves.', 'Every meal'],
+  ['Calories logged', (t)=> (t?'2,450':'2,050')+' today. Log everything — the oil in the pan, the bites while cooking, the handful of nuts.', 'After each meal'],
+  ['3 L water', 'A 1 L bottle emptied three times. First one gone before lunch.', '12:00 · 17:00 · 22:00'],
+  ['Steps target', (t,ph)=> ['8,000 steps','10,000 steps','12,000 steps'][ph]+'. Walk home from the station, take the stairs, one call on foot. Rest days are where this matters most.', 'By 21:00'],
+  ['Abs done', (t)=> t ? 'Covered in tonight’s session — the two ab moves at the end of the list. Do not skip them because the lifts are finished.'
+                       : '10 min at home: hollow hold 3 × 30 s, reverse crunch 3 × 15, side plank 3 × 30 s each side, dead bug 3 × 10 each side. They are in the Session card below with cues.', (t)=> t?'21:00':'19:00'],
+  ['7–8 h sleep', (t)=> 'Lights out '+(t?'23:30':'22:45')+'. Phone charging outside the bedroom. Sleep is where the muscle is actually kept.', (t)=> t?'23:30':'22:45'],
+  ['Zero liquid calories', 'Water, black coffee, tea. No juice, no sugared coffee, no beer. Through week 12 — then we talk.', 'All day']
+];
+Object.assign(I18N.es,{'Every meal':'Cada comida','After each meal':'Tras cada comida','By 21:00':'Antes de las 21:00','All day':'Todo el día','Show details':'Ver detalles'});
+
+/* Six slots a day. Training days carry the carbs around the 20:00 session;
+   rest days hold protein and drop starch. [time, slot, detail, kcal, protein] */
+const SLOT_T=['07:00','10:30','12:30','18:15','21:40','23:00'];
+const SLOT_R=['07:00','10:30','12:30','16:00','19:30','21:45'];
+const NAMES =['Breakfast','Mid-morning','Lunch','Mid-afternoon','Dinner','Evening'];
+const TRAIN_MAINS={   /* breakfast / lunch / dinner rotate; the snack slots are fixed */
+  2:[['70 g oats in milk, 1 scoop whey, banana, 15 g peanut butter',600,42],['180 g chicken breast, 150 g rice, peppers, kimchi',650,50],['180 g lean beef, 150 g potatoes, spinach — straight after the gym',650,48]],
+  4:[['4-egg omelette, spinach, 2 slices wholegrain toast',560,38],['180 g ground chicken, 150 g rice, cabbage, ginger + soy',640,48],['200 g cod, 150 g rice, broccoli, sesame — straight after the gym',620,50]],
+  6:[['70 g oats in milk, 1 scoop whey, banana, 20 g walnuts',620,40],['180 g lean beef, 150 g rice, onion + peppers',660,46],['200 g roast chicken, 180 g potatoes, roasted vegetables — straight after the gym',680,55]]
+};
+const TRAIN_SNACKS=[['200 g Greek yogurt + 10 g almonds',190,21],['Apple + 3 rice cakes with honey — fuel for the session',220,3],['150 g cottage cheese, then lights out',150,20]];
+const REST_MAINS={
+  1:[['3 eggs + 2 whites, 1 slice wholegrain toast, ½ avocado',450,32],['180 g chicken breast, big salad, 100 g chickpeas, olive oil + lemon',550,52],['170 g salmon, broccoli + mushrooms, 120 g sweet potato',600,40]],
+  3:[['250 g Greek yogurt, 30 g granola, blueberries',450,30],['2 tins tuna, 1 slice wholegrain, cucumber + tomato salad',480,48],['200 g chicken thigh (skin off), roasted cauliflower, 100 g quinoa',600,50]],
+  5:[['Smoothie: 1 scoop whey, 250 ml milk, blueberries, spinach, 15 g oats',400,38],['Leftover chicken 180 g, big salad, 100 g lentils',540,50],['200 g turkey or chicken meatballs, courgette noodles, tomato sauce',560,52]],
+  0:[['3 eggs in tomato + pepper sauce, 1 slice wholegrain',480,26],['150 g salmon, 120 g rice, edamame, cucumber',600,42],['Free meal — under 800 kcal, protein in it, no alcohol',800,40]]
+};
+const REST_SNACKS=[['1 scoop whey in water + apple',210,26],['2 boiled eggs, or 150 g edamame',160,14],['Casein or whey in water',130,25]];
+function mealsFor(d){
+  const dow=d.getDay(), train=!!SESSION[dow] || (sessionFor(d).key!=='rest');
+  const mains = train ? (TRAIN_MAINS[dow]||TRAIN_MAINS[2]) : (REST_MAINS[dow]||REST_MAINS[1]);
+  const sn = train ? TRAIN_SNACKS : REST_SNACKS, t = train ? SLOT_T : SLOT_R;
+  const rows=[mains[0], sn[0], mains[1], sn[1], mains[2], sn[2]];
+  return rows.map((m,i)=>[t[i], (train&&i===3)?'Pre-workout':NAMES[i], m[0], m[1], m[2]]);
+}
+
+/* gym slot by weekday — evening beats the heat, early enough to protect sleep */
+const GYM = { 2:['20:00','21:15'], 4:['20:00','21:15'], 6:['20:00','21:15'] };
+const BEDTIME = { 2:'23:30', 4:'23:30', 6:'23:30', 0:'22:45', 1:'22:45', 3:'22:45', 5:'23:00' };
+const KCAL = { train:['2,450 kcal','175 g P','250 g C','70 g F'], rest:['2,050 kcal','175 g P','160 g C','72 g F'] };
+
+/* Exercise pictograms. 48×48 viewBox, stroke-only, one weight.
+   body = figure strokes (bone), gear = equipment strokes (muted). */
+const PICTO = {
+  'bench press': { body:'M14 30 L34 30 L40 38 L40 44 M18 30 L18 16 M24 30 L24 16', head:[10,30], gear:'M4 34 H40 M8 34 V44 M36 34 V44 M6 16 H30 M8 12 V20 M28 12 V20' },
+  'incline press': { body:'M28 22 L16 36 L10 44 M26 24 L18 10 M30 20 L34 8', head:[32,18], gear:'M4 44 H44 M8 44 L32 18 M14 7 H22 M16 4 V10 M20 4 V10 M30 5 H38 M32 2 V8 M36 2 V8' },
+  'shoulder press': { body:'M24 42 V26 M24 26 L16 30 M24 26 L32 30 M24 26 L18 18 L18 10 M24 26 L30 18 L30 10 M18 42 V34 M30 42 V34', head:[24,14], gear:'M12 10 H24 M24 10 H36 M14 7 V13 M34 7 V13' },
+  'lateral raise': { body:'M24 42 V22 M24 22 L10 18 M24 22 L38 18 M20 42 L24 30 L28 42', head:[24,14], gear:'M8 16 V20 M12 15 V21 M36 15 V21 M40 16 V20' },
+  'split squat': { body:'M18 10 L18 20 L12 28 L14 40 M18 20 L28 24 L34 34 M18 20 L14 26 M18 20 L22 28', head:[18,6], gear:'M30 34 H44 M32 34 V42 M42 34 V42 M34 32 H40' },
+  'leg extension': { body:'M20 14 L20 28 L30 28 L30 40 M20 28 L28 42 M20 18 L26 24', head:[20,8], gear:'M14 28 V44 M14 32 H18 M30 44 H40 M26 42 H40 M38 38 V44' },
+  'calf raise standing': { body:'M24 8 V28 M24 28 L20 42 M24 28 L28 42 M24 12 L18 18 M24 12 L30 18', head:[24,4], gear:'M8 44 H40 M14 44 V40 M34 44 V40 M18 36 H30' },
+  'calf raise seated': { body:'M16 12 L16 26 L30 26 L30 38 M16 26 L26 38 M16 16 L24 22', head:[16,6], gear:'M10 26 V44 M26 44 H40 M34 40 V44 M24 32 H36' },
+  'triceps pushdown': { body:'M24 42 V22 M24 22 L22 30 L30 32 M24 22 L26 30 L34 32 M20 42 L24 32 M28 42 L24 32', head:[24,14], gear:'M36 6 V32 M30 32 L36 30 L38 36' },
+  'hanging knee raise': { body:'M24 42 V18 M14 8 L24 18 M34 8 L24 18 M24 30 L34 32 L36 40', head:[24,24], gear:'M8 8 H40' },
+  'cable crunch': { body:'M20 18 L22 30 L30 30 L30 40 M22 30 L26 40 M20 18 L12 22 M20 18 L26 20', head:[20,12], gear:'M36 4 V12 M36 12 L26 20 L24 14 M8 40 H40' },
+  'pull-up': { body:'M24 42 V20 M14 8 L24 20 M34 8 L24 20 M24 30 L20 42 M24 30 L28 42', head:[24,24], gear:'M8 8 H40 M14 4 V8 M34 4 V8' },
+  'row': { body:'M10 16 L26 24 L30 36 M26 24 L36 34 M26 24 L22 32 L16 32 M16 32 L18 38', head:[8,12], gear:'M8 38 H24 M10 32 V44 M22 32 V44 M8 32 H26' },
+  'cable row': { body:'M18 16 L18 30 L30 30 L30 40 M18 30 L28 40 M18 18 L28 22', head:[18,10], gear:'M42 22 H32 L28 22 M42 18 V26 M8 40 H40 M14 30 V40' },
+  'hip thrust': { body:'M10 26 L20 28 L28 20 L36 22 L38 36 M28 20 L30 32 L22 32', head:[8,22], gear:'M20 10 H36 M22 7 V13 M34 7 V13 M26 16 V20 M6 26 V40 M4 26 H12' },
+  'leg curl': { body:'M8 24 L24 24 L34 24 M34 24 L40 14 M24 24 L22 30', head:[6,20], gear:'M4 28 H44 M8 28 V40 M40 28 V40 M42 10 H38 M44 12 V8' },
+  'face pull': { body:'M24 42 V22 M24 22 L16 14 L22 14 M24 22 L32 14 L26 14 M20 42 L24 32 L28 42', head:[24,16], gear:'M40 4 V10 M40 10 L30 12 M30 12 L26 10 M30 12 L26 14' },
+  'curl': { body:'M24 42 V22 M24 22 L16 30 L18 22 M24 22 L32 30 L30 22 M20 42 L24 32 L28 42', head:[24,14], gear:'M14 20 V24 M20 20 V24 M28 20 V24 M34 20 V24' },
+  'hammer curl': { body:'M24 42 V22 M24 22 L16 30 L18 22 M24 22 L32 30 L30 22 M20 42 L24 32 L28 42', head:[24,14], gear:'M16 18 H20 M16 26 H20 M28 18 H32 M28 26 H32' },
+  'decline sit-up': { body:'M14 20 L24 28 L32 24 L40 30 M24 28 L30 32 L36 30', head:[12,16], gear:'M8 36 L40 22 M38 20 V26 M10 36 V44 M36 32 H44' },
+  'plank': { body:'M8 20 L24 26 L40 32 M8 20 L8 32 M24 26 L28 36 M40 32 L42 40', head:[6,16], gear:'M4 40 H44' },
+  'squat': { body:'M24 10 V24 M24 24 L16 32 L18 42 M24 24 L32 32 L30 42 M24 12 L16 10 M24 12 L32 10', head:[24,5], gear:'M8 10 H40 M10 7 V13 M38 7 V13' },
+  'romanian deadlift': { body:'M12 14 L24 20 L28 32 L28 42 M24 20 L30 30 L30 42 M24 20 L22 34', head:[10,10], gear:'M14 34 H30 M16 31 V37 M28 31 V37' },
+  'leg press': { body:'M16 28 L28 24 M28 24 L34 16 L40 20 M28 24 L36 22 L40 26 M16 28 L20 34', head:[12,26], gear:'M6 36 H26 M8 36 V44 M26 36 L30 22 M40 12 L44 30 M38 10 L46 10' },
+  'lunge': { body:'M20 10 V22 M20 22 L12 30 L12 42 M20 22 L30 28 L30 42 M20 14 L16 20 M20 14 L26 20', head:[20,5], gear:'M12 26 V28 M30 24 V26' },
+  'ab wheel': { body:'M12 22 L20 28 L30 24 L38 20 M12 22 L12 30 M20 28 L22 36', head:[10,18], gear:'M4 40 H44 M38 20 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0' },
+  'hanging leg raise': { body:'M24 42 V18 M14 8 L24 18 M34 8 L24 18 M24 30 L36 26 L42 28', head:[24,24], gear:'M8 8 H40' },
+  'walk': { body:'M24 10 V24 M24 24 L18 32 L16 42 M24 24 L30 32 L34 40 M24 14 L18 20 M24 14 L32 18', head:[24,5], gear:'M6 42 H42' },
+  'hollow hold': { body:'M10 30 L22 34 L34 30 L42 22 M10 30 L6 22 M22 34 L30 38', head:[8,26], gear:'M4 42 H44' },
+  'reverse crunch': { body:'M8 32 L22 32 L28 24 L26 16 M22 32 L18 24 L22 18', head:[6,28], gear:'M4 40 H44' },
+  'side plank': { body:'M10 28 L26 24 L42 20 M10 28 L12 36 M26 24 L28 34 M42 20 L44 28', head:[8,24], gear:'M4 40 H44' },
+  'dead bug': { body:'M10 30 L22 30 L34 30 M14 30 L10 20 M22 30 L28 20 M30 30 L36 22', head:[8,26], gear:'M4 40 H44' },
+  'cat cow': { body:'M10 22 L24 18 L38 22 M12 22 L12 34 M36 22 L36 34', head:[8,18], gear:'M4 40 H44' },
+  'band pull-apart': { body:'M24 42 V22 M24 22 L12 20 M24 22 L36 20 M20 42 L24 32 L28 42', head:[24,14], gear:'M12 18 Q24 16 36 18' },
+  'arm circles': { body:'M24 42 V22 M24 22 L12 14 M24 22 L36 30 M20 42 L24 32 L28 42', head:[24,14], gear:'M10 8 a8 8 0 1 0 0.1 0' },
+  'dead hang': { body:'M24 42 V18 M14 8 L24 18 M34 8 L24 18 M24 30 L22 42 M24 30 L26 42', head:[24,24], gear:'M8 8 H40' },
+  'leg swings': { body:'M20 10 V24 M20 24 L20 42 M20 24 L36 30 M20 14 L12 16 M20 14 L28 16', head:[20,5], gear:'M6 42 H40 M34 26 q6 2 8 8' },
+  'bike': { body:'M20 14 L28 22 L24 30 L30 36 M28 22 L36 24', head:[18,10], gear:'M14 36 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M38 36 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M14 36 L24 30 L38 36 M36 24 L40 22' },
+  'row machine': { body:'M20 16 L20 28 L32 28 L34 38 M20 28 L30 38 M20 18 L30 24', head:[20,10], gear:'M8 38 H42 M38 20 L30 24 M40 16 V24' },
+  'stretch': { body:'M20 12 V26 M20 26 L12 34 L12 42 M20 26 L30 32 L36 30 M20 16 L14 20 M20 16 L28 18', head:[20,6], gear:'M4 42 H44' },
+  'glute bridge': { body:'M8 28 L20 24 L30 24 L36 32 L36 40 M20 24 L14 36', head:[6,30], gear:'M4 40 H44' },
+  'scapular': { body:'M24 42 V18 M16 10 L24 18 M32 10 L24 18 M24 30 L22 42 M24 30 L26 42', head:[24,24], gear:'M8 8 H40 M18 14 l-3 3 M30 14 l3 3' }
+};
+/* which pictogram an exercise name maps to */
+const ALIAS = [
+  ['barbell bench','bench press'],['empty bar bench','bench press'],['incline dumbbell','incline press'],['shoulder press','shoulder press'],
+  ['lateral raise','lateral raise'],['split squat','split squat'],['leg extension','leg extension'],['standing calf','calf raise standing'],
+  ['bodyweight calf','calf raise standing'],['seated calf','calf raise seated'],['pushdown','triceps pushdown'],['hanging knee','hanging knee raise'],
+  ['hanging leg','hanging leg raise'],['cable crunch','cable crunch'],['pull-up or lat','pull-up'],['scapular pull','scapular'],['scapular push','scapular'],
+  ['chest-supported row','row'],['cable row','cable row'],['hip thrust','hip thrust'],['leg curl','leg curl'],['face pull','face pull'],
+  ['hammer curl','hammer curl'],['dumbbell curl','curl'],['decline sit','decline sit-up'],['side plank','side plank'],['plank','plank'],
+  ['back squat','squat'],['empty bar squat','squat'],['bodyweight squat','squat'],['romanian','romanian deadlift'],['leg press','leg press'],
+  ['lunge','lunge'],['ab wheel','ab wheel'],['easy movement','walk'],['walk','walk'],['hollow','hollow hold'],['reverse crunch','reverse crunch'],
+  ['dead bug','dead bug'],['cat-cow','cat cow'],['pull-apart','band pull-apart'],['arm circles','arm circles'],['dead hang','dead hang'],
+  ['leg swings','leg swings'],['bike','bike'],['rower','row machine'],['stretch','stretch'],['thoracic','cat cow'],['glute bridge','glute bridge'],
+  ['treadmill','walk'],['sled','walk'],['stair','walk']
+];
+function pictoKey(name){ const n=name.toLowerCase(); const hit=ALIAS.find(([k])=>n.includes(k)); return hit?hit[1]:null; }
+function picto(name, cls){
+  const k=PICTO[name]?name:pictoKey(name), p=k&&PICTO[k]; if(!p) return '';
+  return `<svg class="pic ${cls||''}" viewBox="0 0 48 48" aria-hidden="true"><path class="pg" d="${p.gear}"/><path class="pb" d="${p.body}"/><circle class="ph" cx="${p.head[0]}" cy="${p.head[1]}" r="3.2"/></svg>`;
+}
+
+/* what each movement does for the physique — shown in the library and the player */
+const BUILDS = {
+  'bench press':'Chest thickness and the line down the middle of the pecs. The strength lift for the upper body — when this goes up, everything pressing goes up.',
+  'incline press':'Upper chest, the shelf under the collarbones. Without it a chest looks bottom-heavy.',
+  'shoulder press':'Front and side delts — the cap that makes shoulders look wider than the waist.',
+  'lateral raise':'Side delts only. The single biggest lever on the V-taper; narrow waist plus capped shoulders is the whole look.',
+  'split squat':'Quads and glutes one leg at a time. Fixes the size difference between legs and builds the teardrop above the knee.',
+  'leg extension':'Quad isolation, especially the teardrop. Where quad definition comes from once fat is off.',
+  'calf raise standing':'Gastrocnemius — the diamond shape of the calf. Needs heavy load and a full stretch.',
+  'calf raise seated':'Soleus, under the gastroc. Pushes the whole calf outward and adds width from the side.',
+  'triceps pushdown':'Lateral head of the triceps — the horseshoe on the outside of the arm. Triceps are two-thirds of arm size.',
+  'hanging knee raise':'Lower abs and the deep core. The bottom two of the six-pack, the last to show.',
+  'hanging leg raise':'Lower abs under more load than knee raises. Builds the thickness that shows through at 11%.',
+  'cable crunch':'Upper abs with weight. Loaded abs grow thicker and show through earlier than high-rep bodyweight work.',
+  'pull-up':'Lat width — the V. Back width is what makes the waist look small from the front.',
+  'row':'Mid-back thickness, rear delts, lats. The back you see from the side and the posture that makes a chest look bigger.',
+  'cable row':'Lats and mid-back with constant tension. Detail between the shoulder blades.',
+  'hip thrust':'Glutes, directly. The strongest glute builder there is and it protects the lower back on squats.',
+  'leg curl':'Hamstring isolation. Hamstrings are half the leg from the side and most people never train them.',
+  'face pull':'Rear delts and rotator cuff. Keeps the shoulders healthy under pressing and rounds out the delt from behind.',
+  'curl':'Biceps peak. Turn the pinky up at the top for the full contraction.',
+  'hammer curl':'Brachialis and forearms. The brachialis sits under the biceps and pushes it up — thicker arm from the side.',
+  'decline sit-up':'Upper abs under load through a long range. Builds the top four.',
+  'plank':'Deep core and the ability to stay rigid under a bar. Does not build visible abs on its own; it builds the base.',
+  'squat':'Quads, glutes, core. The leg builder. Depth is non-negotiable — half squats build half legs.',
+  'romanian deadlift':'Hamstrings and glutes through a loaded stretch. The hamstring sweep seen from behind.',
+  'leg press':'Quads with the back supported, so the load can go high without the spine limiting it.',
+  'lunge':'Quads, glutes and balance. Separation between the quad heads.',
+  'ab wheel':'Deep core, upper abs, lats. Hardest ab move here — the one that produces thickness.',
+  'walk':'Recovery and fat loss. Zone 2 — the calories that come off between sessions.',
+  'hollow hold':'Deep core, the brace the whole six-pack sits on.',
+  'reverse crunch':'Lower abs with no equipment. Lift the hips, not the knees.',
+  'side plank':'Obliques — the frame around the six-pack. They are what makes a midsection look finished.',
+  'dead bug':'Deep core with the spine protected. Teaches the brace you need under a squat bar.',
+  'cat cow':'Spinal mobility. Warm-up only.',
+  'band pull-apart':'Rear delts and upper back activation. Warm-up only.',
+  'arm circles':'Shoulder joint warm-up.',
+  'dead hang':'Grip and spinal decompression. Warm-up only.',
+  'leg swings':'Hip mobility before squatting.',
+  'bike':'Warm-up or conditioning.',
+  'row machine':'Warm-up or conditioning. Trains the back while it burns.',
+  'stretch':'Hip flexors — undoes the chair.',
+  'glute bridge':'Glute activation before hip thrusts and squats.',
+  'scapular':'Shoulder blade control — the first inch of a pull-up and the last inch of a push-up.'
+};
+/* every distinct exercise in the programme, for the library and the shuffle */
+function allExercises(){
+  const seen={}, out=[];
+  [PUSH,PULL,LEGS,RETURN,REST].forEach(sess=>sess.ex.forEach(e=>{ if(!seen[e.n]){ seen[e.n]=1; out.push(e); } }));
+  return out;
+}
+function findExercise(name){ return allExercises().find(e=>e.n===name); }
+
+/* ===================== loads & progression =====================
+   k  = week-1 starting estimate as a multiple of bodyweight
+   u  = bar (rounds to 2.5) | db (per hand, rounds to 1) | mach (rounds to 2.5) | bw
+   inc= what you add when you earn the jump
+   sc = ramp (first set at 85% as a feeler) | straight (same weight all sets) | bw
+*/
+const LOADS = {
+  'Barbell bench press':            {k:0.55,u:'bar', inc:2.5,sc:'ramp'},
+  'Incline dumbbell press':         {k:0.20,u:'db',  inc:2,  sc:'straight'},
+  'Seated dumbbell shoulder press': {k:0.16,u:'db',  inc:2,  sc:'straight'},
+  'Cable lateral raise':            {k:0.06,u:'mach',inc:1,  sc:'straight'},
+  'Bulgarian split squat':          {k:0.15,u:'db',  inc:2,  sc:'straight'},
+  'Leg extension':                  {k:0.45,u:'mach',inc:2.5,sc:'straight'},
+  'Standing calf raise — heavy':    {k:0.90,u:'mach',inc:5,  sc:'ramp'},
+  'Rope triceps pushdown':          {k:0.30,u:'mach',inc:2.5,sc:'straight'},
+  'Weighted hanging knee raise':    {k:0.08,u:'db',  inc:2,  sc:'straight'},
+  'Cable crunch':                   {k:0.35,u:'mach',inc:2.5,sc:'straight'},
+  'Pull-up or lat pulldown':        {k:0.65,u:'mach',inc:2.5,sc:'ramp'},
+  'Barbell or chest-supported row': {k:0.50,u:'bar', inc:2.5,sc:'ramp'},
+  'Seated cable row':               {k:0.50,u:'mach',inc:2.5,sc:'straight'},
+  'Barbell hip thrust':             {k:0.90,u:'bar', inc:5,  sc:'ramp'},
+  'Lying leg curl':                 {k:0.35,u:'mach',inc:2.5,sc:'straight'},
+  'Seated calf raise — volume':     {k:0.50,u:'mach',inc:2.5,sc:'straight'},
+  'Face pull':                      {k:0.20,u:'mach',inc:2.5,sc:'straight'},
+  'Dumbbell curl':                  {k:0.13,u:'db',  inc:2,  sc:'straight'},
+  'Hammer curl':                    {k:0.13,u:'db',  inc:2,  sc:'straight'},
+  'Weighted decline sit-up':        {k:0.13,u:'db',  inc:2.5,sc:'straight'},
+  'Plank':                          {u:'bw'},
+  'Back squat':                     {k:0.75,u:'bar', inc:5,  sc:'ramp'},
+  'Romanian deadlift':              {k:0.70,u:'bar', inc:5,  sc:'ramp'},
+  'Leg press':                      {k:1.40,u:'mach',inc:10, sc:'ramp'},
+  'Walking lunge':                  {k:0.15,u:'db',  inc:2,  sc:'straight'},
+  'Standing calf raise':            {k:0.80,u:'mach',inc:5,  sc:'straight'},
+  'Seated calf raise':              {k:0.50,u:'mach',inc:2.5,sc:'straight'},
+  'Ab wheel rollout':               {u:'bw'},
+  'Hanging leg raise':              {u:'bw'},
+  'Easy movement 20–30 min':        {u:'bw'},
+  'Hollow hold':                    {u:'bw'},
+  'Reverse crunch':                 {u:'bw'},
+  'Side plank':                     {u:'bw'},
+  'Dead bug':                       {u:'bw'}
+};
+const bodyWeight = ()=>{
+  const ks=Object.keys(state.w||{}).sort();
+  return ks.length ? state.w[ks[ks.length-1]] : 82.6;
+};
+const roundTo = (v,step)=> Math.max(step, Math.round(v/step)*step);
+/* parse a rep target: '8–10' -> {lo:8,hi:10} | '12' -> {lo:12,hi:12}
+   '12/leg' -> per-leg | '45s' or 'AMRAP' -> null (not rep-progressed) */
+function repRange(txt){
+  const t=String(txt);
+  if(/^\d+\s*s/.test(t) || /AMRAP/i.test(t)) return null;
+  const m=t.match(/(\d+)\s*[–-]\s*(\d+)/);
+  if(m) return {lo:+m[1], hi:+m[2]};
+  const one=t.match(/^(\d+)/);
+  return one ? {lo:+one[1], hi:+one[1]} : null;
+}
+
+/* Double progression, decided from what you actually logged.
+   Hit the top of the range  -> add the increment.
+   Landed inside the range   -> repeat the weight.
+   Under the range twice     -> deload 10%. */
+/* after a Return session the first normal session eases in at 85%, no jump */
+function easingIn(){
+  const tI=dayIndex(sel);
+  for(let i=tI-1;i>=Math.max(0,tI-10);i--){
+    const d=addDays(START,i), r=state.d[ymd(d)];
+    if(!r) continue;
+    const lifted=Object.values(r.sets||{}).some(v=>v.some(Boolean));
+    if(!lifted) continue;
+    return sessionFor(d).key==='return';     /* most recent lifted day was a Return */
+  }
+  return false;
+}
+function verdict(name, repsTarget){
+  const L=LOADS[name];
+  if(!L||L.u==='bw') return null;
+  if(easingIn()){
+    const last=state.last[name];
+    if(last&&last.w) return {kind:'ease', base:last.w};
+  }
+  const h=(state.hist&&state.hist[name])||[];
+  const last=h[h.length-1];
+  const rng=repRange(repsTarget);
+  if(!last||!last.w) return {kind:'start'};
+  if(!rng) return {kind:'hold', base:last.w};
+  if(last.r==null) return {kind:'hold', base:last.w};
+  if(last.r>=rng.hi) return {kind:'up', base:last.w, inc:L.inc};
+  if(last.r<rng.lo){
+    const prev=h[h.length-2];
+    const twice = prev && prev.r!=null && prev.r<rng.lo && prev.w>=last.w;
+    if(twice) return {kind:'deload', base:last.w};
+  }
+  return {kind:'hold', base:last.w};
+}
+
+let returnMode=false;   /* set by renderDay when the selected day is a Return session */
+function suggest(name, repsTarget){
+  const L=LOADS[name];
+  if(!L||L.u==='bw') return null;
+  const step=L.u==='db'?1:2.5;
+  if(returnMode){
+    const last=state.last[name];
+    const base=roundTo((last&&last.w ? last.w : bodyWeight()*L.k)*0.6, step);
+    return {...L, base, step, note:{kind:'return', text:(LANG==='es' ? (last&&last.w?'60% de tus últimos '+last.w+' kg.':'60% de la estimación.')+' No es día de récords — es una reentrada.' : (last&&last.w?'60% of your last '+last.w+' kg.':'60% of the estimate.')+' Do not log this as a PB day — it is a re-entry.')}};
+  }
+  const v=verdict(name, repsTarget);
+  let base, note;
+  if(!v || v.kind==='start'){
+    base=roundTo(bodyWeight()*L.k, step);
+    note={kind:'start', text:'Week-1 estimate — adjust after your first set.'};
+  }else if(v.kind==='up'){
+    base=roundTo(v.base+L.inc, step);
+    note={kind:'up', text:(LANG==='es'?'La última vez llegaste al tope del rango — te has ganado +':'You hit the top of the range last time — earned +')+L.inc+' kg.'};
+  }else if(v.kind==='ease'){
+    base=roundTo(v.base*0.85, step);
+    note={kind:'hold', text:(LANG==='es'?'Primera sesión normal tras tu día de Vuelta — 85% de tu último peso. La próxima, números completos.':'First normal session after your Return day — 85% of your last weight. Back to full numbers next time.')};
+  }else if(v.kind==='deload'){
+    base=roundTo(v.base*0.9, step);
+    note={kind:'deload', text:'Short of the range twice — back off 10% and build again.'};
+  }else{
+    base=roundTo(v.base, step);
+    note={kind:'hold', text:'Repeat this weight until you hit the top of the range on every set.'};
+  }
+  return {...L, base, step, note};
+}
+function setWeights(name,sets,repsTarget){
+  const s=suggest(name, repsTarget); if(!s) return null;
+  const out=[];
+  for(let i=0;i<sets;i++){
+    const f = (s.sc==='ramp' && i===0) ? 0.85 : 1;
+    out.push(roundTo(s.base*f, s.step));
+  }
+  return {list:out, unit:s.u, inc:s.inc, note:s.note};
+}
+
+/* ===================== weight trend & calorie call =====================
+   Target rate for an 78 kg lifter cutting: about 0.6 kg/week. Faster than
+   0.9 costs muscle; slower than 0.3 is not a deficit worth the effort. */
+const TARGET_LO=0.25, TARGET_HI=0.70, TARGET_MID=0.45;   /* lean already — slower is safer */
+function trend(){
+  const ks=Object.keys(state.w||{}).sort();
+  if(ks.length<4) return {ok:false, n:ks.length};
+  const pts=ks.map(k=>({t:new Date(k+'T12:00:00').getTime()/86400000, w:state.w[k]}));
+  const recent=pts.slice(-8);                       /* about two weeks of weigh-ins */
+  if(recent.length<4) return {ok:false, n:recent.length};
+  /* least squares slope, kg per day */
+  const n=recent.length;
+  const mx=recent.reduce((a,p)=>a+p.t,0)/n, my=recent.reduce((a,p)=>a+p.w,0)/n;
+  let num=0, den=0;
+  recent.forEach(p=>{ num+=(p.t-mx)*(p.w-my); den+=(p.t-mx)*(p.t-mx); });
+  if(!den) return {ok:false, n};
+  const perWeek=(num/den)*7;
+  const spanDays=recent[recent.length-1].t-recent[0].t;
+  return {ok:spanDays>=9, n, perWeek, spanDays, latest:recent[recent.length-1].w, first:pts[0].w};
+}
+function calorieCall(){
+  const tr=trend();
+  const ES=LANG==='es';
+  if(!tr.ok) return {state:'wait', text: t(tr.n<4
+    ? 'Log at least four weigh-ins to get a read on your rate.'
+    : 'Keep logging — needs about ten days of weigh-ins before the trend is meaningful.')};
+  const loss=-tr.perWeek;                            /* positive when losing */
+  if(loss>TARGET_HI) return {state:'fast', delta:+150, rate:loss,
+    text: ES ? 'Bajando '+loss.toFixed(2)+' kg/semana — más rápido de lo ideal. Añade 150 kcal de carbohidratos o perderás músculo junto con la grasa.'
+             : 'Dropping '+loss.toFixed(2)+' kg/week — faster than ideal. Add 150 kcal of carbs back or you will shed muscle with the fat.'};
+  if(loss<TARGET_LO) return {state:'slow', delta:-150, rate:loss,
+    text: ES ? (loss<0?'Tendencia al alza ':'Solo '+loss.toFixed(2)+' kg/semana ')+'— quita 150 kcal de carbohidratos en días de descanso y mantén dos semanas.'
+             : (loss<0?'Trending up ':'Only '+loss.toFixed(2)+' kg/week ')+'— cut 150 kcal from rest-day carbs and hold for two weeks.'};
+  return {state:'good', delta:0, rate:loss,
+    text: ES ? 'En objetivo a '+loss.toFixed(2)+' kg/semana. No cambies nada.' : 'On target at '+loss.toFixed(2)+' kg/week. Change nothing.'};
+}
+
+/* ===================== state ===================== */
+let state = { d:{}, w:{}, pb:{}, last:{}, hist:{}, bf:{}, opt:{warm:false} };
+let sel = new Date();
+
+const blank = ()=>({daily:Array(DAILY.length).fill(false), sets:{}, meals:Array(6).fill(false), warm:{}, load:{}, open:{}, gym:{}});
+function rec(k){ if(!state.d[k]) state.d[k]=blank();
+  const r=state.d[k];
+  if(!r.warm) r.warm={}; if(!r.load) r.load={}; if(!r.open) r.open={};
+  return r; }
+
+/* ===================== persistence =====================
+   Rules: no write is ever silently dropped. Ticks flush immediately, typing
+   flushes after a short settle, and anything still pending is forced out when
+   the app is backgrounded or closed. Failed writes retry with backoff.
+*/
+let dirty=false, saving=false, saveTimer=null, retries=0, lastSaved=null, storeOk=true,
+    lastWriteAt=0, stalled=false, lastErr='', lastBak=0;
+const SETTLE=1000;     /* collect a burst of taps into one write */
+const MIN_GAP=3000;    /* never write more often than this — storage is rate limited */
+const MAX_RETRIES=5;   /* after this, stop spinning and TELL the user */
+
+/* ===================== storage adapter =====================
+   Three tiers, tried in order: the host store, localStorage, then memory.
+   The working call shape is probed once at startup with a throwaway key, so a
+   shape mismatch is resolved before your first real write instead of surfacing
+   as an error. A tier is only accepted if a probe value survives a read-back.
+*/
+let tier='none', setShape=null, getShape=null, probeLog=[], verified=false;
+const PROBE='hardresetprobe';
+
+function hostPresent(){
+  return !!(typeof window!=='undefined' && window.storage
+    && typeof window.storage.get==='function' && typeof window.storage.set==='function');
+}
+const unwrap = g => g==null ? null : (typeof g==='string' ? g : (g.value!==undefined ? g.value : null));
+
+async function hostSet(k,v,shape){
+  return shape==='scoped' ? window.storage.set(k,v,false) : window.storage.set(k,v);
+}
+async function hostGet(k,shape){
+  return shape==='scoped' ? window.storage.get(k,false) : window.storage.get(k);
+}
+
+/* Try each call shape end to end. A shape passes only if what we wrote comes back. */
+async function probeHost(){
+  if(!hostPresent()) { probeLog.push('window.storage not present'); return false; }
+  const stamp='p'+Date.now();
+  for(const shape of ['scoped','plain']){
+    try{
+      await hostSet(PROBE, stamp, shape);
+      let back=null;
+      try{ back=unwrap(await hostGet(PROBE, shape)); }
+      catch(e){ probeLog.push('get/'+shape+' → '+((e&&e.message)||e)); continue; }
+      if(back===stamp){ setShape=shape; getShape=shape; probeLog.push('shape "'+shape+'" works'); return true; }
+      probeLog.push('set/'+shape+' wrote but read back: '+JSON.stringify(back));
+    }catch(e){ probeLog.push('set/'+shape+' → '+((e&&e.message)||e)); }
+  }
+  return false;
+}
+function probeLocal(){
+  try{
+    const stamp='p'+Date.now();
+    window.localStorage.setItem(PROBE, stamp);
+    const ok = window.localStorage.getItem(PROBE)===stamp;
+    window.localStorage.removeItem(PROBE);
+    probeLog.push('localStorage '+(ok?'works':'read-back mismatch'));
+    return ok;
+  }catch(e){ probeLog.push('localStorage → '+((e&&e.message)||e)); return false; }
+}
+
+/* The host bridge can initialise after the script runs, so give it a moment. */
+/* Both layers are used at once. A layer that accepts a write but forgets it
+   between sessions cannot lose anything, because the other still holds a copy.
+   On load we take whichever copy is newer. */
+let hostOK=false, localOK=false;
+async function pickTier(){
+  for(let attempt=0; attempt<3; attempt++){
+    if(await probeHost()){ hostOK=true; break; }
+    if(attempt===0 && !hostPresent()) await new Promise(r=>setTimeout(r,400));
+  }
+  localOK=probeLocal();
+  tier = hostOK ? 'host' : (localOK ? 'local' : 'memory');
+}
+
+let memStore={};
+/* write everywhere that works; succeed if at least one layer accepts it */
+async function rawSet(k,v){
+  const results=[];
+  if(hostOK){
+    try{ await hostSet(k,v,setShape); results.push('host'); }
+    catch(e){ probeLog.push('host set: '+((e&&e.message)||e)); }
+  }
+  if(localOK){
+    try{ window.localStorage.setItem(k,v); results.push('local'); }
+    catch(e){ probeLog.push('local set: '+((e&&e.message)||e)); }
+  }
+  memStore[k]=v;
+  if(!results.length) throw new Error('no storage layer accepted the write');
+  lastWrittenTo=results.join('+');
+  return true;
+}
+let lastWrittenTo='';
+
+/* read a single layer, distinguishing absent from failed */
+async function readFrom(layer,k){
+  try{
+    if(layer==='host'){ if(!hostOK) return {ok:false,err:'host unavailable'};
+      return {ok:true, value:unwrap(await hostGet(k,getShape))}; }
+    if(layer==='local'){ if(!localOK) return {ok:false,err:'local unavailable'};
+      return {ok:true, value:window.localStorage.getItem(k)}; }
+    return {ok:true, value:memStore[k]!==undefined?memStore[k]:null};
+  }catch(e){
+    const m=((e&&e.message)||'').toLowerCase();
+    if(m.includes('missing')||m.includes('not found')||m.includes('no such')||m.includes('404'))
+      return {ok:true, value:null};
+    return {ok:false, err:(e&&e.message)||String(e)};
+  }
+}
+/* take the newer of the two copies */
+function stampOf(raw){
+  try{ const o=JSON.parse(raw); return typeof o.savedAt==='number' ? o.savedAt : 0; }catch(e){ return -1; }
+}
+async function rawGet(k){
+  const h=await readFrom('host',k), l=await readFrom('local',k);
+  const cands=[];
+  if(h.ok && h.value) cands.push({src:'host', raw:h.value, t:stampOf(h.value)});
+  if(l.ok && l.value) cands.push({src:'local', raw:l.value, t:stampOf(l.value)});
+  const usable=cands.filter(c=>c.t>=0);
+  if(!usable.length){
+    if(!h.ok && !l.ok) throw new Error(h.err||l.err||'read failed');
+    return null;                                   /* genuinely nothing stored */
+  }
+  usable.sort((a,b)=>b.t-a.t);
+  lastReadFrom=usable[0].src;
+  readSummary=cands.map(c=>c.src+(c.t>0?' @'+new Date(c.t).toTimeString().slice(0,5):' (no stamp)')).join(', ');
+  return usable[0].raw;
+}
+let lastReadFrom='', readSummary='';
+
+/* Confirm by read-back once per session. After the first proven write the shape
+   is trusted, so normal saves stay a single operation. */
+async function confirm(expected){
+  if(verified) return true;
+  try{ const back=await rawGet(KEY); if(back===expected){ verified=true; return true; } }
+  catch(e){}
+  return false;
+}
+
+function banner(html){ const e=$('err'); if(e) e.innerHTML = html ? '<div class="err">'+html+'</div>' : ''; }
+
+const BAK = KEY+'-bak';
+const FLAG = KEY+'-flag';        /* tiny marker: proves whether a past session saved */
+let loadedFrom='', loadedDays=0, readFailed=false, lostData=false;
+
+/* A failed read must never look like an empty log, because the next tick would
+   then overwrite good data with a blank slate. Retry, check the backup, and if
+   reads are broken while writes work, refuse to write at all. */
+async function readKey(k, tries){
+  /* 2 quick retries — enough for a warming bridge, fast enough not to stall startup */
+  let lastErr=null;
+  for(let i=0;i<(tries||2);i++){
+    try{
+      const v=await rawGet(k);
+      return {ok:true, value:v};                 /* null means genuinely absent */
+    }catch(e){
+      lastErr=e;
+      const msg=((e&&e.message)||'').toLowerCase();
+      /* a plain "not found" is a real answer, not a failure */
+      if(msg.includes('missing')||msg.includes('not found')||msg.includes('no such')||msg.includes('404'))
+        return {ok:true, value:null};
+      await new Promise(r=>setTimeout(r, 150*(i+1)));
+    }
+  }
+  return {ok:false, err:(lastErr&&lastErr.message)||String(lastErr)};
+}
+function adopt(raw, src){
+  const parsed=JSON.parse(raw);
+  if(!parsed || typeof parsed!=='object') throw new Error('not an object');
+  state=parsed; loadedFrom=src;
+  loadedDays=Object.keys(state.d||{}).length;
+}
+
+async function load(){
+  await pickTier();
+  if(tier==='memory'){
+    storeOk=false; stalled=true;
+    banner('No storage is available in this context, so progress cannot be saved automatically. Use <b>Copy backup</b> before you close, and <b>Restore backup</b> to bring it back. Tap <b>Test storage</b> for the technical reason.');
+    return;
+  }
+
+  /* A one-line marker written on every save. If it survives but the log does
+     not, the store is dropping large values and we can say so exactly. */
+  let flag=null;
+  try{ const f=await rawGet(FLAG); flag = f ? JSON.parse(f) : null; }catch(e){}
+
+  const main=await readKey(KEY);
+  if(main.ok && main.value){
+    try{ adopt(main.value,'main'); }
+    catch(e){ main.ok=false; main.err='stored value is not readable'; }
+  }
+  /* main missing or unreadable — try the rolling backup before giving up */
+  if(!loadedFrom){
+    const bak=await readKey(BAK);
+    if(bak.ok && bak.value){
+      try{ adopt(bak.value,'backup');
+        banner('Main log could not be read, so your <b>backup</b> was loaded ('+loadedDays+' days). It will be written back on your next change.');
+      }catch(e){}
+    }
+    /* saved before, nothing came back — the store is losing data, not empty */
+    if(!loadedFrom && main.ok && flag && flag.days>0){
+      banner('A previous session saved <b>'+flag.days+' day'+(flag.days===1?'':'s')+
+        '</b> at '+new Date(flag.at).toLocaleString()+', but the log did not come back. '+
+        'Storage here is dropping saved data. Your ticks will still work this session — use <b>Copy backup</b> '+
+        'before you close and <b>Restore backup</b> when you return. '+
+        '<button class="act" onclick="retryLoad()">Try again</button>');
+      lostData=true;
+    }
+    if(!loadedFrom && !main.ok){
+      /* reads are broken. Do NOT let a write blank the stored log. */
+      readFailed=true; storeOk=false; stalled=true;
+      banner('Could not read your saved log — reason: <b>'+(main.err||'unknown')+'</b>. Saving is switched off so a blank session cannot overwrite it. <button class="act" onclick="retryLoad()">Try loading again</button>');
+    }
+  }
+  state.d=state.d||{}; state.w=state.w||{}; state.pb=state.pb||{}; state.last=state.last||{};
+  state.hist=state.hist||{}; state.bf=state.bf||{}; state.opt=state.opt||{warm:false};
+  loadedDays=Object.keys(state.d).length;
+}
+
+async function retryLoad(){
+  banner('Retrying…'); readFailed=false; storeOk=true; stalled=false;
+  loadedFrom=''; verified=false;
+  await load(); applyStart();
+  if(loadedFrom) banner('Loaded '+loadedDays+' day'+(loadedDays===1?'':'s')+' from your '+loadedFrom+'.');
+  renderAll(); paintSave();
+}
+window.retryLoad=retryLoad;
+
+/* Ticks do not each trigger a write — storage is rate limited and a write per
+   tap gets rejected. A tick marks the log dirty and one write covers the whole
+   burst. Anything outstanding is forced out the instant the app is
+   backgrounded, closed or loses focus. */
+function save(){
+  dirty=true; paintSave();
+  if(!storeOk) return;
+  schedule();
+}
+function schedule(extra){
+  if(!dirty || saving || !storeOk) return;
+  const wait=Math.max(SETTLE, MIN_GAP-(Date.now()-lastWriteAt), extra||0);
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>flush(), wait);
+}
+
+async function flush(force){
+  if(!storeOk || saving || !dirty) return;
+  if(!force && Date.now()-lastWriteAt < MIN_GAP){ schedule(); return; }
+  saving=true; paintSave();
+  state.savedAt=Date.now();
+  const snapshot=JSON.stringify(state);
+  try{
+    await rawSet(KEY, snapshot);
+    /* prove it landed once; after that the shape is known good */
+    if(!await confirm(snapshot)) throw new Error('write did not survive read-back');
+    lastWriteAt=Date.now();
+    /* keep a second copy, refreshed every couple of minutes */
+    if(Date.now()-lastBak > 120000){ lastBak=Date.now(); rawSet(BAK, snapshot).catch(()=>{}); }
+    rawSet(FLAG, JSON.stringify({at:Date.now(), days:Object.keys(state.d||{}).length})).catch(()=>{});
+    if(snapshot===JSON.stringify(state)) dirty=false;   /* nothing changed mid-write */
+    retries=0; stalled=false; lastSaved=new Date(); banner('');
+  }catch(e){
+    retries++; lastWriteAt=Date.now(); lastErr=(e&&e.message)||String(e);
+    if(retries>=MAX_RETRIES){
+      stalled=true;
+      banner('Saving has failed '+retries+' times and has stopped retrying — reason: <b>'+lastErr+'</b>. Nothing on screen is lost. Tap <b>Copy backup</b> in the footer to keep this session, then reload. <button class="act" onclick="resumeSaving()">Try again now</button>');
+    }else{
+      schedule(Math.min(20000, 1500*Math.pow(2, retries-1)));
+    }
+  }finally{
+    saving=false; paintSave();
+    if(dirty && retries===0) schedule();
+  }
+}
+
+function resumeSaving(){ retries=0; stalled=false; banner(''); schedule(0); }
+window.resumeSaving=resumeSaving;
+
+function paintLoad(){
+  const el=$('loadInfo'); if(!el) return;
+  if(readFailed) { el.textContent=t('LOG NOT READ'); return; }
+  if(lostData)   { el.textContent=t('LOG WAS LOST'); return; }
+  if(tier==='memory'){ el.textContent=t('not saving'); return; }
+  el.textContent = loadedDays ? (loadedDays+' '+t(loadedDays===1?'day loaded':'days loaded')) : t('new log');
+}
+function paintSave(){
+  paintLoad();
+  const el=$('saveState'), dot=$('saveDot');
+  const set=(txt,st)=>{ if(el){ el.textContent=txt; el.dataset.s=st; } if(dot) dot.dataset.s=st; };
+  if(tier==='memory') return set(t('not saving'),'bad');
+  if(!storeOk)   return set(t('paused'),'bad');
+  if(stalled)    return set(t('FAILED'),'bad');
+  if(saving)     return set(t('saving…'),'busy');
+  if(dirty)      return set(t(retries?'retrying…':'queued'), retries>=2?'bad':'busy');
+  set(lastSaved ? t('saved')+' '+lastSaved.toTimeString().slice(0,5) : t('saved'),'ok');
+}
+
+/* force anything pending out before the app can disappear */
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden'){ clearTimeout(saveTimer); flush(true); } });
+window.addEventListener('pagehide', ()=>{ clearTimeout(saveTimer); flush(true); });
+window.addEventListener('blur', ()=>{ if(dirty){ clearTimeout(saveTimer); flush(true); } });
+setInterval(()=>{ if(dirty && !saving && !stalled) flush(true); }, 4000);   /* safety net */
+
+/* ===================== scoring ===================== */
+function dayScore(date){
+  const r=state.d[ymd(date)]; if(!r) return 0;
+  const dl=isDeload(dayIndex(date));
+  const s=sessionFor(date), total=s.ex.reduce((a,e)=>a+(dl?deloadSets(e.s):e.s),0);
+  const done=Object.values(r.sets||{}).reduce((a,v)=>a+v.filter(Boolean).length,0);
+  return ((r.daily.filter(Boolean).length/DAILY.length)+(total?done/total:0)+(r.meals.filter(Boolean).length/Math.max(1,r.meals.length)))/3;
+}
+function streakDays(){
+  let n=0, d=new Date();
+  if(dayScore(d)===0) d=addDays(d,-1);
+  while(dayScore(d)>0 && dayIndex(d)>=0){ n++; d=addDays(d,-1); }
+  return n;
+}
+
+/* ===================== muscle analytics ===================== */
+function weekBounds(d){
+  const off=(d.getDay()+6)%7;              // Monday start
+  const mon=addDays(d,-off);
+  return [mon, addDays(mon,6)];
+}
+function analytics(){
+  const [mon]=weekBounds(sel), out={};
+  Object.keys(GROUPS).forEach(g=>out[g]={done:0,prog:0});
+  for(let i=0;i<7;i++){
+    const d=addDays(mon,i), s=sessionFor(d), r=state.d[ymd(d)];
+    const dl=isDeload(dayIndex(d));
+    s.ex.forEach((e,n)=>{
+      out[e.g].prog += dl ? deloadSets(e.s) : e.s;
+      if(r&&r.sets&&r.sets[n]) out[e.g].done += r.sets[n].filter(Boolean).length;
+    });
+  }
+  return out;
+}
+
+/* ===================== render ===================== */
+function renderPunch(){
+  const g=$('punch'); g.innerHTML='';
+  const tI=dayIndex(new Date()), sI=dayIndex(sel);
+  let full=0, sessions=0;
+  for(let i=0;i<DAYS;i++){
+    const d=addDays(START,i), sc=dayScore(d);
+    const b=document.createElement('button');
+    b.className='cell';
+    b.dataset.train=isLifting(d)?'1':'0';
+    if(isLifting(d) && i<dayIndex(new Date()) && sc===0) b.dataset.missed='1';
+    b.style.setProperty('--c', ACCENT[sessionFor(d).key]);
+    b.dataset.state=sc>=0.99?'full':sc>0?'part':'none';
+    if(i===tI) b.dataset.today='1';
+    if(i===sI) b.dataset.sel='1';
+    b.setAttribute('aria-label', d.toDateString()+' — '+Math.round(sc*100)+'% done');
+    b.onclick=()=>{ sel=d; showTab('today'); renderAll(); window.scrollTo({top:0}); };
+    g.appendChild(b);
+    if(sc>=0.99) full++;
+    if(isLifting(d)){
+      const r=state.d[ymd(d)];
+      if(r && Object.values(r.sets||{}).some(v=>v.some(Boolean))) sessions++;
+    }
+  }
+  const pct=Math.round(full/DAYS*100);
+  $('pct').textContent=pct+'%'; $('barfill').style.width=pct+'%';
+  $('sess').textContent=sessions+' / '+sessionsScheduledSoFar();
+  $('eyebrow').textContent=fmtD(START)+' – '+fmtD(endDate())+' '+endDate().getFullYear()+' · 90 '+(LANG==='es'?'días':'days');
+  $('left').textContent=Math.max(0,DAYS-dayIndex(new Date())-1);
+  $('streak').textContent=streakDays()+' d';
+}
+
+function renderWarm(){
+  const on=!!state.opt.warm;
+  $('warmSw').checked=on;
+  $('warmTxt').textContent=t(on?'On':'Off');
+  $('warm').hidden=!on;
+  if(!on) return;
+  const k=ymd(sel), r=rec(k), s=sessionFor(sel), list=WARM[s.key]||WARM.return||[];
+  $('warm').innerHTML='';
+  list.forEach((w,n)=>{
+    const [nm,sub,secs]=w, done=!!r.warm[n];
+    const el=document.createElement('div');
+    el.className='row'+(done?' done':'');
+    el.innerHTML=`<input type="checkbox" class="cb" ${done?'checked':''}>
+      ${picto(nm,'sm')}
+      <span class="txt"><span class="t">${t(nm)}</span><span class="s">${t(sub)}</span><span class="acts"></span></span>`;
+    el.querySelector('input').onchange=e=>{ r.warm[n]=e.target.checked; save(); renderAll(); };
+    if(secs){
+      const b=document.createElement('button');
+      b.className='act'; b.textContent=t('Start')+' '+fmt(secs);
+      b.onclick=()=>startTimer(secs,'Warm-up · '+nm);
+      el.querySelector('.acts').appendChild(b);
+    }
+    $('warm').appendChild(el);
+  });
+}
+
+function renderDay(){
+  const i=dayIndex(sel), k=ymd(sel), r=rec(k), dl=isDeload(i);
+  const ph=phaseOf(Math.min(Math.max(i,0),DAYS-1));
+  const s=sessionFor(sel), isTrain=s.key!=='rest';
+  const overridden=!!(r.override && r.override!==(SESSION[sel.getDay()]||REST).key);
+  document.documentElement.style.setProperty('--accent', ACCENT[s.key]);
+
+  $('dLabel').textContent=sel.toLocaleDateString(LOCALE(),{weekday:'long',day:'numeric',month:'short'});
+  returnMode = s.key==='return';
+  $('dType').textContent=SESSION_LABEL(s.key)+(overridden?' ·':'');
+  $('dType').className='disp type '+(isTrain?'train':'rest');
+  $('dPhase').textContent=isDeload(i)?t('Deload'):t(PHASE_NAME[ph]);
+  $('dWeek').textContent=weekOf(i);
+
+  renderWarm();
+
+  /* non-negotiables */
+  const nnDone=r.daily.filter(Boolean).length;
+  $('m1').textContent=nnDone+' / '+DAILY.length;
+  $('nnFill').style.width=(nnDone/DAILY.length*100)+'%';
+  /* shut by choice, or on its own once everything is ticked */
+  const nnShut = state.opt.nnShut===undefined ? nnDone===DAILY.length : !!state.opt.nnShut;
+  $('daily').hidden=nnShut; $('nnTog').setAttribute('aria-expanded', String(!nnShut));
+  $('nnTog').onclick=()=>{ state.opt.nnShut=!nnShut; save(); renderDay(); };
+  renderRing(r, s, isTrain, dl);
+  $('daily').innerHTML='';
+  const stepTarget=[8000,10000,12000][ph];
+  DAILY.forEach((row,n)=>{
+    const sub = typeof row[1]==='function' ? row[1](isTrain,ph) : row[1];
+    const when = typeof row[2]==='function' ? row[2](isTrain,ph) : row[2];
+    const el=document.createElement('label');
+    el.className='row nn'+(r.daily[n]?' done':'');
+    el.innerHTML=`<span class="when">${t(when)}</span>
+      <span class="txt"><span class="t">${t(row[0])}</span>${sub?`<span class="s">${t(sub)}</span>`:''}</span>
+      <input type="checkbox" class="cb" ${r.daily[n]?'checked':''}>`;
+    el.querySelector('input.cb').onchange=e=>{ r.daily[n]=e.target.checked; save(); renderAll(); };
+    if(n===3){
+      /* actual step count — reaching the target ticks the box for you */
+      const wrap=document.createElement('span'); wrap.className='load'; wrap.style.marginTop='6px';
+      const cur=r.steps??'';
+      wrap.innerHTML=`<input type="number" step="100" inputmode="numeric" placeholder="${LANG==='es'?'pasos':'steps'}" value="${cur}" aria-label="steps today" style="width:92px">
+        <span class="x hist">${cur? (cur>=stepTarget? '<span class="pb">'+t('target hit')+'</span>' : t('to go')+' '+(stepTarget-cur).toLocaleString()) : t('of')+' '+stepTarget.toLocaleString()}</span>`;
+      const inp=wrap.querySelector('input');
+      inp.onclick=e=>e.preventDefault();               /* do not toggle the checkbox */
+      inp.oninput=()=>{ const v=parseInt(inp.value,10); r.steps=isNaN(v)?null:v; if(!isNaN(v)) r.daily[3]=v>=stepTarget; save(); };
+      inp.onblur=()=>{ flush(true); renderAll(); };
+      el.querySelector('.txt').appendChild(wrap);
+    }
+    $('daily').appendChild(el);
+  });
+
+  /* motivation */
+  const mv=motivate(i, r, s, isTrain, dl) || {tone:'ok', text:''};
+  $('motive').className='motive '+(mv.tone||'ok');
+  $('motive').textContent=mv.text||'';
+  $('motive').hidden=!mv.text;
+
+  /* session */
+  const totalSets=s.ex.reduce((a,e)=>a+(dl?deloadSets(e.s):e.s),0);
+  const doneSets=Object.values(r.sets||{}).reduce((a,v)=>a+v.filter(Boolean).length,0);
+  const gym=GYM[sel.getDay()] || (isTrain?['20:00','21:15']:null);
+  $('m2').innerHTML=(gym?gym[0]+'–'+gym[1]+'<br>':'')+t(s.name)+'<br>'+doneSets+' / '+totalSets+' '+t('sets this week').split(' ')[0];
+  {
+    /* which muscles today hits, in their colours, sized by sets */
+    let strip=$('mstrip');
+    if(!strip){ strip=document.createElement('div'); strip.id='mstrip'; $('work').parentNode.insertBefore(strip, $('work')); }
+    const by={}; s.ex.forEach(e=>{ by[e.g]=(by[e.g]||0)+(dl?deloadSets(e.s):e.s); });
+    const order=Object.keys(by).filter(g=>g!=='cond').sort((a,b)=>by[b]-by[a]);
+    strip.innerHTML=order.map(g=>`<span style="--mg:${MCOL[g]}"><i class="mdot"></i>${t(GROUPS[g])} <b>${by[g]}</b></span>`).join('');
+    strip.hidden=!order.length;
+  }
+  $('work').innerHTML='';
+
+  /* make-up prompt: only on today, only when there is a recent miss and today is free */
+  const tIdx=dayIndex(new Date()), mk=suggestedMakeup();
+  if(i===tIdx && mk && mk.mode==='return' && s.key!=='return'){
+    const el=document.createElement('div'); el.className='row makeup ret';
+    el.innerHTML='<span class="txt"><span class="t">'+mk.gap+' '+t('days since you last lifted')+'</span><span class="s">'+
+      t('Do not pick the rotation back up at full weight — that is how comebacks end in week one. Do a <b>Return</b> session today: full body, 60% loads, nothing to failure. Your next normal session eases in at 85%, then you are back to full numbers.')+'</span><span class="acts"></span></span>';
+    const b=document.createElement('button'); b.className='act go'; b.textContent=t('Do Return session today');
+    b.onclick=()=>setOverride(sel,'return');
+    el.querySelector('.acts').appendChild(b);
+    $('work').appendChild(el);
+  }else if(i===tIdx && mk && !isTrain && !overridden){
+    const el=document.createElement('div'); el.className='row makeup';
+    const L=new Proxy({},{get:(_,k)=>SESSION_LABEL(k)});
+    el.innerHTML = mk.mode==='restart'
+      ? '<span class="txt"><span class="t">'+mk.missed+' '+t('sessions missed this week')+'</span><span class="s">'+t('Do not chase them. Pick the rotation back up with')+' '+L[mk.key]+' '+t('today and carry on from there.')+'</span><span class="acts"></span></span>'
+      : '<span class="txt"><span class="t">'+t('Missed:')+' '+fmtD(mk.d)+' '+L[mk.key]+'</span><span class="s">'+t('Today is a rest day, so it is the right day to make it up. Do the missed session now and continue the normal rotation from tomorrow.')+'</span><span class="acts"></span></span>';
+    const b=document.createElement('button'); b.className='act go';
+    b.textContent=t('Do')+' '+SESSION_LABEL(mk.key)+' '+t('today');
+    b.onclick=()=>setOverride(sel, mk.key);
+    el.querySelector('.acts').appendChild(b);
+    const rb=document.createElement('button'); rb.className='act'; rb.textContent=t('Or shuffle a full body');
+    rb.onclick=()=>setRandom(sel,false);
+    el.querySelector('.acts').appendChild(rb);
+    $('work').appendChild(el);
+  }
+  /* session switcher — any day can carry any session */
+  {
+    const el=document.createElement('div'); el.className='row switcher';
+    const natural=(SESSION[sel.getDay()]||REST).key;
+    el.innerHTML='<span class="txt"><span class="acts seg" role="group" aria-label="Session type"></span>'+
+      (s.key==='random' ? '<span class="s">'+t('One of each pattern, 3 × 10. Tap Random again to shuffle. Tap the scheduled day to go back.')+'</span>' : overridden?'<span class="s">'+t('Changed from')+' '+SESSION_LABEL(natural)+' '+t('— tap it to go back.')+'</span>':'')+'</span>';
+    const a=el.querySelector('.acts');
+    [['push','Push'],['pull','Pull'],['legs','Legs'],['return','Return'],['random','Random'],['rest','Rest']].forEach(([k,lab])=>{
+      const b=document.createElement('button');
+      b.className='act'+(s.key===k?' on':'');
+      b.textContent=t(lab);
+      if(k===natural) b.classList.add('sched');
+      b.title = k===natural ? t('Scheduled for this weekday') : '';
+      b.onclick=()=>{ if(k==='random'){ setRandom(sel, s.key==='random'); return; } if(s.key===k) return; setOverride(sel,k); };
+      a.appendChild(b);
+    });
+    $('work').appendChild(el);
+  }
+
+  if(isTrain){
+    const g=r.gym||{}, mins=gymDuration(g), running=!!(g.start&&!g.end), av=avgSession();
+    const gr=document.createElement('div'); gr.className='row gymclock';
+    const planned=GYM[sel.getDay()] || ['20:00','21:15'];
+    let sub;
+    if(g.start&&g.end)      sub=clockOf(g.start)+'–'+clockOf(g.end)+' · '+mins+' min'+(av&&av.n>1?' · '+t('your average')+' '+av.avg+' min':'');
+    else if(running)        sub=t('Started')+' '+clockOf(g.start)+' · '+t('running')+' '+mins+' min';
+    else                    sub=t('Planned')+' '+planned[0]+'–'+planned[1]+(av?' · '+t('your average')+' '+av.avg+' min '+t('over')+' '+av.n+' '+t('sessions'):'');
+    gr.innerHTML='<span class="txt"><span class="t">'+t(running?'In the gym':(g.end?'Session logged':'Gym'))+'</span><span class="s">'+sub+'</span></span><span class="acts"></span>';
+    const ga=gr.querySelector('.acts');
+    const btn=document.createElement('button');
+    btn.className='act'+(running?' live':'');
+    btn.textContent = t(running ? 'Finish session' : (g.end ? 'Log again' : 'Start session'));
+    btn.onclick=()=>{ if(running){ finishWorkout(); } else { gymStart(ymd(sel)); openPlayer(); } };
+    ga.appendChild(btn);
+    if(g.start){
+      const clr=document.createElement('button');
+      clr.className='act'; clr.textContent=t('Clear');
+      clr.onclick=()=>{ delete r.gym; save(); renderAll(); };
+      ga.appendChild(clr);
+    }
+    $('work').appendChild(gr);
+  }
+
+  s.ex.forEach((e0,n)=>{
+    const e = dl ? {...e0, s:deloadSets(e0.s)} : e0;
+    if(!r.sets[n]) r.sets[n]=Array(e.s).fill(false);
+    if(r.sets[n].length!==e.s) r.sets[n]=r.sets[n].slice(0,e.s).concat(Array(Math.max(0,e.s-r.sets[n].length)).fill(false));
+    const done=r.sets[n].every(Boolean);
+    const doneCount=r.sets[n].filter(Boolean).length;
+    /* collapsed by default once finished, unless the user reopened it */
+    const open = r.open && r.open[n]!==undefined ? r.open[n] : !done;
+    const el=document.createElement('div');
+    el.className='row ex'+(done?' done':'')+(open?'':' shut');
+    el.dataset.g=e.g; el.style.setProperty('--mg', MCOL[e.g]||MCOL.cond);
+    el.innerHTML=`<span class="txt">
+        <button class="exhead" aria-expanded="${open}" aria-controls="body-${n}">
+          ${picto(e.n,'row')}
+          <span class="hd">
+            <span class="t">${t(e.n)}</span>
+            <span class="s">${e.s} × ${t(e.r[ph])} · <i class="mdot"></i>${t(e.m[0])}</span>
+          </span>
+          <span class="tick mono">${doneCount}/${e.s}</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <span class="exbody" id="body-${n}">
+          <span class="muscles"></span>
+          <span class="sets"></span>
+          <span class="load"></span>
+          <span class="acts"></span>
+          <div class="cue" id="cue-${n}" hidden>${t(e.c)}</div>
+        </span>
+      </span>`;
+
+    const head=el.querySelector('.exhead');
+    head.onclick=()=>{
+      if(!r.open) r.open={};
+      const nowOpen = el.classList.contains('shut');
+      r.open[n]=nowOpen;
+      el.classList.toggle('shut', !nowOpen);
+      head.setAttribute('aria-expanded', String(nowOpen));
+      save();
+    };
+
+    const mus=el.querySelector('.muscles');
+    e.m.forEach((m,mi)=>{
+      const tg=document.createElement('span');
+      tg.className='mus'+(mi===0?' p':''); tg.textContent=t(m);
+      mus.appendChild(tg);
+    });
+
+    const box=el.querySelector('.sets');
+    for(let x=0;x<e.s;x++){
+      const p=document.createElement('button');
+      p.className='pip'; p.textContent=x+1;
+      p.setAttribute('aria-pressed', r.sets[n][x]?'true':'false');
+      p.setAttribute('aria-label', e.n+' set '+(x+1));
+      if(pulsePip===e.n+'#'+x){ p.classList.add('pop'); pulsePip=null; }
+      p.onclick=()=>tickSet(r,n,x,e);
+      box.appendChild(p);
+    }
+
+    /* suggested weights per set + progression rule */
+    const plan=setWeights(e.n, e.s, e.r[ph]);
+    if(plan){
+      /* the weight sits under its set number, where you look while loading the bar */
+      el.querySelectorAll('.sets .pip').forEach((pp,x)=>{ if(plan.list[x]!=null) pp.dataset.w=plan.list[x]; });
+      const p=document.createElement('div');
+      p.className='plan';
+      const vk=plan.note.kind;
+      const badge = vk==='up' ? '<span class="vd up">+'+plan.inc+' kg</span>'
+                  : vk==='deload' ? '<span class="vd dn">'+t('Deload')+'</span>'
+                  : vk==='hold' ? '<span class="vd hold">'+t('Repeat')+'</span>'
+                  : vk==='return' ? '<span class="vd ret">'+t('Return')+'</span>'
+                  : '<span class="vd est">'+t('Estimate')+'</span>';
+      p.innerHTML=`${badge}<span class="mono" hidden>${plan.list.join(' → ')} kg</span><span class="pl2">${t(plan.note.text)}${plan.unit==='db'?' '+t('Per hand.'):''}</span>`;
+      el.querySelector('.sets').after(p);
+    }
+
+    /* load logging */
+    if(e.g!=='cond'){
+      const lw=el.querySelector('.load');
+      const cur=r.load[n]||{};
+      const last=state.last[e.n], pb=state.pb[e.n];
+      const inc=(LOADS[e.n]&&LOADS[e.n].inc)||2.5;
+      lw.innerHTML=`<button class="stp" type="button" aria-label="${e.n} minus ${inc} kg">−</button><input type="number" step="0.5" inputmode="decimal" placeholder="${last&&last.w?last.w:'kg'}" value="${cur.w??''}" aria-label="${e.n} weight"><button class="stp" type="button" aria-label="${e.n} plus ${inc} kg">+</button>
+        <span class="x">×</span>
+        <input type="number" step="1" inputmode="numeric" placeholder="${last&&last.r?last.r:'reps'}" value="${cur.r??''}" aria-label="${e.n} reps">
+        <span class="hist">${last?`${t('last')} ${last.w} × ${last.r}`:t('first time')}${pb?` · <span class="pb">${t('PB')} ${pb.w} kg</span>`:''}</span>`;
+      const [wi,ri]=lw.querySelectorAll('input');
+      const [minus,plus]=lw.querySelectorAll('.stp');
+      const step=(dir)=>{
+        /* start from what is typed, else the suggested working weight, else last */
+        let base=parseFloat(wi.value);
+        if(isNaN(base)){ const pl=setWeights(e.n,e.s,e.r[ph]); base = pl ? pl.list[pl.list.length-1] : (state.last[e.n]?state.last[e.n].w:0); }
+        const v=Math.max(0, Math.round((base+dir*inc)*2)/2);
+        wi.value=v; commit(true); clearTimeout(saveTimer); flush(true);
+      };
+      minus.onclick=()=>step(-1); plus.onclick=()=>step(1);
+      const commit=(rerender)=>{
+        const w=parseFloat(wi.value), rp=parseInt(ri.value,10);
+        r.load[n]={w:isNaN(w)?null:w, r:isNaN(rp)?null:rp};
+        if(!isNaN(w) && !returnMode){
+          const entry={w, r:isNaN(rp)?null:rp, d:k};
+          state.last[e.n]=entry;
+          if(!state.pb[e.n]||w>state.pb[e.n].w){
+            const wasPB=!!state.pb[e.n];
+            state.pb[e.n]=entry;
+            if(wasPB && (!prTold[e.n] || prTold[e.n]<w)){ prTold[e.n]=w; celebratePR(e.n,w); }
+          }
+          /* one history entry per exercise per day, overwritten as you edit */
+          if(!state.hist[e.n]) state.hist[e.n]=[];
+          const h=state.hist[e.n];
+          if(h.length && h[h.length-1].d===k) h[h.length-1]=entry; else h.push(entry);
+          if(h.length>24) h.shift();
+        }
+        save();
+        if(rerender===true) renderDay();
+      };
+      wi.oninput=()=>commit(false); ri.oninput=()=>commit(false);
+      wi.onblur=()=>{ commit(true); clearTimeout(saveTimer); flush(true); };
+      ri.onblur=()=>{ commit(true); clearTimeout(saveTimer); flush(true); };
+    }
+
+    const acts=el.querySelector('.acts');
+    const cb=document.createElement('button');
+    cb.className='act'; cb.textContent=t('How to do it');
+    cb.setAttribute('aria-expanded','false'); cb.setAttribute('aria-controls','cue-'+n);
+    cb.onclick=()=>{ const c=el.querySelector('#cue-'+n), open=c.hidden; c.hidden=!open; cb.setAttribute('aria-expanded',String(open)); };
+    acts.appendChild(cb);
+
+    const hold=holdSeconds(e.r[ph]);
+    if(hold){
+      const tb=document.createElement('button');
+      tb.className='act'; tb.textContent=t('Start')+' '+e.r[ph];
+      tb.onclick=()=>startTimer(hold,e.n);
+      acts.appendChild(tb);
+    }
+    /* New tabs are blocked inside the app's sandbox, so try to open and fall
+       back to handing over a copyable link. */
+    const url='https://www.youtube.com/results?search_query='+encodeURIComponent(e.n+' proper form');
+    const v=document.createElement('a');
+    v.className='act'; v.textContent=t('Watch form');
+    v.href=url; v.target='_blank'; v.rel='noopener noreferrer';
+    v.onclick=(ev)=>{
+      let win=null;
+      try{ win=window.open(url,'_blank','noopener'); }catch(err){}
+      if(win){ return; }                       /* opened fine — let it be */
+      ev.preventDefault();
+      showLink(el, n, url, e.n);
+    };
+    acts.appendChild(v);
+
+    $('work').appendChild(el);
+  });
+
+  if(s.fin){
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML=`<span class="txt"><span class="t">${t('Finisher')}</span><span class="s">${t(s.fin[ph])} · ${t(GROUPS.cond)}</span><span class="acts"></span></span>`;
+    const a=el.querySelector('.acts');
+    [['30s work',30],['60s easy',60]].forEach(([lab,sec])=>{
+      const b=document.createElement('button'); b.className='act'; b.textContent=t(lab);
+      b.onclick=()=>startTimer(sec,'Finisher · '+lab); a.appendChild(b);
+    });
+    $('work').appendChild(el);
+  }
+
+  /* reset controls */
+  const rr=document.createElement('div'); rr.className='row';
+  rr.innerHTML='<span class="txt"><span class="s" style="margin-top:0">'+t('Start this session over — clears every set, logged weight and warm-up tick for this day.')+'</span><span class="acts"></span></span>';
+  const ra=rr.querySelector('.acts');
+  ra.appendChild(dangerBtn('Reset session','Tap again to clear',()=>resetSession(sel)));
+  ra.appendChild(dangerBtn('Reset whole day','Tap again — also clears food, habits, weigh-in',()=>resetDay(sel)));
+  $('work').appendChild(rr);
+
+  /* analytics */
+  const A=analytics(); $('analytics').innerHTML='';
+  Object.keys(GROUPS).forEach(g=>{
+    const {done,prog}=A[g]; if(!prog) return;
+    const pctv=Math.min(100,Math.round(done/prog*100));
+    const el=document.createElement('div'); el.className='mbar';
+    el.style.setProperty('--mg', MCOL[g]||MCOL.cond);
+    el.innerHTML=`<div class="lab"><span class="n"><i class="mdot"></i>${t(GROUPS[g])}</span><span class="v">${done} / ${prog}</span></div>
+      <div class="track"><i class="${pctv>=100?'full':''}" style="width:${pctv}%"></i></div>`;
+    $('analytics').appendChild(el);
+  });
+
+  /* countdown to abs */
+  const pj=projection();
+  $('abs').innerHTML='';
+  if(!pj){
+    $('m7').textContent=t('needs a reading');
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML='<span class="txt"><span class="t">'+t('Log a body-fat reading')+'</span><span class="s">'+t('Enter weight and body fat below and this fills in — including the date you should hit each milestone.')+'</span></span>';
+    $('abs').appendChild(el);
+  }else{
+    $('m7').textContent=pj.comp.bf.toFixed(1)+'% '+t('now')+' · '+t(pj.measured?'measured':'planned')+' '+pj.rate.toFixed(2)+' kg/wk';
+    /* progress from the starting reading toward 10% */
+    const goalW=pj.comp.lean/0.90;
+    const bfKeys=Object.keys(state.bf||{}).filter(x=>state.w[x]).sort();
+    const startW=state.w[bfKeys[0]];
+    const pct=Math.max(0,Math.min(100, (startW-pj.comp.w)/Math.max(0.1,startW-goalW)*100));
+    const head=document.createElement('div'); head.className='mbar';
+    head.innerHTML='<div class="lab"><span class="n">'+t('Toward a visible six-pack (10%)')+'</span><span class="v">'+
+      Math.round(pct)+'%</span></div><div class="track"><i class="'+(pct>=100?'full':'')+'" style="width:'+pct+'%"></i></div>'+
+      '<div class="s" style="margin-top:7px">'+pj.comp.fat.toFixed(1)+(LANG==='es'?' kg de grasa · ':' kg fat · ')+pj.comp.lean.toFixed(1)+
+      (LANG==='es'?' kg magros. Mantener esa masa magra es lo que hace de esto un six-pack y no solo una versión más pequeña de ti.':' kg lean. Holding that lean mass is what makes this a six-pack rather than just a smaller you.')+'</div>';
+    $('abs').appendChild(head);
+    pj.out.forEach(m=>{
+      const el=document.createElement('div'); el.className='row'+(m.hit?' done':'');
+      const right = m.hit ? '<span class="tick mono">'+t('reached')+'</span>'
+        : '<span class="tick mono">'+m.when.toLocaleDateString(LOCALE(),{day:'numeric',month:'short'})+'</span>';
+      const sub = m.hit ? t(m.note)
+        : t(m.note)+' · '+m.lose.toFixed(1)+' '+t('kg to go')+' ('+m.targetW.toFixed(1)+' kg) · '+
+          (m.weeks<1?t('under a week'):Math.round(m.weeks)+' '+t('weeks'));
+      el.innerHTML='<span class="txt" style="display:flex;align-items:center;gap:10px">'+
+        '<span style="flex:1"><span class="t">'+m.bf+'% — '+t(m.label)+'</span><span class="s">'+sub+'</span></span>'+right+'</span>';
+      $('abs').appendChild(el);
+    });
+    if(!pj.measured){
+      const el=document.createElement('div'); el.className='row';
+      el.innerHTML='<span class="txt"><span class="s" style="margin-top:0">'+t('Dates assume the planned 0.45 kg/week. Once you have two weeks of weigh-ins these switch to your measured rate. Scale body-fat readings drift by several points, so trust the direction more than the number.')+'</span></span>';
+      $('abs').appendChild(el);
+    }
+  }
+
+  /* coach */
+  const call=calorieCall(), tr=trend();
+  $('m6').textContent = tr.ok ? (tr.perWeek<0?'':'+')+tr.perWeek.toFixed(2)+' '+t('kg/week') : t('needs more data');
+  $('coach').innerHTML='';
+  const addCoach=(title,body,tone)=>{
+    const el=document.createElement('div'); el.className='row coach'+(tone?' '+tone:'');
+    el.innerHTML='<span class="txt"><span class="t">'+t(title)+'</span><span class="s">'+body+'</span></span>';
+    $('coach').appendChild(el);
+  };
+  if(tr.ok){
+    const lost=(tr.first-tr.latest);
+    addCoach('Rate of loss',
+      (tr.perWeek<0? (-tr.perWeek).toFixed(2)+' '+t('kg/week')+' ↓' : tr.perWeek.toFixed(2)+' '+t('kg/week')+' ↑')+
+      ' · '+Math.round(tr.spanDays)+' d · '+(lost>=0?'−'+lost.toFixed(1):'+'+Math.abs(lost).toFixed(1))+' kg '+(LANG==='es'?'desde el inicio':'since you started')+'.',
+      call.state==='good'?'ok':'warn');
+  }
+  addCoach('Calorie call', call.text, call.state==='good'?'ok':(call.state==='wait'?'':'warn'));
+  const adj=(call.delta||0);
+  if(adj) addCoach('Adjusted targets',
+    t('Training days')+' '+(2450+adj).toLocaleString()+' kcal · '+t('rest days')+' '+(2050+adj).toLocaleString()+' kcal. '+t('Protein stays 175 g.'), 'warn');
+
+  /* food */
+  const kc=(isTrain?KCAL.train:KCAL.rest).slice();
+  if(adj) kc[0]=((isTrain?2450:2050)+adj).toLocaleString()+' kcal';
+  $('m3').textContent=kc.join(' · ');
+  $('m3').title='No natto or neba-neba foods anywhere in this plan.';
+  $('food').innerHTML='';
+  const todayMeals=mealsFor(sel);
+  if(!Array.isArray(r.meals) || r.meals.length<todayMeals.length) r.meals=(r.meals||[]).concat(Array(todayMeals.length-(r.meals||[]).length).fill(false));
+  const targetK = isTrain ? 2450+adj : 2050+adj, targetP = 175;
+  const gotK = todayMeals.reduce((a,m,n)=>a+(r.meals[n]?m[3]:0),0), gotP = todayMeals.reduce((a,m,n)=>a+(r.meals[n]?m[4]:0),0);
+  const sc=document.createElement('div'); sc.className='fscore';
+  sc.innerHTML=`<div class="fs-row"><span>${t('Calories')}</span><b>${gotK.toLocaleString()}</b><span class="of">/ ${targetK.toLocaleString()}</span></div><div class="track"><i style="width:${Math.min(100,gotK/targetK*100)}%"></i></div>
+    <div class="fs-row"><span>${t('Protein')}</span><b>${gotP} g</b><span class="of">/ ${targetP} g</span></div><div class="track"><i class="p" style="width:${Math.min(100,gotP/targetP*100)}%"></i></div>`;
+  $('food').appendChild(sc);
+  todayMeals.forEach((m,n)=>{
+    const el=document.createElement('div');
+    el.className='row meal'+(r.meals[n]?' done':'');
+    el.innerHTML=`<input type="checkbox" class="cb" ${r.meals[n]?'checked':''} aria-label="${m[1]} logged">
+      <span class="txt"><span class="t"><span class="clock mono">${m[0]}</span>${t(m[1])}</span><span class="s">${t(m[2])}</span><span class="mac">${m[3]} kcal · ${m[4]} ${t('g protein')}</span></span>
+      <button class="act logb${r.meals[n]?' on':''}">${t(r.meals[n]?'Logged':'Log')}</button>`;
+    const toggle=()=>{ r.meals[n]=!r.meals[n]; save(); renderAll(); };
+    el.querySelector('input').onchange=e=>{ r.meals[n]=e.target.checked; save(); renderAll(); };
+    el.querySelector('.logb').onclick=toggle;
+    $('food').appendChild(el);
+  });
+  const gy=GYM[sel.getDay()] || (isTrain?['20:00','21:15']:null);
+  if(gy){
+    const el=document.createElement('div'); el.className='row';
+    el.innerHTML=`<span class="txt"><span class="t"><span class="clock mono hot">${gy[0]}</span>${t('Gym')} — ${t(s.name)}</span><span class="s">${t('Finish by')} ${gy[1]}. ${t('Lights out')} ${BEDTIME[sel.getDay()]}.</span></span>`;
+    $('food').insertBefore(el, $('food').children[5]);
+  }
+
+
+  /* weight */
+  $('wt').value=state.w[k]??'';
+  $('bf').value=state.bf[k]??'';
+  const first=Object.keys(state.w).sort()[0];
+  $('delta').textContent=(first&&state.w[k])?((state.w[k]-state.w[first])>0?'+':'')+(state.w[k]-state.w[first]).toFixed(1)+' kg '+t('since your first weigh-in'):'';
+}
+function renderAll(){ renderPunch(); renderDay(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
+
+/* ===================== redesign: ring, tabs, swipe, charts ===================== */
+let pulsePip=null;
+const CIRC=2*Math.PI*52;
+function renderRing(r, s, isTrain, dl){
+  const fill=$('ringFill'), num=$('ringNum'); if(!fill||!num) return;
+  let done, total;
+  if(isTrain){
+    total=s.ex.reduce((a,e)=>a+(dl?deloadSets(e.s):e.s),0);
+    done=Object.values(r.sets||{}).reduce((a,v)=>a+v.filter(Boolean).length,0);
+  }else{
+    total=DAILY.length; done=r.daily.filter(Boolean).length;
+  }
+  const f=total? Math.min(1,done/total):0;
+  fill.style.strokeDashoffset=String(CIRC*(1-f));
+  num.innerHTML=done+'<small>/'+total+'</small>';
+  $('ringBtn').title = isTrain ? 'Sets done today' : 'Non-negotiables done today';
+}
+$('ringBtn').onclick=()=>{
+  const t=$('sessionSection'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+let curTab='today';
+function showTab(name){
+  curTab=name;
+  document.querySelectorAll('.tab').forEach(t=>{ t.hidden = t.dataset.tab!==name; });
+  document.querySelectorAll('#tabs button').forEach(b=>{
+    if(b.dataset.go===name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  try{ localStorage.setItem('hardreset-tab', name); }catch(e){}
+}
+document.querySelectorAll('#tabs button').forEach(b=>{ b.onclick=()=>{ showTab(b.dataset.go); window.scrollTo({top:0}); }; });
+try{ const t=localStorage.getItem('hardreset-tab'); if(t && document.querySelector('.tab[data-tab="'+t+'"]')) showTab(t); }catch(e){}
+
+/* swipe left/right on the Today tab changes the day */
+(function(){
+  const el=document.querySelector('.tab[data-tab="today"]'); if(!el) return;
+  let x0=null, y0=null, t0=0;
+  el.addEventListener('touchstart', e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); }, {passive:true});
+  el.addEventListener('touchend', e=>{
+    if(x0===null) return;
+    const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0, dt=Date.now()-t0;
+    x0=null;
+    if(dt>600 || Math.abs(dx)<60 || Math.abs(dy)>Math.abs(dx)*0.6) return;   /* must be a clear horizontal flick */
+    if(e.target.closest('input,textarea,.pip,.stp')) return;
+    sel=addDays(sel, dx<0?1:-1); renderAll(); window.scrollTo({top:0});
+  }, {passive:true});
+})();
+
+function renderWeightChart(){
+  const host=$('wchart'); if(!host) return;
+  const ks=Object.keys(state.w||{}).sort();
+  if(ks.length<2){ host.innerHTML='<div class="chart-empty">'+t('Two weigh-ins draw the line. Three a week, fasted, same scale.')+'</div>'; return; }
+  const pts=ks.slice(-30).map(k=>({k, t:new Date(k+'T12:00:00').getTime()/86400000, w:state.w[k]}));
+  const W=360,H=170,L=34,R=10,T=14,B=26;
+  const tMin=pts[0].t, tMax=pts[pts.length-1].t||tMin+1;
+  const goalW = (()=>{ const c=latestComp(); return c ? c.lean/0.89 : null; })();
+  let wMin=Math.min(...pts.map(p=>p.w)), wMax=Math.max(...pts.map(p=>p.w));
+  if(goalW){ wMin=Math.min(wMin,goalW); }
+  const pad=Math.max(0.6,(wMax-wMin)*0.15); wMin-=pad; wMax+=pad;
+  const X=t=>L+((t-tMin)/Math.max(1,tMax-tMin))*(W-L-R);
+  const Y=w=>T+(1-(w-wMin)/(wMax-wMin))*(H-T-B);
+  /* least-squares trend over the plotted points */
+  const n=pts.length, mx=pts.reduce((a,p)=>a+p.t,0)/n, my=pts.reduce((a,p)=>a+p.w,0)/n;
+  let num=0,den=0; pts.forEach(p=>{ num+=(p.t-mx)*(p.w-my); den+=(p.t-mx)*(p.t-mx); });
+  const slope=den?num/den:0, icpt=my-slope*mx;
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.w).toFixed(1)).join(' ');
+  const trend='M'+X(tMin).toFixed(1)+' '+Y(icpt+slope*tMin).toFixed(1)+' L'+X(tMax).toFixed(1)+' '+Y(icpt+slope*tMax).toFixed(1);
+  const ticks=[wMin+pad, (wMin+wMax)/2, wMax-pad].map(v=>Math.round(v*2)/2);
+  const first=pts[0], last=pts[pts.length-1];
+  const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString(LOCALE(),{day:'numeric',month:'short'});
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight over time">
+    ${ticks.map(v=>`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="lbl" x="${L-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${v.toFixed(1)}</text>`).join('')}
+    ${goalW? `<line class="goal" x1="${L}" x2="${W-R}" y1="${Y(goalW).toFixed(1)}" y2="${Y(goalW).toFixed(1)}"/><text class="lbl" x="${W-R}" y="${(Y(goalW)-5).toFixed(1)}" text-anchor="end">11% at ${goalW.toFixed(1)} kg</text>`:''}
+    <path class="trend" d="${trend}"/>
+    <path class="line" d="${line}"/>
+    ${pts.map((p,i)=>`<circle class="dot${i===n-1?' on':''}" data-i="${i}" cx="${X(p.t).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="4"><title>${fmt(p.k)}: ${p.w} kg</title></circle>`).join('')}
+    <text class="val" id="wval" x="${X(last.t).toFixed(1)}" y="${(Y(last.w)-10).toFixed(1)}" text-anchor="${X(last.t)>W-60?'end':'middle'}">${last.w} kg</text>
+    <text class="lbl" x="${L}" y="${H-8}">${fmt(first.k)}</text>
+    <text class="lbl" x="${W-R}" y="${H-8}" text-anchor="end">${fmt(last.k)}</text>
+  </svg>
+  <div class="chart-cap"><span>${(last.w-first.w)>0?'+':''}${(last.w-first.w).toFixed(1)} kg ${t('since')} ${fmt(first.k)}</span><span>${t('trend')} <b>${(slope*7)>0?'+':''}${(slope*7).toFixed(2)} ${t('kg/week')}</b></span></div>`;
+  host.querySelectorAll('.dot').forEach(c=>{
+    c.onclick=()=>{
+      host.querySelectorAll('.dot').forEach(o=>o.classList.remove('on')); c.classList.add('on');
+      const p=pts[+c.dataset.i], v=$('wval');
+      v.textContent=p.w+' kg · '+fmt(p.k); v.setAttribute('x',c.getAttribute('cx')); v.setAttribute('y',(+c.getAttribute('cy')-10).toFixed(1));
+      v.setAttribute('text-anchor', +c.getAttribute('cx')>W-80?'end':(+c.getAttribute('cx')<80?'start':'middle'));
+    };
+  });
+}
+
+function renderLifts(){
+  const host=$('lifts'); if(!host) return;
+  const names=Object.keys(state.hist||{}).filter(n=>(state.hist[n]||[]).filter(h=>h.w).length>=2);
+  if(!names.length){ host.innerHTML='<div class="chart-empty">'+t('Log weights on your lifts and the trends appear here after the second session.')+'</div>'; return; }
+  /* heaviest, most-trained first */
+  names.sort((a,b)=>(state.hist[b].length-state.hist[a].length)||((state.last[b]?.w||0)-(state.last[a]?.w||0)));
+  host.innerHTML='';
+  names.forEach(n=>{
+    const h=state.hist[n].filter(x=>x.w).slice(-12), ws=h.map(x=>x.w);
+    const lo=Math.min(...ws), hi=Math.max(...ws), span=Math.max(0.5,hi-lo);
+    const W=96,H=30, X=i=>2+i*((W-4)/Math.max(1,h.length-1)), Y=w=>H-3-((w-lo)/span)*(H-6);
+    const d=ws.map((w,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(w).toFixed(1)).join(' ');
+    const first=ws[0], last=ws[ws.length-1], delta=last-first, pb=state.pb[n];
+    const el=document.createElement('div'); el.className='lift';
+    el.innerHTML=`<span class="nm"><span class="t">${t(n)}</span><span class="s">${h.length} ${t('sessions')} · ${delta>0?'<b>+'+delta+' kg</b>':delta<0?delta+' kg':t('flat')}${pb?' · '+t('best')+' '+pb.w:''}</span></span>
+      <svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="sp" d="${d}"/><circle class="spd" cx="${X(h.length-1).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="2.5"/></svg>
+      <span class="num">${last}<small>kg</small></span>`;
+    host.appendChild(el);
+  });
+}
+
+/* Sandboxed views block new tabs. Rather than a dead button, hand the person a
+   link they can copy, plus a tap target in case their client allows it. */
+function showLink(row, n, url, name){
+  const id='lnk-'+n;
+  let box=row.querySelector('#'+id);
+  if(box){ box.hidden=!box.hidden; return; }
+  box=document.createElement('div');
+  box.className='linkbox'; box.id=id;
+  box.innerHTML='<div class="lb-t">Search YouTube for <b>'+name+' proper form</b></div>'+
+    '<input class="lb-u" readonly value="'+url+'">'+
+    '<div class="lb-a"><button class="act lb-copy">Copy link</button>'+
+    '<a class="act" href="'+url+'" target="_blank" rel="noopener noreferrer">Open</a>'+
+    '<button class="act lb-x">Close</button></div>';
+  row.querySelector('.exbody').appendChild(box);
+  const inp=box.querySelector('.lb-u');
+  inp.onclick=()=>{ inp.select(); };
+  box.querySelector('.lb-copy').onclick=async(ev)=>{
+    const b=ev.currentTarget;
+    let done=false;
+    try{ await navigator.clipboard.writeText(url); done=true; }
+    catch(err){
+      try{ inp.select(); inp.setSelectionRange(0,99999); done=document.execCommand('copy'); }catch(e2){}
+    }
+    b.textContent = done ? 'Copied ✓' : 'Select above and copy';
+    b.classList.toggle('go', done);
+    setTimeout(()=>{ b.textContent='Copy link'; b.classList.remove('go'); }, 2200);
+  };
+  box.querySelector('.lb-x').onclick=()=>{ box.remove(); };
+}
+
+/* ===================== body-fat projection =====================
+   Lean mass is assumed held — that is the whole point of lifting heavy in a
+   deficit. Every kilo lost is therefore counted as fat, which is optimistic by
+   design and matches what the programme is built to achieve. */
+const MILESTONES = [
+  {bf:13, label:'Top abs appear',        note:'Upper two show in good light.'},
+  {bf:12, label:'Four-pack visible',     note:'Clear definition standing relaxed.'},
+  {bf:11, label:'Six-pack in good light',note:'Full set visible, not yet at rest.'},
+  {bf:10, label:'Six-pack visible',      note:'Showing most of the time. This is the goal.'},
+  {bf:9,  label:'Defined at rest',       note:'Obliques start to show.'}
+];
+function latestComp(){
+  const ks=Object.keys(state.bf||{}).filter(x=>state.w[x]).sort();
+  if(!ks.length) return null;
+  const k=ks[ks.length-1], w=state.w[k], bf=state.bf[k];
+  return {k, w, bf, fat:w*bf/100, lean:w*(1-bf/100)};
+}
+/* kg/week actually being lost — measured if there is enough data, else planned */
+function lossRate(){
+  const t=trend();
+  if(t.ok && -t.perWeek>0.08) return {rate:-t.perWeek, measured:true};
+  return {rate:0.45, measured:false};
+}
+function projection(){
+  const c=latestComp(); if(!c) return null;
+  const {rate, measured}=lossRate();
+  const out=MILESTONES.map(m=>{
+    const targetW=c.lean/(1-m.bf/100);
+    const lose=c.w-targetW;
+    if(lose<=0.05) return {...m, targetW, lose:0, hit:true};
+    const weeks=lose/rate;
+    const when=new Date(); when.setDate(when.getDate()+Math.round(weeks*7));
+    return {...m, targetW, lose, weeks, when, hit:false};
+  });
+  return {comp:c, rate, measured, out};
+}
+/* ===================== missed sessions & make-ups =====================
+   A lifting day in the past with no set ticked is a miss. The rule for
+   recovering is enforced in the UI rather than left to memory: do the missed
+   session on the next rest day, never stack two in one day, never chase more
+   than one week back. */
+function missedSessions(){
+  const out=[], tI=dayIndex(new Date());
+  for(let i=Math.max(0,tI-14); i<Math.min(tI,DAYS); i++){
+    const d=addDays(START,i);
+    if(!isLifting(d)) continue;
+    const r=state.d[ymd(d)];
+    const done=r && Object.values(r.sets||{}).some(v=>v.some(Boolean));
+    if(!done) out.push({d, i, key:sessionFor(d).key, name:sessionFor(d).name});
+  }
+  return out;
+}
+/* one or two misses: make up the oldest. Three or more: the week is gone —
+   pick up the rotation from the last session you actually completed. */
+const ROTATION=['push','pull','legs'];
+function lastCompletedKey(){
+  const tI=dayIndex(new Date());
+  for(let i=Math.min(tI,DAYS-1); i>=0; i--){
+    const d=addDays(START,i); if(!isLifting(d)) continue;
+    const r=state.d[ymd(d)];
+    if(r && Object.values(r.sets||{}).some(v=>v.some(Boolean))) return sessionFor(d).key;
+  }
+  return null;
+}
+function daysSinceLift(){
+  const tI=dayIndex(new Date());
+  for(let i=Math.min(tI,DAYS-1); i>=0; i--){
+    const r=state.d[ymd(addDays(START,i))];
+    if(r && Object.values(r.sets||{}).some(v=>v.some(Boolean))) return tI-i;
+  }
+  return tI+1;    /* never lifted in this plan */
+}
+function needsReturn(){ return daysSinceLift()>=10 && sessionsScheduledSoFar()>0 && lastCompletedKey()!==null; }
+function suggestedMakeup(){
+  const tI=dayIndex(new Date());
+  if(needsReturn()) return {key:'return', mode:'return', gap:daysSinceLift()};
+  const m=missedSessions().filter(x=>tI-x.i<=7);
+  if(!m.length) return null;
+  if(daysSinceLift()<=3) return null;              /* just lifted — do not nag */
+  if(m.length<3) return {...m[0], mode:'makeup'};
+  const last=lastCompletedKey();
+  const next=last ? ROTATION[(ROTATION.indexOf(last)+1)%3] : 'push';
+  return {key:next, mode:'restart', missed:m.length};
+}
+function setOverride(date, key){
+  const r=rec(ymd(date));
+  const natural=(SESSION[date.getDay()]||REST).key;
+  if(!key || key===natural) delete r.override; else r.override=key;
+  delete r.randomEx;
+  r.sets={}; r.load={}; r.warm={}; r.open={};
+  save(); flush(true); renderAll();
+}
+function sessionsScheduledSoFar(){
+  const tI=Math.min(dayIndex(new Date())+1, DAYS);
+  let n=0; for(let i=0;i<tI;i++) if(isLifting(addDays(START,i))) n++;
+  return n;
+}
+function restartFromToday(){
+  state.opt.start=ymd(new Date());
+  applyStart();
+  sel=new Date();
+  save(); flush(true); renderAll();
+}
+
+/* ===================== gym session clock ===================== */
+function gymLog(k){ const r=rec(k); if(!r.gym) r.gym={}; return r.gym; }
+function gymStart(k){
+  const g=gymLog(k);
+  if(g.start && !g.end) return;              /* already running */
+  g.start=Date.now(); delete g.end; save(); renderAll();
+}
+function gymStop(k){
+  const g=gymLog(k);
+  if(!g.start || g.end) return;
+  g.end=Date.now(); save(); renderAll();
+}
+function gymDuration(g){
+  if(!g||!g.start) return 0;
+  return Math.round(((g.end||Date.now())-g.start)/60000);
+}
+const clockOf = ms => new Date(ms).toTimeString().slice(0,5);
+/* average session length across logged sessions */
+function avgSession(){
+  const all=Object.values(state.d||{}).map(r=>r.gym).filter(g=>g&&g.start&&g.end)
+    .map(g=>Math.round((g.end-g.start)/60000)).filter(m=>m>5&&m<240);
+  if(!all.length) return null;
+  return { avg:Math.round(all.reduce((a,b)=>a+b,0)/all.length), n:all.length };
+}
+
+/* ===================== motivation =====================
+   Lines are chosen by situation, not at random, so they land as a nudge that
+   fits the moment rather than a fortune cookie. */
+function motivate(i, r, s, isTrain, dl){
+  const done=Object.values(r.sets||{}).reduce((a,v)=>a+v.filter(Boolean).length,0);
+  const total=s.ex.reduce((a,e)=>a+(dl?deloadSets(e.s):e.s),0);
+  const week=weekOf(i), left=Math.max(0,DAYS-i-1);
+  const st=streakDays();
+  const pick=arr=>t(arr[((Math.max(i,0)+done)%arr.length+arr.length)%arr.length]);
+  if(s.key==='return' && total && done>=total) return {tone:'done', text:t('Return day done. You will be sore tomorrow and that is normal. Next session: ease in at 85%, then the plan resumes.')};
+  if(s.key==='return') return {tone:'go', text:t('Return day. Light on purpose. Leave three reps in the tank on everything and walk out feeling like you could have done more — that is the point.')};
+
+  if(isTrain && total && done>=total) return {tone:'done', text:pick([
+    'Session logged. That is the whole job — nothing else today can undo it.',
+    'Done. The work is banked and the weight goes up next time.',
+    'Finished. Three of these a week for thirteen weeks is what changes the mirror.'])};
+
+  if(isTrain && done>=total*0.75) return {tone:'push', text:pick([
+    'Last few sets. This is the part everyone shortens — do not.',
+    'You are through the hard part. Finish the accessories properly.',
+    'Nearly there. The final sets are the ones that actually drive the adaptation.'])};
+
+  if(isTrain && done>0) return {tone:'push', text:pick([
+    'Already started. Momentum is doing the work now — keep ticking.',
+    'In it. Beat one number from last session and today counts.',
+    'Halfway is not done. Keep the rest periods honest and push on.'])};
+
+  if(isTrain && dl) return {tone:'go', text:
+    t('Deload week — same weights, fewer sets. Resist the urge to add more. This is what lets weeks 10 to 13 be heavy.')};
+
+  if(isTrain) return {tone:'go', text:pick([
+    t(s.key==='push'?'Push day':s.key==='pull'?'Pull day':'Leg day')+t('. You will not feel like it beforehand and you will not regret it afterwards.'),
+    'Ninety minutes. That is the entire ask today.',
+    'The session you do not feel like doing is the one that separates week 13 from week 3.',
+    'Start with the warm-up. Deciding whether to train is the hardest set of the day.',
+    'Turn up and do the first exercise. The rest follows on its own.'])};
+
+  /* rest days */
+  if(st>=7) return {tone:'ok', text:st+' '+t('days unbroken. Rest days are where the fat actually comes off — hit your steps and protect it.')};
+  if(week>=6 && week<=9) return {tone:'ok', text:
+    t('Weeks six to nine are where people quit. You are in it. Nothing dramatic today — just steps, protein, and sleep.')};
+  return {tone:'ok', text:pick([
+    'Rest day. Steps, protein, sleep. The unglamorous three that decide this.',
+    'No lifting today. That does not mean nothing — walk and eat properly.',
+    left+' '+t('days left. The ones with no session are still part of the count.')])};
+}
+
+/* ===================== resets ===================== */
+function clearSession(date){
+  const k=ymd(date), r=state.d[k]; if(!r) return;
+  sessionFor(date).ex.forEach(e=>{
+    /* roll back records that came from this day, so a mistyped PB does not stick */
+    if(state.hist[e.n]){
+      state.hist[e.n]=state.hist[e.n].filter(x=>x.d!==k);
+      if(!state.hist[e.n].length) delete state.hist[e.n];
+      const h=state.hist[e.n];
+      if(h && h.length) state.last[e.n]=h[h.length-1]; else delete state.last[e.n];
+      /* recompute the personal best from what survives */
+      if(h && h.length){ state.pb[e.n]=h.reduce((a,b)=>b.w>a.w?b:a); } else delete state.pb[e.n];
+    }else{
+      if(state.last[e.n] && state.last[e.n].d===k) delete state.last[e.n];
+      if(state.pb[e.n]   && state.pb[e.n].d===k)   delete state.pb[e.n];
+    }
+  });
+  r.sets={}; r.load={}; r.warm={}; r.open={}; delete r.gym;
+}
+function resetSession(date){ clearSession(date); save(); flush(true); renderAll(); }
+function resetDay(date){
+  const k=ymd(date);
+  clearSession(date);
+  const r=rec(k);
+  r.daily=Array(DAILY.length).fill(false);
+  r.meals=Array(6).fill(false);
+  delete state.w[k];
+  save(); flush(true); renderAll();
+}
+function resetAll(){
+  state={ d:{}, w:{}, pb:{}, last:{}, hist:{}, bf:{}, opt:state.opt };
+  save(); flush(true); sel=new Date(); renderAll();
+}
+/* two-tap confirmation — no native dialogs, which artifacts can block */
+function dangerBtn(label, confirmLabel, fn){
+  const b=document.createElement('button');
+  b.className='act danger'; b.textContent=(I18N[LANG]&&I18N[LANG][label])||label; b.dataset.t=label;
+  let armed=false, t=null;
+  b.onclick=()=>{
+    if(!armed){
+      armed=true; b.textContent=I18N[LANG]&&I18N[LANG][confirmLabel]||confirmLabel; b.classList.add('armed');
+      t=setTimeout(()=>{ armed=false; b.textContent=I18N[LANG]&&I18N[LANG][label]||label; b.classList.remove('armed'); },4000);
+      return;
+    }
+    clearTimeout(t); armed=false; fn();
+  };
+  return b;
+}
+
+/* ===================== timer ===================== */
+let tmTotal=60, tmLeft=60, tmTick=null, tmEnd=0, spoken=new Set();
+const HEAVY=['bench','squat','deadlift','row','pulldown','pull-up','press','thrust','lunge','leg press'];
+function restFor(name){
+  const n=name.toLowerCase();
+  if(n.includes('plank')||n.includes('hold')||n.includes('dead bug')||n.includes('crunch')) return 60;
+  if(n.includes('calf')) return 60;
+  if(HEAVY.some(h=>n.includes(h))) return 120;
+  return 75;
+}
+function holdSeconds(reps){ const m=String(reps).match(/^(\d+)\s*s/); return m?parseInt(m[1],10):0; }
+const fmt = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function paint(){
+  const tb=$('timer'); if(tb) tb.classList.toggle('running', !!tmTick);
+  $('tmDisp').textContent=fmt(Math.max(0,tmLeft));
+  $('tmDisp').className='mono'+(tmTick?' run':(tmLeft===0?' fin':''));
+  $('tmGo').textContent=t(tmTick?'Pause':(tmLeft===0?'Restart':'Start'));
+}
+function stopT(){ clearInterval(tmTick); tmTick=null; paint(); }
+function runT(){
+  if(tmTick) return;
+  if(tmLeft<=0) tmLeft=tmTotal;
+  tmEnd=Date.now()+tmLeft*1000;
+  tmTick=setInterval(()=>{
+    tmLeft=Math.max(0,Math.round((tmEnd-Date.now())/1000));
+    if(tmLeft>0 && tmLeft<=5) countdownTick(tmLeft);
+    if(tmLeft<=0){ stopT(); ping(); }
+    paint();
+  },250);
+  paint();
+}
+function startTimer(sec,label){ stopT(); spoken.clear(); tmTotal=sec; tmLeft=sec; $('tmLabel').textContent=label||t('Rest timer'); runT(); }
+/* A short double buzz rather than a long alarm — enough to notice, not enough
+   to make everyone look. */
+function buzz(pattern){
+  try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(e){}
+}
+/* soft marimba-ish tone instead of a hard beep */
+function tone(freq, when, dur, vol){
+  try{
+    if(!window.__ac) window.__ac=new (window.AudioContext||window.webkitAudioContext)();
+    const ctx=window.__ac;
+    if(ctx.state==='suspended') ctx.resume();
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type='sine'; o.frequency.value=freq;
+    const t=ctx.currentTime+when;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||0.14, t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+(dur||0.18));
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t+(dur||0.18)+0.02);
+  }catch(e){}
+}
+/* speech if the device offers it, tones as the fallback */
+let voiceOK=null;
+function speak(text, rate){
+  try{
+    if(!('speechSynthesis' in window)) return false;
+    const u=new SpeechSynthesisUtterance(text);
+    u.rate=rate||1.05; u.pitch=1; u.volume=0.9; u.lang=LANG==='es'?'es-ES':'en-GB';
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+/* fires once per second over the last five */
+function countdownTick(secLeft){
+  if(spoken.has(secLeft)) return;
+  spoken.add(secLeft);
+  if(state.opt.voice!==false && speak(String(secLeft))) { buzz(18); return; }
+  tone(660, 0, 0.12, 0.10); buzz(18);
+}
+function ping(){
+  spoken.clear();
+  if(state.opt.voice!==false) speak(LANG==='es'?'Ya':'Go', 1.0);
+  /* rising two-note chime, then a short double buzz */
+  tone(784, 0,    0.20, 0.16);
+  tone(1046, 0.16, 0.30, 0.16);
+  buzz([40,90,40]);
+}
+
+/* ===================== wiring ===================== */
+$('tmGo').onclick=()=>{ tmTick?stopT():runT(); };
+$('tmReset').onclick=()=>{ stopT(); spoken.clear(); tmLeft=tmTotal; paint(); };
+function paintVoice(){
+  const b=$('tmVoice'); if(!b) return;
+  const on=state.opt.voice!==false;
+  b.setAttribute('aria-pressed', String(on));
+  b.classList.toggle('go', on);
+  b.textContent = t(on ? 'Voice' : 'Muted');
+}
+$('tmVoice').onclick=()=>{
+  state.opt.voice = state.opt.voice===false;
+  save(); paintVoice();
+  /* unlock audio and speech on this first user gesture */
+  if(state.opt.voice!==false){ speak(LANG==='es'?'Voz activada':'Voice on', 1.05); tone(880,0,0.12,0.10); }
+};
+document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
+  b.onclick=()=>startTimer(parseInt(b.dataset.s,10),'Rest '+b.textContent);
+});
+{
+  const lw=document.createElement('div'); lw.className='langsw';
+  lw.innerHTML='<span data-t="Language">'+t('Language')+'</span><button class="act'+(LANG==='en'?' on':'')+'" data-l="en">English</button><button class="act'+(LANG==='es'?' on':'')+'" data-l="es">Español</button>';
+  lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
+  $('footTools').parentNode.insertBefore(lw, $('footTools'));
+}
+$('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
+  restartFromToday();
+  $('backupMsg').textContent=t('Day 1 is now')+' '+fmtD(START)+'. '+t('Lift history, PBs and weigh-ins kept.');
+  setTimeout(()=>{ $('backupMsg').textContent=''; },5000);
+}));
+$('footTools').appendChild(dangerBtn('Erase all 90 days','Tap again — this cannot be undone',()=>{
+  resetAll();
+  $('backupMsg').textContent='Log erased.';
+  setTimeout(()=>{ $('backupMsg').textContent=''; },4000);
+}));
+
+$('restore').onclick=()=>{
+  const box=$('restoreBox');
+  if(box.hidden){ box.hidden=false; box.focus(); $('backupMsg').textContent='Paste a backup, then tap Restore again.'; return; }
+  const txt=(box.value||'').trim();
+  if(!txt){ box.hidden=true; $('backupMsg').textContent=''; return; }
+  try{
+    const parsed=JSON.parse(txt);
+    if(!parsed || typeof parsed!=='object' || !parsed.d) throw new Error('not a backup');
+    state={ d:parsed.d||{}, w:parsed.w||{}, pb:parsed.pb||{}, last:parsed.last||{}, hist:parsed.hist||{}, bf:parsed.bf||{}, opt:parsed.opt||{warm:false} };
+    box.hidden=true; box.value='';
+    save(); flush(true); renderAll();
+    $('backupMsg').textContent='Backup restored.';
+  }catch(e){ $('backupMsg').textContent='That is not a valid backup.'; }
+  setTimeout(()=>{ $('backupMsg').textContent=''; },5000);
+};
+
+$('saveNow').onclick=async()=>{
+  const b=$('saveNow'); if(b.disabled) return;
+  const reset=(ms)=>setTimeout(()=>{ b.textContent='Save now'; b.classList.remove('ok','bad'); b.disabled=false; }, ms);
+  b.disabled=true; b.classList.remove('ok','bad');
+
+  if(tier==='memory'){ b.textContent='No storage'; b.classList.add('bad'); return reset(2600); }
+
+  retries=0; stalled=false; banner('');
+  clearTimeout(saveTimer);
+  dirty=true;                       /* force a write even if nothing changed */
+  b.textContent='Saving…'; paintSave();
+  await flush(true);
+
+  if(dirty){ b.textContent='Failed'; b.classList.add('bad'); reset(2600); }
+  else     { b.textContent='Saved ✓'; b.classList.add('ok'); reset(1800); }
+  paintSave();
+};
+
+$('diag').onclick=async()=>{
+  const out=[];
+  out.push('tier in use: <b>'+tier+'</b>'+(setShape?' (shape: '+setShape+')':''));
+  out.push('window.storage present: '+(hostPresent()?'yes':'NO'));
+  out.push('log size: '+JSON.stringify(state).length+' chars');
+  out.push('writes confirmed this session: '+(verified?'yes':'not yet'));
+  out.push('log loaded from: <b>'+(loadedFrom||'nothing — started blank')+'</b> ('+loadedDays+' days)');
+  out.push('read failure flag: '+(readFailed?'YES — saving disabled to protect your data':'no'));
+  out.push('layers: host='+(hostOK?'ok':'no')+' local='+(localOK?'ok':'no')+
+           ' · last write went to: '+(lastWrittenTo||'nothing yet'));
+  out.push('last read came from: '+(lastReadFrom||'—')+(readSummary?' · found: '+readSummary:''));
+  try{ const f=await rawGet(FLAG); out.push('save marker: '+(f? f : 'none — no past session saved')); }
+  catch(e){ out.push('save marker: read failed'); }
+  /* can the main key be read back right now? */
+  try{ const v=await rawGet(KEY);
+    out.push('read main key now: '+(v? (String(v).length+' chars found') : 'empty/absent')); }
+  catch(e){ out.push('read main key now: <b>'+((e&&e.message)||e)+'</b>'); }
+  try{ const v=await rawGet(BAK);
+    out.push('read backup key : '+(v? (String(v).length+' chars found') : 'empty/absent')); }
+  catch(e){ out.push('read backup key : '+((e&&e.message)||e)); }
+
+  /* live end-to-end test of both call shapes */
+  if(hostPresent()){
+    const stamp='d'+Date.now();
+    for(const shape of ['scoped','plain']){
+      const label = shape==='scoped' ? 'set(key,val,false)' : 'set(key,val)';
+      try{
+        await hostSet(PROBE, stamp, shape);
+        let back;
+        try{ back=unwrap(await hostGet(PROBE, shape)); }
+        catch(e){ out.push(label+' → wrote, but GET failed: '+((e&&e.message)||e)); continue; }
+        out.push(label+' → '+(back===stamp ? 'OK, read-back matches' : 'wrote but read back '+JSON.stringify(back)));
+      }catch(e){ out.push(label+' → <b>'+((e&&e.message)||e)+'</b>'); }
+    }
+    /* does a full-size payload behave differently to a tiny one? */
+    try{
+      await hostSet(PROBE, JSON.stringify(state), setShape||'scoped');
+      out.push('full-size write → OK');
+    }catch(e){ out.push('full-size write → <b>'+((e&&e.message)||e)+'</b>'); }
+  }
+  if(probeLog.length) out.push('startup probe: '+probeLog.join(' | '));
+  banner('<b>Storage diagnostic</b><br>'+out.join('<br>')+
+    '<br><button class="act" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'err\').innerText)">Copy this</button>');
+};
+
+$('prev').onclick=()=>{ sel=addDays(sel,-1); renderAll(); };
+$('next').onclick=()=>{ sel=addDays(sel,1); renderAll(); };
+$('today').onclick=()=>{ sel=new Date(); renderAll(); };
+$('warmSw').onchange=e=>{ state.opt.warm=e.target.checked; save(); renderAll(); };
+$('backup').onclick=async()=>{
+  const txt=JSON.stringify(state);
+  try{ await navigator.clipboard.writeText(txt); $('backupMsg').textContent='Copied — paste it somewhere safe.'; }
+  catch(e){ $('backupMsg').textContent='Clipboard blocked — select and copy manually.'; }
+  setTimeout(()=>{ $('backupMsg').textContent=''; },4000);
+};
+$('bf').onchange=e=>{
+  const k=ymd(sel), v=parseFloat(e.target.value);
+  if(isNaN(v)) delete state.bf[k]; else state.bf[k]=v;
+  save(); flush(true); renderDay();
+};
+$('wt').onchange=e=>{
+  const k=ymd(sel), v=parseFloat(e.target.value);
+  if(isNaN(v)) delete state.w[k]; else state.w[k]=v;
+  save(); renderDay();
+};
+
+paint();
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+(async function init(){
+  const slow=setTimeout(()=>{ const sk=$('skel'); if(sk && !sk.hidden) sk.textContent='Reading your saved log…'; }, 700);
+  await load();
+  applyStart();
+  LANG = (state.opt && state.opt.lang) || (()=>{ try{ return localStorage.getItem('hardreset-lang'); }catch(e){ return null; } })() || 'en';
+  if(LANG!=='es') LANG='en';
+  applyLang();
+  clearTimeout(slow);
+  paintVoice();
+  paintSave();
+  $('skel').hidden=true; $('app').hidden=false;
+  renderAll();
+})();
+
+
+/* ===================== live workout: player, summary, PRs, heatmap, milestones ===================== */
+const prTold={};
+function tickSet(r,n,x,e){
+  r.sets[n][x]=!r.sets[n][x];
+  const nowDone=r.sets[n].every(Boolean);
+  if(!r.open) r.open={};
+  if(nowDone) delete r.open[n]; else if(r.open[n]===undefined) r.open[n]=true;
+  if(r.sets[n][x]) pulsePip=e.n+'#'+x;
+  save(); renderAll();
+  if(r.sets[n][x] && x<e.s-1) startTimer(restFor(e.n),t('rest')+' · '+t(e.n));
+}
+function toast(html, tone){
+  let t=$('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; document.body.appendChild(t); }
+  t.innerHTML=html; t.className='show '+(tone||'');
+  clearTimeout(t._h); t._h=setTimeout(()=>{ t.className=''; }, 2600);
+}
+function celebratePR(name,w){
+  toast('<b>'+t('New best')+'</b> '+t(name)+' · '+w+' kg','pr');
+  buzz([30,60,30,60,80]);
+  tone(880,0,0.12,0.12); tone(1174,0.12,0.16,0.12); tone(1568,0.26,0.3,0.14);
+  const ring=$('ringBtn'); if(ring){ ring.classList.add('flash'); setTimeout(()=>ring.classList.remove('flash'),900); }
+}
+
+/* --- player --- */
+let playerOpen=false, pIdx=0;
+function sessionExercises(){
+  const i=dayIndex(sel), dl=isDeload(i), s=sessionFor(sel);
+  return s.ex.map(e0=> dl ? {...e0, s:deloadSets(e0.s)} : e0);
+}
+function openPlayer(){
+  const ex=sessionExercises(), r=rec(ymd(sel));
+  pIdx=Math.max(0, ex.findIndex((e,n)=> !(r.sets[n]||[]).every(Boolean) || !(r.sets[n]||[]).length));
+  if(pIdx<0) pIdx=0;
+  playerOpen=true; document.body.classList.add('player-open');
+  renderPlayer();
+}
+function closePlayer(){ playerOpen=false; document.body.classList.remove('player-open'); const p=$('player'); if(p) p.hidden=true; }
+function renderPlayer(){
+  let p=$('player');
+  if(!p){ p=document.createElement('div'); p.id='player'; document.body.appendChild(p); }
+  p.hidden=false;
+  const k=ymd(sel), r=rec(k), ex=sessionExercises(), s=sessionFor(sel), i=dayIndex(sel), ph=phaseOf(Math.min(Math.max(i,0),DAYS-1));
+  if(!ex.length){ closePlayer(); return; }
+  pIdx=Math.min(Math.max(0,pIdx), ex.length-1);
+  const e=ex[pIdx], n=pIdx;
+  if(!r.sets[n]) r.sets[n]=Array(e.s).fill(false);
+  const done=r.sets[n].filter(Boolean).length, nextSet=r.sets[n].findIndex(v=>!v);
+  const totalDone=Object.values(r.sets).reduce((a,v)=>a+v.filter(Boolean).length,0), total=ex.reduce((a,x)=>a+x.s,0);
+  const g=r.gym||{}, mins=gymDuration(g), running=!!(g.start&&!g.end);
+  const plan=setWeights(e.n,e.s,e.r[ph]);
+  const cur=r.load[n]||{}, last=state.last[e.n];
+  const hold=holdSeconds(e.r[ph]);
+  const nextEx=ex[pIdx+1];
+  const L=SESSION_LABEL(s.key==='rest'?'rest':s.key);
+  p.innerHTML=`
+    <div class="pl-top">
+      <button class="pl-x" id="plClose" aria-label="${t('Close player')}">✕</button>
+      <span class="pl-title">${L} <b>${totalDone}/${total}</b></span>
+      <span class="pl-clock mono">${running? mins+' min' : (g.end? t('done') : '')}</span>
+    </div>
+    <div class="pl-prog"><i style="width:${total?totalDone/total*100:0}%"></i></div>
+    <div class="pl-body">
+      <div class="pl-count">${pIdx+1} ${t('of')} ${ex.length}</div>
+      ${picto(e.n,'big')}
+      <h2 class="disp pl-name">${t(e.n)}</h2>
+      <div class="muscles" style="--mg:${MCOL[e.g]||MCOL.cond}">${e.m.map((m,mi)=>'<span class="mus'+(mi===0?' p':'')+'">'+t(m)+'</span>').join('')}</div>
+      <div class="pl-target disp">${e.s} × ${t(e.r[ph])}</div>
+      <div class="sets pl-sets">${r.sets[n].map((v,x)=>'<button class="pip'+(v?' on':'')+'" aria-pressed="'+v+'" data-x="'+x+'">'+(x+1)+'</button>').join('')}</div>
+      ${plan? `<div class="pl-plan">${plan.list.map((w,x)=>'<span class="'+(x===nextSet?'now':'')+'">'+w+'</span>').join('<i>→</i>')} <small>kg${plan.unit==='db'?' '+t('each'):''}</small></div>`:''}
+      ${e.g!=='cond'? `<div class="pl-log">
+        <button class="stp" data-d="-1" aria-label="minus">−</button>
+        <input id="plW" type="number" step="0.5" inputmode="decimal" placeholder="${last&&last.w?last.w:'kg'}" value="${cur.w??''}" aria-label="weight">
+        <button class="stp" data-d="1" aria-label="plus">+</button>
+        <span class="x">×</span>
+        <input id="plR" type="number" step="1" inputmode="numeric" placeholder="${last&&last.r?last.r:'reps'}" value="${cur.r??''}" aria-label="reps">
+      </div>`:''}
+      ${last? `<div class="pl-last">${t('Last time')} ${last.w} kg × ${last.r??'—'}${state.pb[e.n]?' · '+t('best')+' '+state.pb[e.n].w+' kg':''}</div>`:''}
+      <div class="pl-cue">${t(e.c)}${BUILDS[pictoKey(e.n)]?'<div class="pl-build">'+t(BUILDS[pictoKey(e.n)])+'</div>':''}</div>
+    </div>
+    <div class="pl-foot">
+      <button class="pl-nav" id="plPrev" ${pIdx===0?'disabled':''}>${t('‹ Prev')}</button>
+      ${nextSet>=0
+        ? (hold? `<button class="pl-go" id="plHold">${t('Start')} ${e.r[ph]}</button>` : `<button class="pl-go" id="plLog">${t('Log set')} ${nextSet+1}</button>`)
+        : (nextEx? `<button class="pl-go" id="plNext2">${t('Next:')} ${t(nextEx.n)}</button>` : `<button class="pl-go done" id="plFinish">${t('Finish workout')}</button>`)}
+      <button class="pl-nav" id="plNext" ${pIdx===ex.length-1?'disabled':''}>${t('Next ›')}</button>
+    </div>`;
+  $('plClose').onclick=closePlayer;
+  $('plPrev').onclick=()=>{ pIdx--; renderPlayer(); };
+  $('plNext').onclick=()=>{ pIdx++; renderPlayer(); };
+  p.querySelectorAll('.pl-sets .pip').forEach(b=>{ b.onclick=()=>tickSet(r,n,+b.dataset.x,e); });
+  const logOne=()=>{
+    if(nextSet<0) return;
+    const wi=$('plW'), ri=$('plR');
+    if(wi){ const w=parseFloat(wi.value), rp=parseInt(ri.value,10); commitLoad(r,n,e,k,w,rp); }
+    tickSet(r,n,nextSet,e);
+    if(r.sets[n].every(Boolean) && pIdx<ex.length-1){ setTimeout(()=>{ if(playerOpen){ pIdx++; renderPlayer(); } }, 650); }
+  };
+  if($('plLog')) $('plLog').onclick=logOne;
+  if($('plHold')) $('plHold').onclick=()=>{ startTimer(hold, e.n); const b=$('plHold'); b.textContent=t('Holding…'); b.disabled=true;
+    const chk=setInterval(()=>{ if(!tmTick){ clearInterval(chk); tickSet(r,n,nextSet,e); } },300); };
+  if($('plNext2')) $('plNext2').onclick=()=>{ pIdx++; renderPlayer(); };
+  if($('plFinish')) $('plFinish').onclick=finishWorkout;
+  p.querySelectorAll('.pl-log .stp').forEach(b=>{
+    b.onclick=()=>{
+      const wi=$('plW'); let base=parseFloat(wi.value);
+      if(isNaN(base)) base = plan ? plan.list[Math.max(0,nextSet)] : (last?last.w:0);
+      const inc=(LOADS[e.n]&&LOADS[e.n].inc)||2.5;
+      wi.value=Math.max(0, Math.round((base+(+b.dataset.d)*inc)*2)/2);
+    };
+  });
+  if($('plW')){ const wi=$('plW'), ri=$('plR');
+    const c=()=>{ commitLoad(r,n,e,k,parseFloat(wi.value),parseInt(ri.value,10)); };
+    wi.onblur=c; ri.onblur=c; }
+  /* rest overlay inside the player */
+  renderRestOverlay();
+}
+function commitLoad(r,n,e,k,w,rp){
+  r.load[n]={w:isNaN(w)?null:w, r:isNaN(rp)?null:rp};
+  if(!isNaN(w) && !returnMode){
+    const entry={w, r:isNaN(rp)?null:rp, d:k};
+    state.last[e.n]=entry;
+    if(!state.pb[e.n]||w>state.pb[e.n].w){
+      const wasPB=!!state.pb[e.n]; state.pb[e.n]=entry;
+      if(wasPB && (!prTold[e.n]||prTold[e.n]<w)){ prTold[e.n]=w; celebratePR(e.n,w); }
+    }
+    if(!state.hist[e.n]) state.hist[e.n]=[];
+    const h=state.hist[e.n];
+    if(h.length && h[h.length-1].d===k) h[h.length-1]=entry; else h.push(entry);
+    if(h.length>24) h.shift();
+  }
+  save();
+}
+function renderRestOverlay(){
+  const p=$('player'); if(!p) return;
+  let o=p.querySelector('.pl-rest');
+  if(!tmTick){ if(o) o.remove(); return; }
+  if(!o){ o=document.createElement('div'); o.className='pl-rest'; p.appendChild(o); }
+  const f = tmTotal ? tmLeft/tmTotal : 0;
+  o.innerHTML=`<svg viewBox="0 0 120 120" class="ring"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-fill" cx="60" cy="60" r="52" style="stroke-dashoffset:${CIRC*(1-f)}"/></svg>
+    <div class="pl-rest-in"><span class="disp pl-rest-t">${fmt(tmLeft)}</span><span>${t('rest')}</span></div>
+    <div class="pl-rest-a"><button class="act" id="plRestMinus">−15s</button><button class="act go" id="plSkip">${t('Skip')}</button><button class="act" id="plRestPlus">+15s</button></div>`;
+  $('plSkip').onclick=()=>{ stopT(); tmLeft=0; paint(); renderRestOverlay(); };
+  $('plRestMinus').onclick=()=>{ tmEnd-=15000; };
+  $('plRestPlus').onclick=()=>{ tmEnd+=15000; tmTotal+=15; };
+}
+/* keep the overlay ticking with the timer */
+const _paint=paint;
+paint=function(){ _paint(); if(playerOpen) renderRestOverlay(); };
+
+/* --- finish + summary --- */
+function sessionVolume(r, ex){
+  let vol=0, sets=0;
+  ex.forEach((e,n)=>{ const d=(r.sets[n]||[]).filter(Boolean).length, l=r.load[n]; sets+=d; if(l&&l.w&&l.r) vol+=l.w*l.r*d; });
+  return {vol:Math.round(vol), sets};
+}
+function previousSameSession(k, key){
+  const kI=dayIndex(new Date(k+'T12:00:00'));
+  for(let i=kI-1;i>=0;i--){ const d=addDays(START,i), rr=state.d[ymd(d)];
+    if(rr && sessionFor(d).key===key && Object.values(rr.sets||{}).some(v=>v.some(Boolean))) return {d, r:rr}; }
+  return null;
+}
+function finishWorkout(){
+  const k=ymd(sel), r=rec(k), ex=sessionExercises(), s=sessionFor(sel);
+  gymStop(k);
+  closePlayer();
+  const now=sessionVolume(r,ex), total=ex.reduce((a,x)=>a+x.s,0);
+  const prs=Object.keys(state.pb).filter(n=>state.pb[n].d===k);
+  const prev=previousSameSession(k,s.key);
+  const prevVol = prev ? sessionVolume(prev.r, prev.r.override ? BYKEY[prev.r.override].ex : sessionFor(prev.d).ex).vol : null;
+  const mins=gymDuration(r.gym);
+  let sh=$('summary'); if(!sh){ sh=document.createElement('div'); sh.id='summary'; document.body.appendChild(sh); }
+  const delta = prevVol!=null ? now.vol-prevVol : null;
+  const L=SESSION_LABEL(s.key);
+  sh.innerHTML=`<div class="sm-card">
+    <div class="sm-ring"><svg viewBox="0 0 120 120" class="ring"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-fill" cx="60" cy="60" r="52" style="stroke-dashoffset:${CIRC*(1-(total?now.sets/total:0))}"/></svg>
+      <div class="ring-in"><span class="ring-num disp">${now.sets}<small>/${total}</small></span><span class="disp type">${L}</span></div></div>
+    <h2 class="disp">${t(now.sets>=total?'Session complete':'Session logged')}</h2>
+    <div class="sm-grid">
+      <div><b>${mins||'—'}</b><span>min</span></div>
+      <div><b>${now.vol.toLocaleString()}</b><span>${t('kg lifted')}</span></div>
+      <div><b>${prs.length}</b><span>${t(prs.length===1?'new best':'new bests')}</span></div>
+      <div><b>${delta==null?'—':(delta>0?'+':'')+delta.toLocaleString()}</b><span>${t('vs last')} ${L}</span></div>
+    </div>
+    ${prs.length? '<div class="sm-prs">'+prs.map(n=>'<span>'+t(n)+' · '+state.pb[n].w+' kg</span>').join('')+'</div>':''}
+    <p class="sm-line">${t(now.sets>=total ? 'Banked. Protein, water, bed by 23:00 — that is where this session actually gets built.' : (now.sets/total>0.7 ? 'Most of it done. Log what is missing or leave it — the next session matters more than this one.' : 'Short session logged. It still counts. Back on schedule next time.'))}</p>
+    <button class="pl-go done" id="smDone">${t('Done')}</button>
+  </div>`;
+  sh.hidden=false; document.body.classList.add('summary-open');
+  $('smDone').onclick=()=>{ sh.hidden=true; document.body.classList.remove('summary-open'); renderAll(); };
+  buzz([40,80,40]); tone(784,0,0.2,0.14); tone(1046,0.18,0.35,0.14);
+}
+
+/* --- big start button on the Today tab --- */
+function renderStartCta(){
+  let c=$('startCta');
+  const hero=$('hero'); if(!hero) return;
+  if(!c){ c=document.createElement('button'); c.id='startCta'; c.className='start-cta'; hero.after(c); }
+  const r=rec(ymd(sel)), s=sessionFor(sel), isTrain=s.key!=='rest';
+  const g=r.gym||{}, running=!!(g.start&&!g.end), ex=sessionExercises();
+  const done=Object.values(r.sets||{}).reduce((a,v)=>a+v.filter(Boolean).length,0), total=ex.reduce((a,x)=>a+x.s,0);
+  if(!isTrain || (g.end && done>=total)){ c.hidden=true; return; }
+  c.hidden=false;
+  c.textContent = t(running ? 'Continue workout' : (done>0 ? 'Resume workout' : 'Start workout'));
+  c.onclick=()=>{ if(!running && !g.end) gymStart(ymd(sel)); openPlayer(); };
+}
+
+/* --- muscle heatmap (Plan tab) --- */
+const HEAT_TARGET={chest:9,back:12,shoulders:9,arms:9,quads:12,post:9,calves:9,core:12};
+function renderHeat(){
+  const host=$('heat'); if(!host) return;
+  const A=analytics();
+  const lvl=g=>{ const t=HEAT_TARGET[g]||9, d=(A[g]&&A[g].done)||0; return Math.min(1,d/t); };
+  /* every region shows its own colour even untrained, so the map is readable; it brightens with sets */
+  const col=(v,g)=> `color-mix(in srgb, ${MCOL[g]} ${Math.round(22+v*78)}%, var(--panel))`;
+  const F=(id,g)=>`fill="${col(lvl(g),g)}" data-g="${g}"`;
+  host.innerHTML=`
+   <div class="heat-wrap">
+    <svg viewBox="0 0 120 230" class="body" aria-label="Front">
+      <ellipse cx="60" cy="20" rx="13" ry="15" fill="var(--panel)"/>
+      <path d="M40 42 Q60 36 80 42 L84 84 L36 84 Z" ${F('chest','chest')}/>
+      <path d="M26 44 Q40 36 40 46 L36 70 L22 66 Z" ${F('shl','shoulders')}/><path d="M94 44 Q80 36 80 46 L84 70 L98 66 Z" ${F('shr','shoulders')}/>
+      <path d="M22 68 L36 72 L32 118 L18 114 Z" ${F('arml','arms')}/><path d="M98 68 L84 72 L88 118 L102 114 Z" ${F('armr','arms')}/>
+      <path d="M38 86 L82 86 L80 128 L40 128 Z" ${F('core','core')}/>
+      <path d="M40 130 L59 130 L57 190 L38 190 Z" ${F('ql','quads')}/><path d="M61 130 L80 130 L82 190 L63 190 Z" ${F('qr','quads')}/>
+      <path d="M39 194 L57 194 L55 226 L41 226 Z" ${F('cl','calves')}/><path d="M63 194 L81 194 L79 226 L65 226 Z" ${F('cr','calves')}/>
+      <text x="60" y="229" class="lbl" text-anchor="middle" dy="-2"></text>
+    </svg>
+    <svg viewBox="0 0 120 230" class="body" aria-label="Back">
+      <ellipse cx="60" cy="20" rx="13" ry="15" fill="var(--panel)"/>
+      <path d="M38 42 Q60 34 82 42 L84 100 L60 108 L36 100 Z" ${F('back','back')}/>
+      <path d="M26 44 Q40 36 40 46 L36 70 L22 66 Z" ${F('rshl','shoulders')}/><path d="M94 44 Q80 36 80 46 L84 70 L98 66 Z" ${F('rshr','shoulders')}/>
+      <path d="M22 68 L36 72 L32 118 L18 114 Z" ${F('rarml','arms')}/><path d="M98 68 L84 72 L88 118 L102 114 Z" ${F('rarmr','arms')}/>
+      <path d="M38 104 L82 104 L82 132 L38 132 Z" ${F('glute','post')}/>
+      <path d="M40 134 L59 134 L57 190 L38 190 Z" ${F('hl','post')}/><path d="M61 134 L80 134 L82 190 L63 190 Z" ${F('hr','post')}/>
+      <path d="M39 194 L57 194 L55 226 L41 226 Z" ${F('rcl','calves')}/><path d="M63 194 L81 194 L79 226 L65 226 Z" ${F('rcr','calves')}/>
+    </svg>
+   </div>
+   <div class="heat-key">${Object.keys(HEAT_TARGET).map(g=>`<span><i style="background:${MCOL[g]};opacity:${0.35+lvl(g)*0.65}"></i>${t(GROUPS[g])} ${(A[g]&&A[g].done)||0}/${HEAT_TARGET[g]}</span>`).join('')}</div>
+   <p class="hint">${t('Each group has its own colour. It brightens with sets this week against a weekly target — anything still dim on Sunday is what next week should hit first.')}</p>`;
+  host.querySelectorAll('[data-g]').forEach(el=>{ el.onclick=()=>toast(t(GROUPS[el.dataset.g])+': '+((A[el.dataset.g]&&A[el.dataset.g].done)||0)+' '+t('of')+' '+HEAT_TARGET[el.dataset.g]+' '+t('sets this week')); });
+}
+
+/* --- milestones (Plan tab) --- */
+function milestoneState(){
+  const days=Object.values(state.d||{});
+  const lifted=Object.keys(state.d||{}).filter(k=>Object.values(state.d[k].sets||{}).some(v=>v.some(Boolean))).sort();
+  const sessions=lifted.length, tI=dayIndex(new Date());
+  const wk=(()=>{ /* any ISO week with 3 lifting days */
+    const m={}; lifted.forEach(k=>{ const d=new Date(k+'T12:00:00'); const [mon]=weekBounds(d); m[ymd(mon)]=(m[ymd(mon)]||0)+1; });
+    return Object.values(m).some(n=>n>=3); })();
+  const pbs=Object.keys(state.pb||{}).filter(n=>(state.hist[n]||[]).length>=2).length;
+  const deloadDone=lifted.some(k=>isDeload(dayIndex(new Date(k+'T12:00:00'))));
+  const weighIns=Object.keys(state.w||{}).length;
+  return [
+    {id:'first', t:'First session', on:sessions>=1},
+    {id:'week3', t:'Three in a week', on:wk},
+    {id:'ten', t:'10 sessions', on:sessions>=10},
+    {id:'pb', t:'First new best', on:pbs>=1},
+    {id:'streak7', t:'7-day streak', on:streakDays()>=7},
+    {id:'weigh10', t:'10 weigh-ins', on:weighIns>=10},
+    {id:'half', t:'Halfway', on:tI>=44 && sessions>=12},
+    {id:'deload', t:'Deload honoured', on:deloadDone},
+    {id:'thirty', t:'30 sessions', on:sessions>=30},
+    {id:'ninety', t:'90 days done', on:tI>=DAYS-1 && sessions>=30}
+  ];
+}
+function renderMilestones(){
+  const host=$('milestones'); if(!host) return;
+  const ms=milestoneState(), got=ms.filter(m=>m.on).length;
+  host.innerHTML=`<div class="ms-head"><span>${got} ${t('of')} ${ms.length}</span></div><div class="ms-grid">`+
+    ms.map(m=>`<span class="ms${m.on?' on':''}">${t(m.t)}</span>`).join('')+`</div>`;
+}
+
+
+/* ===================== physique ladder =====================
+   A schematic, not a photo: shoulders widen, waist narrows, abs and chest
+   lines appear as body fat drops. Each stage is pinned to the sessions and
+   the date your own weigh-in trend says it arrives. */
+const STAGES=[
+  {bf:14.8, t:'Now',        see:'Flat midsection. Shoulders and arms read as one line.'},
+  {bf:13,   t:'Top abs',    see:'Upper two abs show in good light. Shoulders start to cap.'},
+  {bf:12,   t:'Four-pack',  see:'Waist clearly narrower than the shoulders. Chest line separates.'},
+  {bf:11,   t:'Six-pack',   see:'Full set in good light. Arms look bigger without growing — the fat over them is gone.'},
+  {bf:10,   t:'Visible',    see:'Six-pack standing relaxed. Obliques. This is the goal.'},
+  {bf:9,    t:'Defined',    see:'Cut at rest, serratus showing. Past the goal — hold it, do not chase it.'}
+];
+let stageSel=null;
+function silhouette(f){
+  /* f 0..1 across the ladder. Lean mass holds, so the frame barely changes —
+     the waist tightens and the lines appear. Starting shape is already an
+     athlete at 70 kg lean, just softer. */
+  const m=(a,b)=>a+(b-a)*f;
+  const cx=60;
+  const sh=m(41,46);          // half shoulder width at the delt cap
+  const wa=m(30,24);          // half waist
+  const hip=m(31,27);         // half hip
+  const lat=m(0,6);           // lat flare
+  const armU=m(12,13.5), armL=m(8.5,9.5);
+  const quad=m(16,17), calf=m(10,11);
+  const chestY=58, waistY=110, hipY=128, kneeY=186, ankleY=226;
+  const sy=40;                // shoulder line
+
+  /* torso: traps → delt → lat → waist → hip, mirrored */
+  const torso=`M${cx-9} ${sy-6}
+    C${cx-18} ${sy-5} ${cx-sh+6} ${sy-1} ${cx-sh} ${sy+6}
+    C${cx-sh-1} ${sy+16} ${cx-sh+3} ${chestY+4} ${cx-sh+8-lat} ${chestY+14}
+    C${cx-sh+10-lat} ${chestY+30} ${cx-wa-2} ${waistY-12} ${cx-wa} ${waistY}
+    C${cx-wa-1} ${waistY+8} ${cx-hip} ${hipY-6} ${cx-hip} ${hipY+4}
+    L${cx+hip} ${hipY+4}
+    C${cx+hip} ${hipY-6} ${cx+wa+1} ${waistY+8} ${cx+wa} ${waistY}
+    C${cx+wa+2} ${waistY-12} ${cx+sh-10+lat} ${chestY+30} ${cx+sh-8+lat} ${chestY+14}
+    C${cx+sh-3} ${chestY+4} ${cx+sh+1} ${sy+16} ${cx+sh} ${sy+6}
+    C${cx+sh-6} ${sy-1} ${cx+18} ${sy-5} ${cx+9} ${sy-6} Z`;
+  /* delts as caps */
+  const delts=`<circle cx="${cx-sh+1}" cy="${sy+9}" r="${m(9,10)}"/><circle cx="${cx+sh-1}" cy="${sy+9}" r="${m(9,10)}"/>`;
+  /* arms: biceps bulge then forearm taper, hanging slightly out */
+  const arm=(s)=>{ const x=cx+s*(sh+1), wr=waistY+34;
+    return `M${x-s*4} ${sy+14}
+      C${x+s*armU} ${sy+18} ${x+s*(armU+3)} ${sy+36} ${x+s*armU} ${sy+50}
+      C${x+s*(armU-1)} ${sy+62} ${x+s*(armL+4)} ${waistY-2} ${x+s*(armL+1)} ${waistY+14}
+      C${x+s*armL} ${waistY+24} ${x+s*5} ${wr-4} ${x+s*4} ${wr}
+      L${x-s*4} ${wr}
+      C${x-s*4} ${waistY+22} ${x-s*(armL-4)} ${waistY+6} ${x-s*(armL-3)} ${chestY+22}
+      C${x-s*(armL-2)} ${chestY+6} ${x-s*6} ${sy+38} ${x-s*7} ${sy+20} Z`; };
+  /* legs: quad sweep, knee, calf, ankle */
+  const leg=(s)=>{ const xo=cx+s*hip, xi=cx+s*3, kneeOut=cx+s*(hip-8), kneeIn=cx+s*8, calfOut=cx+s*(hip-5), calfIn=cx+s*6, ank=cx+s*11;
+    return `M${xi} ${hipY+4}
+      L${xo} ${hipY+4}
+      C${xo+s*quad*0.35} ${hipY+30} ${kneeOut+s*4} ${kneeY-30} ${kneeOut} ${kneeY}
+      C${kneeOut-s*1} ${kneeY+8} ${calfOut+s*1} ${kneeY+10} ${calfOut} ${kneeY+22}
+      C${calfOut+s*1} ${kneeY+34} ${ank+s*1} ${ankleY-10} ${ank} ${ankleY}
+      L${cx+s*4} ${ankleY}
+      C${cx+s*4} ${ankleY-10} ${calfIn-s*1} ${kneeY+34} ${calfIn} ${kneeY+22}
+      C${calfIn} ${kneeY+10} ${kneeIn} ${kneeY+6} ${kneeIn} ${kneeY}
+      C${kneeIn-s*1} ${kneeY-24} ${xi-s*1} ${hipY+40} ${xi} ${hipY+22} Z`; };
+  /* definition fades in by stage */
+  const abs=Math.max(0,Math.min(1,(f-0.1)/0.6)), six=Math.max(0,Math.min(1,(f-0.45)/0.4)), obl=Math.max(0,Math.min(1,(f-0.65)/0.35));
+  const pecs=`<path d="M${cx-sh+12} ${chestY-2} Q${cx-10} ${chestY+12} ${cx-1} ${chestY+8} M${cx+sh-12} ${chestY-2} Q${cx+10} ${chestY+12} ${cx+1} ${chestY+8}" opacity="${0.35+abs*0.55}"/>`;
+  const lineA=`<line x1="${cx}" y1="${chestY+12}" x2="${cx}" y2="${waistY+2}" opacity="${abs*0.85}"/>
+    <path d="M${cx-9} ${chestY+22} q9 3 18 0" opacity="${abs*0.8}"/>
+    <path d="M${cx-9} ${chestY+36} q9 3 18 0" opacity="${abs*0.8}"/>
+    <path d="M${cx-8} ${chestY+50} q8 3 16 0" opacity="${six*0.85}"/>
+    <path d="M${cx-wa-1} ${waistY-16} q5 10 11 16 M${cx+wa+1} ${waistY-16} q-5 10 -11 16" opacity="${obl*0.8}"/>
+    <path d="M${cx-sh+10-lat} ${chestY+18} q3 10 2 22 M${cx+sh-10+lat} ${chestY+18} q-3 10 -2 22" opacity="${obl*0.6}"/>
+    <path d="M${cx-hip+5} ${hipY+30} q-4 26 1 48 M${cx+hip-5} ${hipY+30} q4 26 -1 48" opacity="${six*0.5}"/>`;
+  return `<svg viewBox="0 0 120 234" class="phys" aria-hidden="true">
+    <ellipse cx="${cx}" cy="19" rx="10.5" ry="12.5" class="sk"/>
+    <path d="M${cx-6} ${sy-12} L${cx+6} ${sy-12} L${cx+9} ${sy-5} L${cx-9} ${sy-5} Z" class="sk"/>
+    <path d="${arm(-1)}" class="sk"/><path d="${arm(1)}" class="sk"/>
+    <path d="${leg(-1)}" class="sk"/><path d="${leg(1)}" class="sk"/>
+    <path d="${torso}" class="sk"/>
+    <g class="sk">${delts}</g>
+    <g class="def">${pecs}${lineA}</g></svg>`;
+}
+function renderPhysique(){
+  const host=$('physique'); if(!host) return;
+  const c=latestComp(), pj=projection();
+  const sessionsDone=Object.keys(state.d||{}).filter(k=>Object.values(state.d[k].sets||{}).some(v=>v.some(Boolean))).length;
+  /* which stage are you at now? the first whose bf you have reached */
+  let cur=0;
+  if(c){ STAGES[0].bf=Math.round(c.bf*10)/10; STAGES.forEach((s,i)=>{ if(c.bf<=s.bf) cur=i; }); }
+  if(stageSel===null) stageSel=cur;
+  const i=Math.max(0,Math.min(STAGES.length-1,stageSel));
+  const st=STAGES[i], f=i/(STAGES.length-1);
+  /* sessions + date for this stage from the live projection */
+  let when='', sess='', togo='';
+  if(pj && i>0){
+    const m=pj.out.find(x=>x.bf===st.bf);
+    if(m){ if(m.hit){ when='reached'; } else { when=m.when.toLocaleDateString(LOCALE(),{day:'numeric',month:'short'}); sess='~'+(sessionsDone+Math.round(m.weeks*3))+' '+t('sessions'); togo=m.lose.toFixed(1)+' '+t('kg of fat to go'); } }
+  }
+  $('m11').textContent = c ? (cur===0?t('you are at the start'):t('you are at stage')+' '+(cur+1)+' '+t('of')+' '+STAGES.length) : t('needs a reading');
+  host.innerHTML=`
+    <div class="ph-wrap">
+      <div class="ph-fig">${silhouette(f)}</div>
+      <div class="ph-txt">
+        <div class="ph-stage"><span class="disp">${t(st.t)}</span><span class="ph-bf">${st.bf}% ${t('body fat')}</span></div>
+        <p class="ph-see">${t(st.see)}</p>
+        <div class="ph-meta">${i===cur? '<span class="ph-here">'+t('You are here')+'</span>' : (when==='reached'? '<span class="ph-here">'+t('Reached')+'</span>' : (when? '<span><b>'+when+'</b> '+t('at your current rate')+'</span><span>'+sess+'</span><span>'+togo+'</span>' : ''))}</div>
+      </div>
+    </div>
+    <input type="range" id="phRange" min="0" max="${STAGES.length-1}" step="1" value="${i}" aria-label="Stage">
+    <div class="ph-steps">${STAGES.map((s,x)=>`<button class="ph-step${x===i?' on':''}${x<=cur?' got':''}" data-i="${x}"><b>${s.bf}%</b><span>${t(s.t)}</span></button>`).join('')}</div>
+    <p class="hint">${t('A schematic of how the shape changes as fat comes off while lean mass holds — not a photo of you. Dates come from your weigh-in trend and move as you do.')}</p>`;
+  const paintStage=(x)=>{ stageSel=x; renderPhysique(); };
+  $('phRange').oninput=e=>paintStage(+e.target.value);
+  host.querySelectorAll('.ph-step').forEach(b=>{ b.onclick=()=>paintStage(+b.dataset.i); });
+}
+
+
+/* ===================== exercise library ===================== */
+let libOpen={};
+function renderLibrary(){
+  const host=$('library'); if(!host || host.dataset.built) return;   /* static content — build once */
+  host.dataset.built='1';
+  const ex=allExercises().filter(e=>e.g!=='cond');
+  const byG={}; ex.forEach(e=>{ (byG[e.g]=byG[e.g]||[]).push(e); });
+  host.innerHTML='';
+  Object.keys(GROUPS).filter(g=>byG[g]).forEach(g=>{
+    const h=document.createElement('div'); h.className='lib-g'; h.style.setProperty('--mg',MCOL[g]);
+    h.innerHTML=`<i class="mdot"></i>${t(GROUPS[g])}<span>${byG[g].length}</span>`;
+    host.appendChild(h);
+    byG[g].forEach(e=>{
+      const k=pictoKey(e.n), build=BUILDS[k]||'';
+      const sess=[PUSH,PULL,LEGS].filter(s=>s.ex.some(x=>x.n===e.n)).map(s=>SESSION_LABEL(s.key));
+      const el=document.createElement('div'); el.className='row lib'+(libOpen[e.n]?'':' shut'); el.style.setProperty('--mg',MCOL[e.g]);
+      el.innerHTML=`<button class="exhead" aria-expanded="${!!libOpen[e.n]}">${picto(e.n,'row')}
+          <span class="hd"><span class="t">${t(e.n)}</span><span class="s">${e.m.map(t).join(' · ')}${sess.length?' · '+sess.join(', '):''}</span></span>
+          <span class="chev" aria-hidden="true"></span></button>
+        <span class="exbody"><div class="lib-build">${t(build)}</div><div class="cue">${t(e.c)}</div></span>`;
+      el.querySelector('.exhead').onclick=()=>{ libOpen[e.n]=!libOpen[e.n]; el.classList.toggle('shut',!libOpen[e.n]); el.querySelector('.exhead').setAttribute('aria-expanded',String(!!libOpen[e.n])); };
+      host.appendChild(el);
+    });
+  });
+}

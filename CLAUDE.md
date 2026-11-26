@@ -1,0 +1,91 @@
+# Hard Reset — 90-day training & diet tracker
+
+Single-page PWA, no framework, no build step. `index.html` + `css/app.css` + `js/app.js`.
+Owner: Rafael. Trains Tue/Thu/Sat at 20:00–21:15, Push/Pull/Legs. Current plan started
+2026-10-08 (restart). Body: ~82.6 kg, ~14.8% BF, lean mass ~70.4 kg. No natto or neba-neba foods.
+
+## Run
+
+```
+npm install          # jsdom only, for tests
+npm start            # serves at http://localhost:5173
+npm test             # boots the real page in jsdom and drives it like a thumb
+```
+
+Phone: serve or host it, open in Safari, Share → Add to Home Screen. `manifest.json` + `sw.js`
+give it an icon, full-screen mode and offline shell.
+
+## Non-negotiable rules for changes
+
+1. **Run `npm test` before and after every change.** It executes the real page; stubbed unit
+   tests missed real render crashes twice in this project's history (TDZ errors, negative
+   array index). If a test needs updating, update it — never delete it.
+2. **Never change the storage key** (`hardreset-v4`) or the state shape without a migration.
+   The user's log lives on his phone; a breaking change erases 90 days of data.
+3. **Never write to `state.pb` / `state.hist` from a Return session** (`returnMode` guard).
+4. **Dark theme only.** `color-scheme: dark only` is deliberate — the UI turned white in
+   daylight before this was pinned. Do not add a light theme.
+5. **One write per burst.** `save()` batches; `flush(true)` forces. Storage is rate-limited —
+   a write per tap gets rejected. `SETTLE`/`MIN_GAP` in app.js are tuned; leave them.
+6. All text the user reads is plain, direct, no hype. Match the existing motivation lines.
+
+## Architecture (js/app.js, top to bottom)
+
+| Section | What it owns |
+|---|---|
+| schedule constants | `START` (from `state.opt.start`), `DAYS=90`, phases, `DELOAD_WEEK=9` |
+| exercise data | `PUSH/PULL/LEGS/REST/RETURN` — `E(name,sets,reps[3 phases],group,muscles[],cue)` |
+| `SESSION`, `sessionFor(d)` | weekday → session, overridable per day via `state.d[k].override` |
+| `WARM`, `DAILY`, `mealsFor()`, `GYM` | warm-ups; habits (sub-text may be a function of (isTrain, phase)); six meal slots a day built from `TRAIN_MAINS`/`REST_MAINS` + fixed snacks, each with kcal and protein so the Food tab can score the day; gym 20:00 |
+| `MCOL` | one colour per muscle group — rows (`--mg`), player chips, load bars, heatmap, today strip. Never reuse the session accents for this |
+| `LOADS`, `suggest()`, `verdict()` | per-exercise bodyweight ratios; double progression up/hold/deload; `easingIn()` 85% after a Return |
+| trend / `calorieCall()` | least-squares weight slope → ±150 kcal advice. Targets 0.25–0.70 kg/wk |
+| state + persistence | dual-layer (host `window.storage` + localStorage), newer-copy-wins by `savedAt`, loss-detection marker, rolling backup key |
+| render | `renderPunch()` (90-day grid), `renderDay()` (Today tab), `renderRing()`, `renderWeightChart()`, `renderLifts()` |
+| tabs | four `.tab[data-tab]` panels in index.html; `showTab()`; last tab remembered in localStorage; swipe on Today changes day |
+| live workout | `#startCta` → `gymStart()` + `openPlayer()`. `renderPlayer()` is a full-screen one-exercise-at-a-time view; `tickSet()` is shared with the row pips; `commitLoad()` logs weight/reps and fires `celebratePR()` on a new PB; rest shows as `.pl-rest` overlay driven by the same timer; `finishWorkout()` → summary sheet (`#summary`) with volume, PRs, vs-last |
+| heatmap / milestones | `renderHeat()` (two SVG silhouettes on Plan, sets this week vs `HEAT_TARGET`), `renderMilestones()` |
+| pictograms | `PICTO` (42 stick-figure SVGs, 48×48, body/gear/head strokes), `ALIAS` name→key, `picto(name,cls)`. Rows, warm-ups, player and library all use it. Draw new ones in the same system; check them on a contact sheet before shipping |
+| library / random | `BUILDS` (what each movement does for the physique), `allExercises()`, `renderLibrary()` on Plan (built once). `RANDOM_POOL` + `shuffleWorkout(seed)` → `randomSession(names)`; a day's shuffle is stored in `state.d[k].randomEx` with `override:'random'` so it is stable until re-shuffled |
+| physique ladder | `renderPhysique()` + `silhouette(f)` on Body: parametric SVG that morphs across `STAGES` (bf %), each stage dated from `projection()`. Schematic only — never present it as a photo or a prediction of his body |
+| missed / make-up / Return | `missedSessions()`, `suggestedMakeup()`, `daysSinceLift()`, `needsReturn()` (≥10 days) |
+| timer | 60 s floor, spoken 5-4-3-2-1, soft haptics, `Voice` toggle |
+| resets | session / day / all, `restartFromToday()` |
+
+State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},steps,override}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut}, savedAt }`
+
+## Languages
+
+English is the source and the key; Spanish is `I18N.es` (about 560 entries). Wrap anything the user reads in `t()`.
+State keys — exercise names, dates — stay English; only display is translated. Static HTML uses `data-t="English text"`.
+Sentences built from numbers branch on `LANG==='es'` in place. Never name a local variable `t` in a function that
+renders text (it shadows the translator — this broke the coach panel once). After adding strings, run the leak
+scan idea in the tests: render with `opt.lang:'es'` and look for English.
+
+## Layout rules
+
+- Today / Plan / Body / Food tabs. Each tab has one bold element (session ring, 90 grid, weight chart); keep everything else quiet.
+- Timer + tab bar are fixed in `#dock`. While the timer runs the dock collapses to one row — do not add to it.
+- Do not reintroduce tracked-out all-caps labels on small text; display caps are only for `.disp` headings.
+- Every exercise row is rendered inside `#work` and must keep its ids/classes (`.pip`, `.load input`, `.stp`, `.exhead`) — tests and the swipe guard depend on them.
+- Set ticking goes through `tickSet()` only, so the player and the row pips can never disagree.
+- The heatmap uses a fixed warm colour, not the day accent — it is a weekly view, not a daily one.
+- Radii: `--r` 12px cards, `--r-sm` 9px controls, `--r-xs` 7px small, 999px chips. No hard corners anywhere.
+- Exercise rows are three visual rows: head (name + target + primary muscle), set pips with the planned kg under each, log row. Muscle chips are hidden in rows (`.row.ex .muscles{display:none}`) and only shown in the player.
+
+## Known gaps / next ideas (in priority order)
+
+- Meal swaps are in the Notion diet plan, not in the app.
+- Export log as CSV.
+- Native wrapper (Capacitor) if a store listing is ever wanted — the PWA is sufficient today.
+
+## Test harness
+
+`test/harness.js` boots the page with a pinned clock (`now:[y,m,d,h]`), fake host store (`db`),
+fake localStorage (`ls`) and an optional `seed` state. `test/run.js` is the suite. Pattern:
+
+```js
+const A = boot({ now:[2026,8,25,18], seed }); await sleep(1500);
+A.click(A.d.querySelector('#work .pip')); await sleep(SETTLE);
+check('label', JSON.parse(A.db['hardreset-v4']).d['2026-08-25'].sets[0][0] === true);
+```

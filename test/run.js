@@ -1,0 +1,274 @@
+const { boot, sleep, SETTLE, check, done } = require('./harness');
+
+(async () => {
+  console.log('storage');
+  {
+    let db = {}, ls = {};
+    const A = boot({ now: [2026, 8, 25, 18], db, ls }); await sleep(1500);
+    for (let i = 0; i < 4; i++) { A.click(A.d.querySelectorAll('#work .pip')[i]); await sleep(30); }
+    await sleep(SETTLE); db = {};                                  // host store wiped between sessions
+    const B = boot({ now: [2026, 8, 25, 20], db, ls }); await sleep(1600);
+    check('ticks survive reload when host store forgets', B.pressed() === 4, 'got ' + B.pressed());
+    check('load label reports data', B.d.getElementById('loadInfo').textContent === '1 day loaded', B.d.getElementById('loadInfo').textContent);
+    check('no script errors', A.errs.length + B.errs.length === 0, [...A.errs, ...B.errs].join(' | '));
+  }
+  {
+    const ls = {};
+    const flag = JSON.stringify({ at: 1, days: 3 });
+    const C = boot({ now: [2026, 8, 26, 9], db: { 'hardreset-v4-flag': flag }, ls: { 'hardreset-v4-flag': flag } }); await sleep(2200);
+    check('detects a lost log instead of starting blank', C.d.getElementById('loadInfo').textContent === 'LOG WAS LOST', C.d.getElementById('loadInfo').textContent);
+  }
+
+  console.log('\nschedule');
+  {
+    const F = boot({ now: [2026, 8, 25, 18] }); await sleep(1500);
+    check('day 1 is Push', F.d.getElementById('dType').textContent === 'Push');
+    check('no make-up prompt on a fresh plan', !F.d.querySelector('.row.makeup'));
+    for (let n = 0; n < 57; n++) F.click(F.d.getElementById('next'));
+    await sleep(300);
+    check('week 9 is the deload', F.d.getElementById('dPhase').textContent === 'Deload', F.d.getElementById('dPhase').textContent);
+  }
+  {
+    const lifted = { daily: [], sets: { 0: [true] }, meals: [], warm: {}, load: {}, open: {} };
+    const seed = { d: { '2026-08-25': lifted, '2026-08-27': lifted, '2026-08-29': lifted, '2026-09-01': lifted }, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: {}, savedAt: 1 };
+    const G = boot({ now: [2026, 9, 6, 10], seed }); await sleep(1600);   // Sun: missed Thu + Sat
+    const mk = G.d.querySelector('.row.makeup');
+    check('two misses → make-up prompt on a rest day', mk && !mk.classList.contains('ret') && /Do (Push|Pull|Legs) today/.test(mk.querySelector('.act').textContent), mk && mk.textContent.slice(0, 60));
+    check('missed days marked on the grid', G.d.querySelectorAll('.cell[data-missed="1"]').length === 2, G.d.querySelectorAll('.cell[data-missed="1"]').length);
+  }
+
+  console.log('\nreturn session after a long break');
+  {
+    const seed = { d: { '2026-09-03': { daily: [], sets: { 0: [true, true, true] }, meals: [], warm: {}, load: {}, open: {} } },
+      w: {}, bf: {}, pb: { 'Back squat': { w: 60, r: 8, d: '2026-08-29' } }, last: { 'Back squat': { w: 60, r: 8, d: '2026-08-29' } },
+      hist: { 'Back squat': [{ w: 60, r: 8, d: '2026-08-29' }] }, opt: {}, savedAt: 1 };
+    const db = {};
+    const H = boot({ now: [2026, 10, 8, 21], seed, db }); await sleep(1600);
+    const mk = H.d.querySelector('.row.makeup.ret');
+    check('35 days off → Return prompt', !!mk, H.d.querySelector('.row.makeup')?.textContent.slice(0, 50));
+    H.click(mk.querySelector('.act')); await sleep(400);
+    const squat = [...H.d.querySelectorAll('#work .row.ex')].find(r => r.querySelector('.t').textContent === 'Back squat');
+    check('return loads are 60% of last', squat.querySelector('.plan .mono').textContent.includes('35 kg'), squat.querySelector('.plan .mono').textContent);
+    const [wi, ri] = squat.querySelectorAll('.load input');
+    H.input(wi, '37.5'); H.input(ri, '8'); await sleep(SETTLE);
+    check('return day never touches the PB', JSON.parse(db['hardreset-v4']).pb['Back squat'].w === 60);
+  }
+
+  console.log('\nrestart');
+  {
+    const seed = { d: {}, w: { '2026-08-25': 82.6 }, bf: {}, pb: { 'Back squat': { w: 60, r: 8, d: '2026-09-01' } }, last: {}, hist: {}, opt: {}, savedAt: 1 };
+    const db = {};
+    const R = boot({ now: [2026, 10, 8, 21], seed, db }); await sleep(1600);
+    const rb = [...R.d.querySelectorAll('#footTools .act')].find(b => b.textContent.startsWith('Restart'));
+    R.click(rb); await sleep(50); R.click(rb); await sleep(SETTLE);
+    const st = JSON.parse(db['hardreset-v4']);
+    check('restart moves day 1 to today', st.opt.start === '2026-10-08', st.opt.start);
+    check('restart keeps PBs and weigh-ins', st.pb['Back squat'].w === 60 && st.w['2026-08-25'] === 82.6);
+    check('header reflects the new window', R.d.getElementById('eyebrow').textContent.startsWith('8 Oct'), R.d.getElementById('eyebrow').textContent);
+  }
+
+  console.log('\ncoach');
+  {
+    const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const w = {}; for (let i = 0; i <= 14; i += 2) { w[ymd(new Date(2026, 7, 25 + i))] = +(82.6 - 0.6 * i / 7).toFixed(1); }
+    const seed = { d: {}, w, bf: { '2026-08-25': 14.8 }, pb: {}, last: {}, hist: {}, opt: {}, savedAt: 1 };
+    const K = boot({ now: [2026, 9, 9, 9], seed }); await sleep(1600);
+    const call = [...K.d.querySelectorAll('#coach .row')].find(r => r.textContent.includes('Calorie call'));
+    check('on-target loss → "change nothing"', call && call.textContent.includes('Change nothing'), call && call.textContent.slice(0, 80));
+    check('abs countdown populated', K.d.querySelectorAll('#abs .row').length >= 5);
+  }
+
+  console.log('\nredesign');
+  {
+    const hist = { 'Barbell bench press': [{ w: 40, r: 8, d: '2026-08-25' }, { w: 42.5, r: 8, d: '2026-08-27' }, { w: 45, r: 7, d: '2026-09-01' }] };
+    const w = { '2026-08-25': 82.6, '2026-08-27': 82.3, '2026-08-29': 82.0, '2026-09-01': 81.7 };
+    const seed = { d: {}, w, bf: { '2026-08-25': 14.8 }, pb: { 'Barbell bench press': { w: 45, r: 7, d: '2026-09-01' } }, last: { 'Barbell bench press': { w: 45, r: 7, d: '2026-09-01' } }, hist, opt: {}, savedAt: 1 };
+    const db = {};
+    const T = boot({ now: [2026, 9, 8, 18], seed, db }); await sleep(1600);   // Tue → Push, so bench is on screen
+    const vis = () => [...T.d.querySelectorAll('.tab')].filter(t => !t.hidden).map(t => t.dataset.tab).join(',');
+    check('opens on Today', vis() === 'today', vis());
+    check('ring starts empty', T.d.getElementById('ringNum').textContent.startsWith('0/'), T.d.getElementById('ringNum').textContent);
+    T.click(T.d.querySelector('#work .pip')); await sleep(200);
+    check('ring fills when a set is ticked', T.d.getElementById('ringNum').textContent.startsWith('1/'), T.d.getElementById('ringNum').textContent);
+    check('tick pulses', !!T.d.querySelector('#work .pip.pop'));
+    T.click([...T.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'body')); await sleep(150);
+    check('Body tab switches', vis() === 'body', vis());
+    check('weight chart drawn with trend', !!T.d.querySelector('#wchart svg .trend') && T.d.querySelector('#wchart .chart-cap').textContent.includes('kg/week'));
+    check('lift sparkline for bench', T.d.querySelector('#lifts .lift .t')?.textContent === 'Barbell bench press' && T.d.querySelector('#lifts .lift .s').textContent.includes('+5 kg'));
+    T.click([...T.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'today')); await sleep(150);
+    const row = [...T.d.querySelectorAll('#work .row.ex')].find(r => r.querySelector('.t').textContent === 'Barbell bench press');
+    const [minus, plus] = row.querySelectorAll('.stp');
+    T.click(plus); await sleep(100);
+    const wi = row.querySelector('.load input');
+    check('plus stepper seeds from the suggested weight and adds 2.5', parseFloat(wi.value) > 0 && Number.isInteger(parseFloat(wi.value) * 2), wi.value);
+    const v1 = parseFloat(wi.value);
+    T.click(minus); await sleep(SETTLE);
+    check('minus stepper steps back by the increment', parseFloat(row.querySelector('.load input').value) === v1 - 2.5, row.querySelector('.load input').value);
+    check('stepper value persisted', JSON.parse(db['hardreset-v4']).d['2026-09-08'].load[0].w === v1 - 2.5);
+    T.click(T.d.querySelector('.cell[data-today="1"]')); await sleep(150);
+    check('grid tap opens Today', vis() === 'today', vis());
+    check('no script errors', T.errs.length === 0, T.errs.join(' | '));
+  }
+
+  console.log('\nlive workout');
+  {
+    const hist = { 'Barbell bench press': [{ w: 42.5, r: 8, d: '2026-08-25' }, { w: 45, r: 8, d: '2026-09-01' }] };
+    const seed = { d: { '2026-09-01': { daily: [], sets: { 0: [true, true, true], 1: [true, true, true] }, meals: [], warm: {}, load: { 0: { w: 45, r: 8 }, 1: { w: 16, r: 10 } }, open: {} } },
+      w: {}, bf: {}, pb: { 'Barbell bench press': { w: 45, r: 8, d: '2026-09-01' } }, last: { 'Barbell bench press': { w: 45, r: 8, d: '2026-09-01' } }, hist, opt: {}, savedAt: 1 };
+    const db = {};
+    const P = boot({ now: [2026, 9, 8, 18], seed, db }); await sleep(1600);   // Tue → Push
+    const cta = P.d.getElementById('startCta');
+    check('Start workout button on a training day', cta && !cta.hidden && cta.textContent === 'Start workout', cta && cta.textContent);
+    P.click(cta); await sleep(300);
+    const pl = P.d.getElementById('player');
+    check('player opens full screen', pl && !pl.hidden && P.d.body.classList.contains('player-open'));
+    check('player shows first exercise', pl.querySelector('.pl-name').textContent === 'Barbell bench press', pl.querySelector('.pl-name')?.textContent);
+    check('previous values ghosted', pl.querySelector('#plW').placeholder === '45' && pl.querySelector('#plR').placeholder === '8');
+    // log a heavier set → PR toast
+    pl.querySelector('#plW').value = '47.5'; pl.querySelector('#plR').value = '8';
+    P.click(pl.querySelector('#plLog')); await sleep(350);
+    const toast = P.d.getElementById('toast');
+    check('PR celebrated', toast && toast.classList.contains('pr') && toast.textContent.includes('47.5'), toast && toast.textContent);
+    check('set ticked in the player', P.d.querySelectorAll('#player .pl-sets .pip.on').length === 1);
+    check('rest overlay appears', !!P.d.querySelector('#player .pl-rest') && /\d:\d\d/.test(P.d.querySelector('.pl-rest-t').textContent));
+    P.click(P.d.querySelector('#plSkip')); await sleep(200);
+    check('skip clears rest', !P.d.querySelector('#player .pl-rest'));
+    // log the remaining two sets → auto-advance
+    P.click(P.d.querySelector('#plLog')); await sleep(100); P.click(P.d.querySelector('#plSkip')); await sleep(100);
+    P.click(P.d.querySelector('#plLog')); await sleep(900);
+    check('auto-advances after the last set', P.d.querySelector('#player .pl-name').textContent === 'Incline dumbbell press', P.d.querySelector('#player .pl-name')?.textContent);
+    check('session progress in player header', P.d.querySelector('.pl-title b').textContent === '3/31', P.d.querySelector('.pl-title b')?.textContent);
+    // finish → summary
+    P.click(P.d.getElementById('plClose')); await sleep(150);
+    check('player closes', P.d.getElementById('player').hidden);
+    check('CTA now says Continue', P.d.getElementById('startCta').textContent === 'Continue workout', P.d.getElementById('startCta').textContent);
+    const gymBtn = P.d.querySelector('.row.gymclock .act');
+    P.click(gymBtn); await sleep(400);
+    const sm = P.d.getElementById('summary');
+    check('summary sheet shows', sm && !sm.hidden && sm.querySelector('h2').textContent === 'Session logged');
+    check('summary counts volume and PRs', sm.textContent.includes('kg lifted') && sm.querySelector('.sm-prs').textContent.includes('47.5'));
+    P.click(sm.querySelector('#smDone')); await sleep(SETTLE);
+    const st = JSON.parse(db['hardreset-v4']);
+    check('PB persisted at 47.5', st.pb['Barbell bench press'].w === 47.5);
+    check('gym clock ended', !!st.d['2026-09-08'].gym.end);
+    // plan tab extras
+    P.click([...P.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'plan')); await sleep(150);
+    check('heatmap drawn', P.d.querySelectorAll('#heat .body path[data-g]').length >= 16);
+    check('milestones: first session + first best lit', [...P.d.querySelectorAll('#milestones .ms.on')].map(m => m.textContent).join('|').includes('First session'));
+    check('no script errors', P.errs.length === 0, P.errs.join(' | '));
+  }
+
+  console.log('\nphysique ladder');
+  {
+    const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const w = {}; for (let i = 0; i <= 14; i += 2) w[ymd(new Date(2026, 7, 25 + i))] = +(82.6 - 0.6 * i / 7).toFixed(1);
+    const seed = { d: {}, w, bf: { '2026-08-25': 14.8, '2026-09-08': 13.4 }, pb: {}, last: {}, hist: {}, opt: {}, savedAt: 1 };
+    const Q = boot({ now: [2026, 9, 9, 9], seed }); await sleep(1600);
+    Q.click([...Q.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'body')); await sleep(150);
+    const steps = Q.d.querySelectorAll('#physique .ph-step');
+    check('six stages rendered', steps.length === 6, steps.length);
+    check('Now stage shows the latest reading', steps[0].querySelector('b').textContent === '13.4%', steps[0].querySelector('b').textContent);
+    check('current stage marked', Q.d.querySelector('#physique .ph-here')?.textContent === 'You are here');
+    const d0 = Q.d.querySelectorAll('#physique .phys path.sk')[1]?.getAttribute('d');
+    Q.click(steps[4]); await sleep(150);
+    const d4 = Q.d.querySelectorAll('#physique .phys path.sk')[1]?.getAttribute('d');
+    check('silhouette morphs between stages', d0 && d4 && d0 !== d4);
+    const meta = Q.d.querySelector('#physique .ph-meta').textContent;
+    check('goal stage carries a date and session count', /at your current rate/.test(meta) && /sessions/.test(meta), meta);
+    check('no script errors', Q.errs.length === 0, Q.errs.join(' | '));
+  }
+
+  console.log('\nfood + schedule + colours');
+  {
+    const F = boot({ now: [2026, 9, 8, 18] }); await sleep(1500);          // Tue → training day
+    F.click([...F.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'food')); await sleep(150);
+    const meals = F.d.querySelectorAll('#food .row.meal');
+    check('six meal slots on a training day', meals.length === 6, meals.length);
+    check('slots are timed around the 20:00 gym', meals[3].textContent.includes('18:15') && meals[4].textContent.includes('21:40'));
+    check('gym row sits between pre-workout and dinner', F.d.querySelector('#food .row:nth-child(6)')?.textContent.includes('Gym'), F.d.querySelector('#food .row:nth-child(6)')?.textContent.slice(0,40));
+    check('score starts at zero', F.d.querySelector('#food .fs-row b').textContent === '0');
+    F.click(meals[0].querySelector('.logb')); await sleep(200);
+    const b = F.d.querySelector('#food .row.meal .logb');
+    check('Log button logs the meal', b.textContent === 'Logged' && b.classList.contains('on'));
+    check('score updates', F.d.querySelector('#food .fs-row b').textContent === '600', F.d.querySelector('#food .fs-row b').textContent);
+    check('protein score updates', F.d.querySelectorAll('#food .fs-row b')[1].textContent === '42 g');
+    const all = [...F.d.querySelectorAll('#food .row.meal')].reduce((a, r) => a + parseInt(r.querySelector('.mac').textContent), 0);
+    check('training-day plan lands near 2,450 kcal', Math.abs(all - 2450) <= 60, all);
+    F.click(F.d.getElementById('next')); await sleep(200);                                  // Wed → rest day
+    const rest = [...F.d.querySelectorAll('#food .row.meal')].reduce((a, r) => a + parseInt(r.querySelector('.mac').textContent), 0);
+    check('rest-day plan lands near 2,050 kcal', Math.abs(rest - 2050) <= 60, rest);
+    F.click(F.d.getElementById('prev')); F.click([...F.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'today')); await sleep(200);
+    check('gym planned at 20:00', F.d.querySelector('.row.gymclock .s').textContent.includes('20:00'), F.d.querySelector('.row.gymclock .s')?.textContent);
+    check('today strip lists muscle groups in colour', F.d.querySelectorAll('#mstrip .mdot').length >= 4);
+    check('exercise rows carry their group colour', F.d.querySelector('#work .row.ex').style.getPropertyValue('--mg') === '#FF6F7D');
+    const abs = [...F.d.querySelectorAll('#daily .row')].find(r => r.textContent.includes('Abs'));
+    check('abs habit names the session moves on a training day', abs && abs.textContent.includes('session'));
+    check('no script errors', F.errs.length === 0, F.errs.join(' | '));
+  }
+
+  console.log('\npictograms, library, random');
+  {
+    const db = {};
+    const L = boot({ now: [2026, 9, 9, 18], db }); await sleep(1500);                 // Wed → rest day
+    const rows = L.d.querySelectorAll('#work .row.ex');
+    check('every exercise row has a pictogram', [...rows].every(r => r.querySelector('.pic.row path')), [...rows].filter(r => !r.querySelector('.pic.row')).map(r => r.querySelector('.t').textContent).join(', '));
+    const seg = [...L.d.querySelectorAll('.row.switcher .act')];
+    check('Random is in the session switcher', seg.some(b => b.textContent === 'Random'));
+    L.click(seg.find(b => b.textContent === 'Random')); await sleep(300);
+    const names = () => [...L.d.querySelectorAll('#work .row.ex .t')].map(t => t.textContent);
+    const first = names();
+    check('random builds a 7-move full body', first.length === 7, first.length);
+    const groups = new Set([...L.d.querySelectorAll('#work .row.ex')].map(r => r.dataset.g));
+    check('covers push, pull, legs, core', ['chest', 'back', 'core'].every(g => groups.has(g)) && (groups.has('quads') || groups.has('post')), [...groups].join(','));
+    check('day type reads Random', L.d.getElementById('dType').textContent.startsWith('Random'), L.d.getElementById('dType').textContent);
+    check('all sets are 3 × 10', [...L.d.querySelectorAll('#work .row.ex .exhead .s')].filter(s => !/s$/.test(s.textContent.split('·')[0].trim())).every(s => s.textContent.startsWith('3 × 10')));
+    L.click(L.d.getElementById('next')); L.click(L.d.getElementById('prev')); await sleep(200);
+    check('random stays the same when you come back', names().join('|') === first.join('|'));
+    L.click([...L.d.querySelectorAll('.row.switcher .act')].find(b => b.textContent === 'Random')); await sleep(300);
+    check('tapping Random again shuffles', names().join('|') !== first.join('|'));
+    await sleep(SETTLE);
+    check('random list persisted', Array.isArray(JSON.parse(db['hardreset-v4']).d['2026-09-09'].randomEx));
+    L.click([...L.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'plan')); await sleep(150);
+    const lib = L.d.querySelectorAll('#library .row.lib');
+    check('library lists every programme exercise', lib.length >= 30, lib.length);
+    check('library grouped by muscle with colours', L.d.querySelectorAll('#library .lib-g').length >= 7);
+    L.click(lib[0].querySelector('.exhead')); await sleep(100);
+    check('library entry opens with what it builds', !lib[0].classList.contains('shut') && lib[0].querySelector('.lib-build').textContent.length > 30);
+    L.click([...L.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'today')); await sleep(100);
+    L.click(L.d.getElementById('startCta')); await sleep(300);
+    check('player shows the big pictogram and the build note', !!L.d.querySelector('#player .pic.big') && !!L.d.querySelector('#player .pl-build'));
+    check('no script errors', L.errs.length === 0, L.errs.join(' | '));
+  }
+
+  console.log('\nspanish + non-negotiables');
+  {
+    const db = {};
+    const S = boot({ now: [2026, 9, 8, 18], db }); await sleep(1500);
+    check('starts in English', S.d.getElementById('dType').textContent === 'Push');
+    const nn = S.d.querySelectorAll('#daily .row.nn');
+    check('each habit shows when to do it', nn.length === 7 && [...nn].every(r => r.querySelector('.when').textContent.length > 0));
+    check('sleep habit shows lights-out time', nn[5].querySelector('.when').textContent === '23:30');
+    S.click(S.d.getElementById('nnTog')); await sleep(150);
+    check('non-negotiables collapse', S.d.getElementById('daily').hidden && S.d.getElementById('nnTog').getAttribute('aria-expanded') === 'false');
+    S.click(S.d.getElementById('nnTog')); await sleep(150);
+    check('and reopen', !S.d.getElementById('daily').hidden);
+    S.click(S.d.querySelector('.langsw button[data-l="es"]')); await sleep(300);
+    check('day type in Spanish', S.d.getElementById('dType').textContent === 'Empuje', S.d.getElementById('dType').textContent);
+    check('exercise name in Spanish', S.d.querySelector('#work .row.ex .t').textContent === 'Press de banca con barra', S.d.querySelector('#work .row.ex .t').textContent);
+    check('tabs in Spanish', S.d.querySelector('#tabs button[data-go="today"]').textContent.trim() === 'Hoy' && !!S.d.querySelector('#tabs button[data-go="today"] svg'));
+    check('section headings in Spanish', S.d.getElementById('s1').textContent === 'Innegociables');
+    check('habit in Spanish', S.d.querySelector('#daily .row.nn .t').textContent === 'Proteína cumplida');
+    check('start button in Spanish', S.d.getElementById('startCta').textContent === 'Empezar entrenamiento');
+    check('date in Spanish', /martes/i.test(S.d.getElementById('dLabel').textContent), S.d.getElementById('dLabel').textContent);
+    S.click(S.d.querySelector('#work .pip')); await sleep(SETTLE);
+    const st = JSON.parse(db['hardreset-v4']);
+    check('language persisted', st.opt.lang === 'es');
+    check('state keys stay English', st.d['2026-09-08'].sets[0][0] === true);
+    const S2 = boot({ now: [2026, 9, 8, 19], db }); await sleep(1600);
+    check('reopens in Spanish', S2.d.getElementById('dType').textContent === 'Empuje' && S2.d.getElementById('tmGo').textContent === 'Pausa' || S2.d.getElementById('tmGo').textContent === 'Iniciar', S2.d.getElementById('tmGo').textContent);
+    S2.click(S2.d.querySelector('.langsw button[data-l="en"]')); await sleep(300);
+    check('switches back to English', S2.d.getElementById('dType').textContent === 'Push' && S2.d.getElementById('s1').textContent === 'Non-negotiables');
+    check('no script errors', S.errs.length + S2.errs.length === 0, [...S.errs, ...S2.errs].join(' | '));
+  }
+  done();
+})();

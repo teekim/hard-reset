@@ -1,0 +1,13 @@
+{
+  "name": "hard-reset",
+  "version": "1.0.0",
+  "private": true,
+  "description": "90-day Push/Pull/Legs training and diet tracker — installable PWA",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 .",
+    "test": "node test/run.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0"
+  }
+}
