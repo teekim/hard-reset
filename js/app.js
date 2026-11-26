@@ -1147,7 +1147,7 @@ function renderDay(){
           ${picto(e.n,'row')}
           <span class="hd">
             <span class="t">${t(e.n)}</span>
-            <span class="s">${e.s} × ${t(e.r[ph])} · <i class="mdot"></i>${t(e.m[0])}</span>
+            <span class="s">${e.s} × ${t(e.r[ph])} · ${muscleFig(e.g)}${t(e.m[0])}</span>
           </span>
           <span class="tick mono">${doneCount}/${e.s}</span>
           <span class="chev" aria-hidden="true"></span>
@@ -1911,7 +1911,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 14 · 27 Nov 2026';
+  ver.textContent='Version 15 · 27 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2123,7 +2123,7 @@ function openQueue(ex,r,ph){
     <div class="pq-h"><h3 class="disp">${t('This session')}</h3><button class="pq-x" id="pqClose">${t('Close')}</button></div>
     <div class="pq-list">${ex.map((x,xi)=>{ const ss=r.sets[xi]||[], d=ss.filter(Boolean).length, fin=d>=x.s;
       return `<button class="pq-row${xi===pIdx?' cur':''}${fin?' fin':''}" data-i="${xi}" style="--mg:${MCOL[x.g]||MCOL.cond}">${picto(x.n,'row')}
-        <span class="hd"><span class="t">${t(x.n)}</span><span class="s">${x.s} × ${t(x.r[ph])} · ${t(x.m[0])}</span></span>
+        <span class="hd"><span class="t">${t(x.n)}</span><span class="s">${x.s} × ${t(x.r[ph])} · ${muscleFig(x.g)}${t(x.m[0])}</span></span>
         <span class="n mono">${fin?'✓':d+'/'+x.s}</span></button>`; }).join('')}</div></div>`;
   $('player').appendChild(q);
   q.onclick=e=>{ if(e.target===q) closeQueue(); };
@@ -2213,7 +2213,7 @@ function renderPlayer(){
       <div class="pl-count">${pIdx+1} ${t('of')} ${ex.length}</div>
       ${hero(e.n)}
       <h2 class="disp pl-name">${t(e.n)}</h2>
-      <div class="muscles" style="--mg:${MCOL[e.g]||MCOL.cond}">${e.m.map((m,mi)=>'<span class="mus'+(mi===0?' p':'')+'">'+t(m)+'</span>').join('')}</div>
+      <div class="muscles" style="--mg:${MCOL[e.g]||MCOL.cond}">${muscleFig(e.g,'lg')}${e.m.map((m,mi)=>'<span class="mus'+(mi===0?' p':'')+'">'+t(m)+'</span>').join('')}</div>
       <div class="pl-target disp">${e.s} × ${t(e.r[ph])}</div>
       <div class="sets pl-sets">${r.sets[n].map((v,x)=>'<button class="pip'+(v?' on':'')+'" aria-pressed="'+v+'" data-x="'+x+'">'+(x+1)+'</button>').join('')}</div>
       ${plan? `<div class="pl-plan">${plan.list.map((w,x)=>'<span class="'+(x===nextSet?'now':'')+'">'+w+'</span>').join('<i>→</i>')} <small>kg${plan.unit==='db'?' '+t('each'):''}</small></div>`:''}
@@ -2377,25 +2377,8 @@ function renderHeat(){
   const F=(id,g)=>`fill="${col(lvl(g),g)}" data-g="${g}"`;
   host.innerHTML=`
    <div class="heat-wrap">
-    <svg viewBox="0 0 120 230" class="body" aria-label="Front">
-      <ellipse cx="60" cy="20" rx="13" ry="15" fill="var(--panel)"/>
-      <path d="M40 42 Q60 36 80 42 L84 84 L36 84 Z" ${F('chest','chest')}/>
-      <path d="M26 44 Q40 36 40 46 L36 70 L22 66 Z" ${F('shl','shoulders')}/><path d="M94 44 Q80 36 80 46 L84 70 L98 66 Z" ${F('shr','shoulders')}/>
-      <path d="M22 68 L36 72 L32 118 L18 114 Z" ${F('arml','arms')}/><path d="M98 68 L84 72 L88 118 L102 114 Z" ${F('armr','arms')}/>
-      <path d="M38 86 L82 86 L80 128 L40 128 Z" ${F('core','core')}/>
-      <path d="M40 130 L59 130 L57 190 L38 190 Z" ${F('ql','quads')}/><path d="M61 130 L80 130 L82 190 L63 190 Z" ${F('qr','quads')}/>
-      <path d="M39 194 L57 194 L55 226 L41 226 Z" ${F('cl','calves')}/><path d="M63 194 L81 194 L79 226 L65 226 Z" ${F('cr','calves')}/>
-      <text x="60" y="229" class="lbl" text-anchor="middle" dy="-2"></text>
-    </svg>
-    <svg viewBox="0 0 120 230" class="body" aria-label="Back">
-      <ellipse cx="60" cy="20" rx="13" ry="15" fill="var(--panel)"/>
-      <path d="M38 42 Q60 34 82 42 L84 100 L60 108 L36 100 Z" ${F('back','back')}/>
-      <path d="M26 44 Q40 36 40 46 L36 70 L22 66 Z" ${F('rshl','shoulders')}/><path d="M94 44 Q80 36 80 46 L84 70 L98 66 Z" ${F('rshr','shoulders')}/>
-      <path d="M22 68 L36 72 L32 118 L18 114 Z" ${F('rarml','arms')}/><path d="M98 68 L84 72 L88 118 L102 114 Z" ${F('rarmr','arms')}/>
-      <path d="M38 104 L82 104 L82 132 L38 132 Z" ${F('glute','post')}/>
-      <path d="M40 134 L59 134 L57 190 L38 190 Z" ${F('hl','post')}/><path d="M61 134 L80 134 L82 190 L63 190 Z" ${F('hr','post')}/>
-      <path d="M39 194 L57 194 L55 226 L41 226 Z" ${F('rcl','calves')}/><path d="M63 194 L81 194 L79 226 L65 226 Z" ${F('rcr','calves')}/>
-    </svg>
+    ${anatFigure('front',g=>col(lvl(g),g),'Front')}
+    ${anatFigure('back',g=>col(lvl(g),g),'Back')}
    </div>
    <div class="heat-key">${Object.keys(HEAT_TARGET).map(g=>`<span><i style="background:${MCOL[g]};opacity:${0.35+lvl(g)*0.65}"></i>${t(GROUPS[g])} ${(A[g]&&A[g].done)||0}/${HEAT_TARGET[g]}</span>`).join('')}</div>
    <p class="hint">${t('Each group has its own colour. It brightens with sets this week against a weekly target — anything still dim on Sunday is what next week should hit first.')}</p>`;
@@ -2447,72 +2430,80 @@ const STAGES=[
   {bf:9,    t:'Defined',    see:'Cut at rest, serratus showing. Past the goal — hold it, do not chase it.'}
 ];
 let stageSel=null;
+/* ===================== anatomy: one human figure, three uses =====================
+   A tall (8-head) front and back figure drawn as the LEFT half only and mirrored.
+   Regions are keyed by muscle group so the same drawing serves the physique ladder
+   (Body), the weekly heatmap (Plan) and the small muscle marker beside each exercise.
+   w = half waist width, h = half hip width: only the ladder changes them. */
+function anatHalf(w,h){
+  const W=60-w, H=60-h;
+  return {
+    arm:`M41 38.5 C34 37 27 41 25.5 49 C24 56 22.5 64 22.5 71 C22.5 77 23.5 81 24 85 C21 92 20 100 21.5 108 C22 112 22.5 115 23 118 C21 122 20.5 128 22 133 C24 136 27 135 28 131 C28.5 126 28.5 122 28.5 118 C31 108 32.5 98 32.5 88 C34 80 35.5 70 36.5 62 C37 54 38 46 41 38.5 Z`,
+    torso:`M60 31 L55 31 C54 34 50 36 44 38 L41 39 L38 44 C36 52 36 58 37 62 C35.5 72 ${W-1} 88 ${W} 100 C${W-0.5} 108 ${H} 112 ${H} 120 C${H-1.5} 136 ${H+1} 158 ${H+4} 174 C${H+2.5} 186 ${H+2} 198 ${H+5} 212 L45 230 L41 238 C41 241.5 50 241.5 51 238 L50.5 230 C53 214 54 196 52 180 C54 160 57 140 58.5 128 L60 127 Z`,
+    front:{
+      shoulders:[`M41 38.8 C34 37.5 27.5 41.5 26 49 C25.6 51.5 25.3 53.5 25 55.5 C29 57 33 54.5 35.5 50 C37.5 46.5 39 42.5 41 38.8 Z`],
+      chest:[`M59 41.5 L43 40.5 C40 44 37.5 50 37.8 57 C42 62 52 62.5 59 60 Z`],
+      arms:[`M24.8 57.5 C22.8 64 22.6 72 24 80 L31.5 81.5 C33.5 74 35 66 35.8 59 C32.5 60 28 59.5 24.8 57.5 Z`,
+            `M24 86.5 C21 93 20.4 102 22 110 L23.2 117 L28.3 117 C30.5 108 32 98 32.2 89 Z`],
+      core:[`M52.5 63.5 L58.8 62.5 L58.8 70.5 L52 71 Z`,`M52 73 L58.8 72.5 L58.8 80.5 L51.8 81 Z`,`M51.8 83 L58.8 82.5 L58.8 91 L52 91.5 Z`,
+            `M52 93.5 L58.8 93 L58.8 114 C56 110 53.5 103 52 93.5 Z`,
+            `M50 64 C46 70 ${W+1.5} 86 ${W+1.5} 99 C${W+2} 105 46 110 50.5 112 C50 100 49.5 80 50 64 Z`],
+      quads:[`M${H+1} 122 C${H-0.5} 138 ${H+1.5} 158 ${H+5} 172 L47 173 C48.5 158 48 140 46.5 124 Z`,
+             `M48.5 126 L57.5 130 C57 146 55.5 160 52.5 173 L49 173 C50.5 158 50.5 142 48.5 126 Z`],
+      calves:[`M41 182 C39 192 39.5 204 43 220 L46.5 220 C45.8 206 46 192 45 182 Z`,`M47.5 182 C51.5 190 52.5 204 50 220 L48.2 220 C48.6 206 48.4 192 47.5 182 Z`]
+    },
+    back:{
+      back:[`M60 31.5 L55 31.5 C53 34.5 49 36.5 43.5 38.3 L52 46 L60 62 Z`,
+            `M51 48 L38.5 56 C37 64 37 74 ${W+1} 96 L60 100 L60 66 Z`,
+            `M60 101.5 L${W+1.5} 98 L${W+1.5} 104 L60 106.5 Z`],
+      shoulders:[`M41 38.8 C34 37.5 27.5 41.5 26 49 C25.6 51.5 25.3 53.5 25 55.5 C29 57 33 54.5 35.5 50 C37.5 46.5 39 42.5 41 38.8 Z`],
+      arms:[`M24.8 57.5 C22.8 64 22.6 72 24 80 L31.5 81.5 C33.5 74 35 66 35.8 59 C32.5 60 28 59.5 24.8 57.5 Z`,
+            `M24 86.5 C21 93 20.4 102 22 110 L23.2 117 L28.3 117 C30.5 108 32 98 32.2 89 Z`],
+      post:[`M60 108 L${H+4} 106 C${H-0.5} 111 ${H-0.5} 124 ${H+3} 130 C47 134.5 55 133 60 128.5 Z`,
+            `M${H+1} 133 C${H-0.5} 146 ${H+1.5} 160 ${H+5} 172 L51.5 173 C54 160 56 146 58 132 C51 136.5 44 136 ${H+1} 133 Z`],
+      calves:[`M40.5 180 C37.5 190 38.5 203 43.5 214 L48.5 214 C53 204 53.5 190 51.5 180 Z`]
+    }
+  };
+}
+const ANAT=anatHalf(20,23);
+const MIRROR='transform="translate(120,0) scale(-1,1)"';
+const BACK_GROUPS={back:1,post:1,calves:1};
+/* full figure for the heatmap: every region filled by fillFor(group), tappable */
+function anatFigure(view,fillFor,label){
+  const R=ANAT[view];
+  const half=`<path class="an-sk" d="${ANAT.arm}"/><path class="an-sk" d="${ANAT.torso}"/>`+
+    Object.keys(R).map(g=>R[g].map(d=>`<path d="${d}" fill="${fillFor(g)}" data-g="${g}"/>`).join('')).join('');
+  return `<svg viewBox="12 0 96 244" class="body" aria-label="${label}"><ellipse class="an-sk" cx="60" cy="17" rx="9" ry="11.5"/><g>${half}</g><g ${MIRROR}>${half}</g></svg>`;
+}
+/* small marker beside a muscle name: the body in grey, that group in its own colour */
+function muscleFig(g,cls){
+  if(!MCOL[g]||g==='cond') return '<i class="mdot"></i>';
+  const view=BACK_GROUPS[g]?'back':'front', R=ANAT[view][g]||[];
+  const half=`<path d="${ANAT.arm}"/><path d="${ANAT.torso}"/>`, hot=R.map(d=>`<path d="${d}"/>`).join('');
+  return `<svg viewBox="16 2 88 242" class="mfig ${cls||''}" aria-hidden="true"><g class="mf-b"><ellipse cx="60" cy="17" rx="9" ry="11.5"/>${half}<g ${MIRROR}>${half}</g></g><g class="mf-h">${hot}<g ${MIRROR}>${hot}</g></g></svg>`;
+}
 function silhouette(f){
-  /* f 0..1 across the ladder. Lean mass holds, so the frame barely changes —
-     the waist tightens and the lines appear. Starting shape is already an
-     athlete at 70 kg lean, just softer. */
-  const m=(a,b)=>a+(b-a)*f;
-  const cx=60;
-  const sh=m(41,46);          // half shoulder width at the delt cap
-  const wa=m(30,24);          // half waist
-  const hip=m(31,27);         // half hip
-  const lat=m(0,6);           // lat flare
-  const armU=m(12,13.5), armL=m(8.5,9.5);
-  const quad=m(16,17), calf=m(10,11);
-  const chestY=58, waistY=110, hipY=128, kneeY=186, ankleY=226;
-  const sy=40;                // shoulder line
-
-  /* torso: traps → delt → lat → waist → hip, mirrored */
-  const torso=`M${cx-9} ${sy-6}
-    C${cx-18} ${sy-5} ${cx-sh+6} ${sy-1} ${cx-sh} ${sy+6}
-    C${cx-sh-1} ${sy+16} ${cx-sh+3} ${chestY+4} ${cx-sh+8-lat} ${chestY+14}
-    C${cx-sh+10-lat} ${chestY+30} ${cx-wa-2} ${waistY-12} ${cx-wa} ${waistY}
-    C${cx-wa-1} ${waistY+8} ${cx-hip} ${hipY-6} ${cx-hip} ${hipY+4}
-    L${cx+hip} ${hipY+4}
-    C${cx+hip} ${hipY-6} ${cx+wa+1} ${waistY+8} ${cx+wa} ${waistY}
-    C${cx+wa+2} ${waistY-12} ${cx+sh-10+lat} ${chestY+30} ${cx+sh-8+lat} ${chestY+14}
-    C${cx+sh-3} ${chestY+4} ${cx+sh+1} ${sy+16} ${cx+sh} ${sy+6}
-    C${cx+sh-6} ${sy-1} ${cx+18} ${sy-5} ${cx+9} ${sy-6} Z`;
-  /* delts as caps */
-  const delts=`<circle cx="${cx-sh+1}" cy="${sy+9}" r="${m(9,10)}"/><circle cx="${cx+sh-1}" cy="${sy+9}" r="${m(9,10)}"/>`;
-  /* arms: biceps bulge then forearm taper, hanging slightly out */
-  const arm=(s)=>{ const x=cx+s*(sh+1), wr=waistY+34;
-    return `M${x-s*4} ${sy+14}
-      C${x+s*armU} ${sy+18} ${x+s*(armU+3)} ${sy+36} ${x+s*armU} ${sy+50}
-      C${x+s*(armU-1)} ${sy+62} ${x+s*(armL+4)} ${waistY-2} ${x+s*(armL+1)} ${waistY+14}
-      C${x+s*armL} ${waistY+24} ${x+s*5} ${wr-4} ${x+s*4} ${wr}
-      L${x-s*4} ${wr}
-      C${x-s*4} ${waistY+22} ${x-s*(armL-4)} ${waistY+6} ${x-s*(armL-3)} ${chestY+22}
-      C${x-s*(armL-2)} ${chestY+6} ${x-s*6} ${sy+38} ${x-s*7} ${sy+20} Z`; };
-  /* legs: quad sweep, knee, calf, ankle */
-  const leg=(s)=>{ const xo=cx+s*hip, xi=cx+s*3, kneeOut=cx+s*(hip-8), kneeIn=cx+s*8, calfOut=cx+s*(hip-5), calfIn=cx+s*6, ank=cx+s*11;
-    return `M${xi} ${hipY+4}
-      L${xo} ${hipY+4}
-      C${xo+s*quad*0.35} ${hipY+30} ${kneeOut+s*4} ${kneeY-30} ${kneeOut} ${kneeY}
-      C${kneeOut-s*1} ${kneeY+8} ${calfOut+s*1} ${kneeY+10} ${calfOut} ${kneeY+22}
-      C${calfOut+s*1} ${kneeY+34} ${ank+s*1} ${ankleY-10} ${ank} ${ankleY}
-      L${cx+s*4} ${ankleY}
-      C${cx+s*4} ${ankleY-10} ${calfIn-s*1} ${kneeY+34} ${calfIn} ${kneeY+22}
-      C${calfIn} ${kneeY+10} ${kneeIn} ${kneeY+6} ${kneeIn} ${kneeY}
-      C${kneeIn-s*1} ${kneeY-24} ${xi-s*1} ${hipY+40} ${xi} ${hipY+22} Z`; };
-  /* definition fades in by stage */
-  const abs=Math.max(0,Math.min(1,(f-0.1)/0.6)), six=Math.max(0,Math.min(1,(f-0.45)/0.4)), obl=Math.max(0,Math.min(1,(f-0.65)/0.35));
-  const pecs=`<path d="M${cx-sh+12} ${chestY-2} Q${cx-10} ${chestY+12} ${cx-1} ${chestY+8} M${cx+sh-12} ${chestY-2} Q${cx+10} ${chestY+12} ${cx+1} ${chestY+8}" opacity="${0.35+abs*0.55}"/>`;
-  const lineA=`<line x1="${cx}" y1="${chestY+12}" x2="${cx}" y2="${waistY+2}" opacity="${abs*0.85}"/>
-    <path d="M${cx-9} ${chestY+22} q9 3 18 0" opacity="${abs*0.8}"/>
-    <path d="M${cx-9} ${chestY+36} q9 3 18 0" opacity="${abs*0.8}"/>
-    <path d="M${cx-8} ${chestY+50} q8 3 16 0" opacity="${six*0.85}"/>
-    <path d="M${cx-wa-1} ${waistY-16} q5 10 11 16 M${cx+wa+1} ${waistY-16} q-5 10 -11 16" opacity="${obl*0.8}"/>
-    <path d="M${cx-sh+10-lat} ${chestY+18} q3 10 2 22 M${cx+sh-10+lat} ${chestY+18} q-3 10 -2 22" opacity="${obl*0.6}"/>
-    <path d="M${cx-hip+5} ${hipY+30} q-4 26 1 48 M${cx+hip-5} ${hipY+30} q4 26 -1 48" opacity="${six*0.5}"/>`;
-  return `<svg viewBox="0 0 120 234" class="phys" aria-hidden="true">
-    <ellipse cx="${cx}" cy="19" rx="10.5" ry="12.5" class="sk"/>
-    <path d="M${cx-6} ${sy-12} L${cx+6} ${sy-12} L${cx+9} ${sy-5} L${cx-9} ${sy-5} Z" class="sk"/>
-    <path d="${arm(-1)}" class="sk"/><path d="${arm(1)}" class="sk"/>
-    <path d="${leg(-1)}" class="sk"/><path d="${leg(1)}" class="sk"/>
-    <path d="${torso}" class="sk"/>
-    <g class="sk">${delts}</g>
-    <g class="def">${pecs}${lineA}</g></svg>`;
+  /* f 0..1 across the ladder. Lean mass holds, so the frame barely changes:
+     the waist and hips tighten and each muscle group separates in the order
+     it really does — delts and arms first, upper abs, then the full set,
+     obliques and serratus last. */
+  const m=(a,b)=>a+(b-a)*f, on=(t0,t1)=>Math.max(0,Math.min(1,(f-t0)/(t1-t0)));
+  const A=anatHalf(m(25.5,19.6), m(24.2,22.6)), F=A.front;
+  const reg=(d,o)=>`<path class="mu" d="${d}" style="fill-opacity:${(0.05+o*0.17).toFixed(3)};stroke-opacity:${(0.12+o*0.78).toFixed(3)}"/>`;
+  const oAbs=[on(0,0.3),on(0.12,0.5),on(0.3,0.7),on(0.45,0.85)], oObl=on(0.55,0.95);
+  const half=`<path class="sk" d="${A.arm}"/><path class="sk" d="${A.torso}"/>`+
+    reg(F.shoulders[0],0.45+on(0,0.6)*0.55)+reg(F.chest[0],0.3+on(0.1,0.55)*0.7)+
+    reg(F.arms[0],0.4+on(0,0.7)*0.6)+reg(F.arms[1],0.3+on(0.2,0.8)*0.7)+
+    F.core.slice(0,4).map((d,x)=>reg(d,oAbs[x])).join('')+reg(F.core[4],oObl)+
+    reg(F.quads[0],0.3+on(0.3,0.8)*0.7)+reg(F.quads[1],0.25+on(0.4,0.9)*0.75)+
+    reg(F.calves[0],0.3+on(0.3,0.9)*0.6)+reg(F.calves[1],0.3+on(0.3,0.9)*0.6)+
+    `<path class="ln" d="M38.5 64 L44 67 M39 69.5 L44.5 72.5 M40 75 L45 78" style="stroke-opacity:${(on(0.7,1)*0.8).toFixed(3)}"/>`+
+    `<path class="ln" d="M44 104 C47 112 52 119 58 124" style="stroke-opacity:${(on(0.5,0.9)*0.7).toFixed(3)}"/>`+
+    '';
+  return `<svg viewBox="12 0 96 244" class="phys" aria-hidden="true">
+    <ellipse class="sk" cx="60" cy="17" rx="9" ry="11.5"/>
+    <g>${half}</g><g ${MIRROR}>${half}</g>
+    <path class="ln" d="M60 42 L60 116" style="stroke-opacity:${(0.15+on(0,0.5)*0.6).toFixed(3)}"/></svg>`;
 }
 function renderPhysique(){
   const host=$('physique'); if(!host) return;
