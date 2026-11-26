@@ -314,5 +314,13 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('tapping a queue row jumps there and closes the sheet', !Q.d.getElementById('plQueue') && /^3 /.test(Q.d.querySelector('.pl-count').textContent), Q.d.querySelector('.pl-count').textContent);
     check('no script errors', Q.errs.length === 0, Q.errs.join(' | '));
   }
+  console.log('\nrest times');
+  {
+    const R = boot({ now: [2026, 11, 28, 20], seed: { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 } }); await sleep(1500);
+    const f = R.w.restFor || R.w.eval('restFor');
+    check('heavy compound rests 90 s', f('Back squat') === 90, String(f('Back squat')));
+    check('accessory rests 60 s', f('Leg extension') === 60 && f('Standing calf raise') === 60);
+    check('abs rest 30 s', f('Ab wheel rollout') === 30 && f('Hanging leg raise') === 30 && f('Plank') === 30);
+  }
   done();
 })();

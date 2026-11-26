@@ -49,7 +49,7 @@ give it an icon, full-screen mode and offline shell.
 | library / random | `BUILDS` (what each movement does for the physique), `allExercises()`, `renderLibrary()` on Plan (built once). `RANDOM_POOL` + `shuffleWorkout(seed)` → `randomSession(names)`; a day's shuffle is stored in `state.d[k].randomEx` with `override:'random'` so it is stable until re-shuffled |
 | physique ladder | `renderPhysique()` + `silhouette(f)` on Body: parametric SVG that morphs across `STAGES` (bf %), each stage dated from `projection()`. Schematic only — never present it as a photo or a prediction of his body |
 | missed / make-up / Return | `missedSessions()`, `suggestedMakeup()`, `daysSinceLift()`, `needsReturn()` (≥10 days) |
-| timer | 60 s floor, spoken 5-4-3-2-1, soft haptics, `Voice` toggle |
+| timer | `restFor()`: 30 s core, 90 s heavy compounds, 60 s everything else (owner's choice — do not lengthen); spoken 5-4-3-2-1, soft haptics, `Voice` toggle |
 | frame | `heightCm()` (`state.opt.height`, default 186) + `renderFrame()` → BMI, lean mass, FFMI under the weigh-in inputs |
 | resets | session / day / all, `restartFromToday()` |
 

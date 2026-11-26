@@ -1806,12 +1806,14 @@ function dangerBtn(label, confirmLabel, fn){
 /* ===================== timer ===================== */
 let tmTotal=60, tmLeft=60, tmTick=null, tmEnd=0, spoken=new Set();
 const HEAVY=['bench','squat','deadlift','row','pulldown','pull-up','press','thrust','lunge','leg press'];
+/* rest between sets: 30 s for abs/core, 90 s for the heavy compounds, 60 s for everything else */
 function restFor(name){
   const n=name.toLowerCase();
-  if(n.includes('plank')||n.includes('hold')||n.includes('dead bug')||n.includes('crunch')) return 60;
+  const core=[PUSH,PULL,LEGS,REST,RETURN].some(s=>s.ex.some(x=>x.n===name&&x.g==='core'));
+  if(core) return 30;
   if(n.includes('calf')) return 60;
-  if(HEAVY.some(h=>n.includes(h))) return 120;
-  return 75;
+  if(HEAVY.some(h=>n.includes(h))) return 90;
+  return 60;
 }
 function holdSeconds(reps){ const m=String(reps).match(/^(\d+)\s*s/); return m?parseInt(m[1],10):0; }
 const fmt = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -1909,7 +1911,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 11 · 27 Nov 2026';
+  ver.textContent='Version 12 · 27 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
