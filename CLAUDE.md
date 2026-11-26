@@ -43,7 +43,7 @@ give it an icon, full-screen mode and offline shell.
 | state + persistence | dual-layer (host `window.storage` + localStorage), newer-copy-wins by `savedAt`, loss-detection marker, rolling backup key |
 | render | `renderPunch()` (90-day grid), `renderDay()` (Today tab), `renderRing()`, `renderWeightChart()`, `renderLifts()` |
 | tabs | four `.tab[data-tab]` panels in index.html; `showTab()`; last tab remembered in localStorage; swipe on Today changes day |
-| live workout | `#startCta` → `gymStart()` + `openPlayer()`. `renderPlayer()` is a full-screen one-exercise-at-a-time view; `tickSet()` is shared with the row pips; `commitLoad()` logs weight/reps and fires `celebratePR()` on a new PB; rest shows as `.pl-rest` overlay driven by the same timer; header shows one segment per set (`.pl-segs`) and a live m:ss clock (`plElapsed`); `#plUp` is the one-line up-next card and opens `openQueue()` (the whole session, tap to jump); `finishWorkout()` → summary sheet (`#summary`) with volume, PRs, vs-last |
+| live workout | `#startCta` → `gymStart()` + `openPlayer()`. `renderPlayer()` is a full-screen one-exercise-at-a-time view; `tickSet()` is shared with the row pips; `commitLoad()` logs weight/reps and fires `celebratePR()` on a new PB; rest shows as `.pl-rest` overlay driven by the same timer; header shows one segment per set (`.pl-segs`) and a live m:ss clock (`plElapsed`); `#plUp` is the one-line up-next card and opens `openQueue()` (the whole session, tap to jump); gestures in `bindPlayerSwipe()`: left/right = next/previous exercise (works over the rest overlay), up from the bottom = queue, down = close it; `finishWorkout()` → summary sheet (`#summary`) with volume, PRs, vs-last |
 | heatmap / milestones | `renderHeat()` (two SVG silhouettes on Plan, sets this week vs `HEAT_TARGET`), `renderMilestones()` |
 | pictograms | `PICTO` (42 stick-figure SVGs, 48×48, body/gear/head strokes), `ALIAS` name→key, `picto(name,cls)`. Rows, warm-ups, player and library all use it. Draw new ones in the same system; check them on a contact sheet before shipping |
 | photos | `PHOTO` (exercise name → file on `PHOTO_BASE`), `hero(name)` in the player, `.lib-photo` in the library, `openPhoto()` lightbox. AI-generated images of the owner, hotlinked from Higgsfield; `onerror` falls back to the pictogram. Motivation only, never the form reference. Move them into `img/` when the files are available |
@@ -73,6 +73,7 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 - Every exercise row is rendered inside `#work` and must keep its ids/classes (`.pip`, `.load input`, `.stp`, `.exhead`) — tests and the swipe guard depend on them.
 - Set ticking goes through `tickSet()` only, so the player and the row pips can never disagree.
 - The heatmap uses a fixed warm colour, not the day accent — it is a weekly view, not a daily one.
+- `touch-action:manipulation` is set app-wide to stop iOS double-tap zoom — do not remove it.
 - Radii: `--r` 12px cards, `--r-sm` 9px controls, `--r-xs` 7px small, 999px chips. No hard corners anywhere.
 - Exercise rows are three visual rows: head (name + target + primary muscle), set pips with the planned kg under each, log row. Muscle chips are hidden in rows (`.row.ex .muscles{display:none}`) and only shown in the player.
 

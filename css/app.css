@@ -783,3 +783,13 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 #photoBox{position:fixed;inset:0;z-index:120;background:rgba(4,9,13,.94);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));cursor:zoom-out}
 #photoBox img{max-width:100%;max-height:100%;border-radius:var(--r)}
 #photoBox button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:#101C26;color:var(--bone);font-size:16px;cursor:pointer}
+
+/* ---- v14: no double-tap zoom, player swipes ---- */
+html,body,button,a,input,label,select,.pip,#player,#player *,#dock,#dock *{touch-action:manipulation}
+.pl-body.in-r{animation:plInR .2s ease}
+.pl-body.in-l{animation:plInL .2s ease}
+@keyframes plInR{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes plInL{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
+.pl-up{position:relative;margin-top:10px}
+.pl-up::before{content:"";position:absolute;left:50%;top:-8px;width:40px;height:4px;margin-left:-20px;border-radius:999px;background:var(--line)}
+@media (prefers-reduced-motion:reduce){.pl-body.in-r,.pl-body.in-l{animation:none}}

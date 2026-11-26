@@ -1911,7 +1911,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 13 · 27 Nov 2026';
+  ver.textContent='Version 14 · 27 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2085,7 +2085,31 @@ function openPlayer(){
   playerOpen=true; document.body.classList.add('player-open');
   renderPlayer();
 }
-let plClockT=null;
+let plClockT=null, plCtx=null, plSlide=0;
+/* player gestures: left/right changes exercise (also during rest), up from the bottom opens the queue, down closes it */
+function plStep(d){
+  if(!plCtx) return false;
+  const n=pIdx+d; if(n<0||n>=plCtx.ex.length) return false;
+  pIdx=n; plSlide=d; renderPlayer(); return true;
+}
+function bindPlayerSwipe(p){
+  let x0=0,y0=0,t0=0,tg=null;
+  p.addEventListener('touchstart',e=>{ const c=e.touches[0]; x0=c.clientX; y0=c.clientY; t0=Date.now(); tg=e.target; },{passive:true});
+  p.addEventListener('touchend',e=>{
+    const c=e.changedTouches[0], dx=c.clientX-x0, dy=c.clientY-y0, dt=Date.now()-t0;
+    if(dt>700 || !tg || (tg.closest&&tg.closest('input'))) return;
+    const q=$('plQueue');
+    if(Math.abs(dx)>=60 && Math.abs(dy)<Math.abs(dx)*0.6){ if(!q) plStep(dx<0?1:-1); return; }
+    if(Math.abs(dy)>=60 && Math.abs(dx)<Math.abs(dy)*0.6){
+      if(q){ const l=q.querySelector('.pq-list'); if(dy>0 && (!l||l.scrollTop<=0)) closeQueue(); return; }
+      if(dy<0 && plCtx){
+        const bd=p.querySelector('.pl-body'), low=tg.closest&&(tg.closest('.pl-up')||tg.closest('.pl-foot')||tg.closest('.pl-rest'));
+        const atEnd=!bd || bd.scrollHeight-bd.scrollTop-bd.clientHeight<4;
+        if(low || (atEnd && y0>window.innerHeight*0.5)) openQueue(plCtx.ex,plCtx.r,plCtx.ph);
+      }
+    }
+  },{passive:true});
+}
 /* elapsed gym time as m:ss (h:mm:ss past the hour) for the player header */
 function plElapsed(g){
   const sec=Math.max(0,Math.floor((Date.now()-g.start)/1000)), h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), x=String(sec%60).padStart(2,'0');
@@ -2113,7 +2137,39 @@ const PHOTO_BASE='https://d8j0ntlcm91z4.cloudfront.net/user_3Bj7Y96YEAFFlDeCbU2P
 const PHOTO={
   'Barbell bench press':'hf_20261126_170943_e64b8a33-4f6d-4591-a05a-c863921cf162.png',
   'Pull-up or lat pulldown':'hf_20261126_170942_011c750b-3da5-433e-ab57-d57ad26ee4fd.png',
-  'Back squat':'hf_20261126_170941_2bea40c7-92f7-4673-977c-f5f5300aad69.png'
+  'Back squat':'hf_20261126_170941_2bea40c7-92f7-4673-977c-f5f5300aad69.png',
+  'Incline dumbbell press':'hf_20261126_172139_e5a817c6-7a94-40bc-81ee-bfda17494f50.png',
+  'Seated dumbbell shoulder press':'hf_20261126_172136_51052fee-c566-4fc6-85c3-50b7fb182273.png',
+  'Cable lateral raise':'hf_20261126_172141_b6e10074-eec0-43d3-98e9-189da80fde5b.png',
+  'Bulgarian split squat':'hf_20261126_172142_404fb7f2-9804-44c6-9c19-60b07a4cec30.png',
+  'Leg extension':'hf_20261126_172146_f953d4f6-017e-4d6a-a2da-a24b9db14729.png',
+  'Standing calf raise':'hf_20261126_172142_cc09c97e-48c6-4f42-8ded-feb86e8d31fa.png',
+  'Standing calf raise — heavy':'hf_20261126_172142_cc09c97e-48c6-4f42-8ded-feb86e8d31fa.png',
+  'Rope triceps pushdown':'hf_20261126_172141_3adf8910-5d52-477a-b61d-4b57e5cf1617.png',
+  'Weighted hanging knee raise':'hf_20261126_172136_196636cb-6df5-49d5-9449-ce0b98fc35fd.png',
+  'Cable crunch':'hf_20261126_172140_8b8cab42-3a98-4ab5-a1f8-303c68d66a9e.png',
+  'Barbell or chest-supported row':'hf_20261126_172142_bed98a77-a6de-487a-a2e8-631c4b90b164.png',
+  'Seated cable row':'hf_20261126_172137_dcc3651c-917d-4fbf-bcd2-ce8f891ebf7b.png',
+  'Barbell hip thrust':'hf_20261126_172138_fc4b99fd-c2c0-46b8-b1cc-afdeb7024e25.png',
+  'Lying leg curl':'hf_20261126_172319_8b9e8680-8e81-4563-b9b0-bbca3284e6ed.png',
+  'Seated calf raise':'hf_20261126_172318_e6e19548-3025-4d1b-8a44-92e1190edb02.png',
+  'Seated calf raise — volume':'hf_20261126_172318_e6e19548-3025-4d1b-8a44-92e1190edb02.png',
+  'Face pull':'hf_20261126_172317_90ea8a4b-a204-4ea5-aff2-9354407a1ddd.png',
+  'Dumbbell curl':'hf_20261126_172315_a33533da-df3b-452d-9a5e-3f4e9669d34d.png',
+  'Hammer curl':'hf_20261126_172316_163276c1-1e16-4d30-96c0-9ecbe0c61cee.png',
+  'Weighted decline sit-up':'hf_20261126_172317_c2f0acad-5e7c-4022-b6d3-51e0fa6f316f.png',
+  'Plank':'hf_20261126_172318_39fc4f19-a5ad-4cbe-a51a-1671715c2bcd.png',
+  'Romanian deadlift':'hf_20261126_172314_54f5f9a3-c61e-4e5a-ac7f-10d2e8a2db83.png',
+  'Leg press':'hf_20261126_172321_a06813d0-7d71-439a-bf8d-bd6e8ca92900.png',
+  'Walking lunge':'hf_20261126_172316_e0c0f040-901c-4ffe-b56f-39a6c2b4e359.png',
+  'Ab wheel rollout':'hf_20261126_172315_b923a65f-54a7-453b-80da-ae895e43bf5a.png',
+  'Hanging leg raise':'hf_20261126_172316_8c9a3319-fdc2-47ab-9ea2-5cdf43c5869d.png',
+  'Easy movement 20–30 min':'hf_20261126_172332_a2023349-a5ab-4670-9a62-d5cd063f77ef.png',
+  'Hollow hold':'hf_20261126_172325_bccfd4f7-0b55-4a06-a51d-1c1bdce0bce8.png',
+  'Reverse crunch':'hf_20261126_172327_8dc680ce-e471-4250-bae5-186f3f1588fc.png',
+  'Side plank':'hf_20261126_172325_11959dba-0b7a-4b60-b239-3af947a8844a.png',
+  'Dead bug':'hf_20261126_172329_c3a298e1-b2ff-4989-99d2-b913ba76658e.png',
+  'Hanging knee raise':'hf_20261126_172324_00e1e834-7bb4-4e30-94dc-15527234fa4c.png'
 };
 const photoUrl = name => PHOTO[name] ? PHOTO_BASE+PHOTO[name] : '';
 /* photo if there is one, pictogram underneath as the fallback */
@@ -2184,7 +2240,10 @@ function renderPlayer(){
       <button class="pl-nav" id="plNext" ${pIdx===ex.length-1?'disabled':''}>${t('Next ›')}</button>
     </div>`;
   $('plClose').onclick=closePlayer;
+  plCtx={ex,r,ph};
   $('plUp').onclick=()=>openQueue(ex,r,ph);
+  if(plSlide){ const bd=p.querySelector('.pl-body'); if(bd) bd.classList.add(plSlide>0?'in-r':'in-l'); plSlide=0; }
+  if(!p.dataset.sw){ p.dataset.sw='1'; bindPlayerSwipe(p); }
   { const im=p.querySelector('.pl-photo'); if(im) im.onclick=()=>openPhoto(im.src,im.alt); }
   clearInterval(plClockT);
   if(running) plClockT=setInterval(()=>{ const c=$('plClock'); if(!playerOpen||!c){ clearInterval(plClockT); return; } c.textContent=plElapsed(g); },1000);

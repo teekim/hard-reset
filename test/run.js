@@ -331,8 +331,33 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('player shows the photo for back squat', !!im && /2bea40c7/.test(im.getAttribute('src')), im && im.getAttribute('src'));
     check('pictogram stays underneath as fallback', !!H.d.querySelector('#player .pl-hero .pic.big'));
     H.click(H.d.getElementById('plNext')); await sleep(100);
-    check('exercise without a photo shows the pictogram only', !H.d.querySelector('#player .pl-photo') && !!H.d.querySelector('#player .pic.big'));
+    { const im2 = H.d.querySelector('#player .pl-photo'); check('next exercise shows its own photo', !!im2 && im2.getAttribute('src') !== im.getAttribute('src') && !!H.d.querySelector('#player .pic.big'), im2 && im2.getAttribute('src')); }
     check('no script errors', H.errs.length === 0, H.errs.join(' | '));
+  }
+  console.log('\nv14: every exercise has a photo, swipes');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
+    const G = boot({ now: [2026, 11, 28, 20], seed }); await sleep(1500);
+    const names = G.w.eval("[PUSH,PULL,LEGS,REST,RETURN].flatMap(s=>s.ex.map(x=>x.n))");
+    const missing = names.filter(n => !G.w.eval('photoUrl')(n));
+    check('every exercise has a photo', missing.length === 0, missing.join(', '));
+    G.click(G.d.getElementById('startCta')); await sleep(300);
+    const P = G.d.getElementById('player');
+    const swipe = (el, x0, y0, x1, y1) => {
+      const mk = (type, x, y, key) => { const e = new G.w.Event(type, { bubbles: true }); e[key] = [{ clientX: x, clientY: y }]; el.dispatchEvent(e); };
+      mk('touchstart', x0, y0, 'touches'); mk('touchend', x1, y1, 'changedTouches');
+    };
+    swipe(P.querySelector('.pl-body'), 300, 300, 100, 310);
+    check('swipe left goes to the next exercise', /^2 /.test(P.querySelector('.pl-count').textContent), P.querySelector('.pl-count').textContent);
+    swipe(P.querySelector('.pl-body'), 100, 300, 300, 310);
+    check('swipe right goes back', /^1 /.test(P.querySelector('.pl-count').textContent));
+    swipe(P.querySelector('.pl-body'), 100, 300, 300, 310);
+    check('swipe right on the first exercise stays put', /^1 /.test(P.querySelector('.pl-count').textContent));
+    swipe(G.d.getElementById('plUp'), 200, 600, 205, 420);
+    check('swipe up from the bottom opens the queue', !!G.d.getElementById('plQueue'));
+    swipe(G.d.querySelector('#plQueue .pq-h'), 200, 300, 205, 480);
+    check('swipe down closes the queue', !G.d.getElementById('plQueue'));
+    check('no script errors', G.errs.length === 0, G.errs.join(' | '));
   }
   done();
 })();
