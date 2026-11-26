@@ -373,14 +373,23 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .sb-btn{padding:6px 12px;font-size:12px;min-width:0}
 
 /* weigh-in: two labelled fields that do not wrap mid-unit */
-.log{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}
+.log{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 12px;align-items:end}
 .log label{grid-column:span 1;display:block;margin-bottom:-4px}
 .log label[for="wt"]{grid-column:1;grid-row:1}
 .log label[for="bf"]{grid-column:2;grid-row:1;margin-left:0}
+.log label[for="ht"]{grid-column:3;grid-row:1;margin-left:0}
 .log input#wt{grid-column:1;grid-row:2;width:100%}
 .log input#bf{grid-column:2;grid-row:2;width:100%}
+.log input#ht{grid-column:3;grid-row:2;width:100%}
+.log input{min-width:0;border-radius:var(--r-xs)}
 .log .unit{display:none}
 .log #delta{display:block;grid-column:1 / -1;grid-row:3;font-size:12px;color:var(--muted);margin:0}
+.log #delta:empty{display:none}
+.log #frame{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.log #frame:empty{display:none}
+.log #frame .f b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:600;color:var(--bone);line-height:1.1}
+.log #frame .f span{font-size:12px;color:var(--muted)}
+.log #frame .note{grid-column:1 / -1;font-size:12px;color:var(--muted);line-height:1.45}
 .log input{font-family:'Barlow Condensed',sans-serif;font-size:24px;padding:6px 10px}
 
 .mbar .lab .n{letter-spacing:0;text-transform:none;font-size:13px}

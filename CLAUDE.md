@@ -2,7 +2,7 @@
 
 Single-page PWA, no framework, no build step. `index.html` + `css/app.css` + `js/app.js`.
 Owner: Rafael. Trains Tue/Thu/Sat at 20:00–21:15, Push/Pull/Legs. Current plan started
-2026-10-08 (restart). Body: ~82.6 kg, ~14.8% BF, lean mass ~70.4 kg. No natto or neba-neba foods.
+2026-11-26 (restart). Body: 186 cm, ~80.4 kg, ~14.3% BF, lean mass ~68.9 kg (26 Nov 2026). No natto or neba-neba foods.
 
 ## Run
 
@@ -50,9 +50,10 @@ give it an icon, full-screen mode and offline shell.
 | physique ladder | `renderPhysique()` + `silhouette(f)` on Body: parametric SVG that morphs across `STAGES` (bf %), each stage dated from `projection()`. Schematic only — never present it as a photo or a prediction of his body |
 | missed / make-up / Return | `missedSessions()`, `suggestedMakeup()`, `daysSinceLift()`, `needsReturn()` (≥10 days) |
 | timer | 60 s floor, spoken 5-4-3-2-1, soft haptics, `Voice` toggle |
+| frame | `heightCm()` (`state.opt.height`, default 186) + `renderFrame()` → BMI, lean mass, FFMI under the weigh-in inputs |
 | resets | session / day / all, `restartFromToday()` |
 
-State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},steps,override}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut}, savedAt }`
+State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},steps,override}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut,height}, savedAt }`
 
 ## Languages
 

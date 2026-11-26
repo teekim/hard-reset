@@ -270,5 +270,19 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('switches back to English', S2.d.getElementById('dType').textContent === 'Push' && S2.d.getElementById('s1').textContent === 'Non-negotiables');
     check('no script errors', S.errs.length + S2.errs.length === 0, [...S.errs, ...S2.errs].join(' | '));
   }
+  console.log('\nheight and frame stats');
+  {
+    const seed = { d: {}, w: { '2026-11-26': 80.4 }, bf: { '2026-11-26': 14.3 }, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
+    const db = {};
+    const H = boot({ now: [2026, 11, 26, 20], seed, db }); await sleep(1500);
+    const ht = H.d.getElementById('ht');
+    check('height defaults to 186', ht.value === '186');
+    const fr = () => H.d.getElementById('frame').textContent;
+    check('frame shows BMI, lean mass and FFMI', /23\.2/.test(fr()) && /68\.9 kg/.test(fr()) && /19\.9/.test(fr()), fr());
+    ht.value = '180'; ht.onchange({ target: ht }); await sleep(SETTLE);
+    check('height saved in opt', JSON.parse(db['hardreset-v4']).opt.height === 180);
+    check('frame recalculates', /24\.8/.test(fr()), fr());
+    check('no script errors', H.errs.length === 0, H.errs.join(' | '));
+  }
   done();
 })();
