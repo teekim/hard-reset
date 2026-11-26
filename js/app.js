@@ -992,6 +992,17 @@ function renderDay(){
   $('dType').className='disp type '+(isTrain?'train':'rest');
   $('dPhase').textContent=isDeload(i)?t('Deload'):t(PHASE_NAME[ph]);
   $('dWeek').textContent=weekOf(i);
+  { /* journey strip: where the selected day sits in the 90, by phase */
+    const ci=Math.min(Math.max(i,0),DAYS-1), bounds=[[0,28],[28,56],[56,DAYS]];
+    document.querySelectorAll('#journey .jr-seg i').forEach((el,n)=>{
+      const [a0,b0]=bounds[n]; el.style.width=(Math.min(Math.max((ci+1-a0)/(b0-a0),0),1)*100).toFixed(1)+'%';
+      el.style.background=n===ph?'var(--accent)':'';
+    });
+    document.querySelectorAll('#journey .jr-names span').forEach((el,n)=>{ el.textContent=t(PHASE_NAME[n]); el.classList.toggle('on',n===ph); });
+    const left=DAYS-1-ci;
+    $('jrDay').textContent=(LANG==='es'?'Día ':'Day ')+(ci+1)+(LANG==='es'?' de ':' of ')+DAYS;
+    $('jrLeft').textContent=left===0?(LANG==='es'?'último día':'last day'):(LANG==='es'?('quedan '+left+(left===1?' día':' días')):(left+(left===1?' day left':' days left')));
+  }
 
   renderWarm();
 
@@ -1888,6 +1899,7 @@ $('tmVoice').onclick=()=>{
   /* unlock audio and speech on this first user gesture */
   if(state.opt.voice!==false){ speak(LANG==='es'?'Voz activada':'Voice on', 1.05); tone(880,0,0.12,0.10); }
 };
+$('tmMore').onclick=()=>{ const o=$('timer').classList.toggle('open'); $('tmMore').setAttribute('aria-expanded',String(o)); };
 document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   b.onclick=()=>startTimer(parseInt(b.dataset.s,10),'Rest '+b.textContent);
 });
@@ -1897,7 +1909,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 9 · 26 Nov 2026';
+  ver.textContent='Version 10 · 27 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2433,9 +2445,12 @@ function renderLibrary(){
   const byG={}; ex.forEach(e=>{ (byG[e.g]=byG[e.g]||[]).push(e); });
   host.innerHTML='';
   Object.keys(GROUPS).filter(g=>byG[g]).forEach(g=>{
-    const h=document.createElement('div'); h.className='lib-g'; h.style.setProperty('--mg',MCOL[g]);
-    h.innerHTML=`<i class="mdot"></i>${t(GROUPS[g])}<span>${byG[g].length}</span>`;
-    host.appendChild(h);
+    const h=document.createElement('button'); h.type='button'; h.className='lib-g'; h.style.setProperty('--mg',MCOL[g]);
+    h.innerHTML=`<i class="mdot"></i>${t(GROUPS[g])}<span>${byG[g].length}</span><i class="chev" aria-hidden="true"></i>`;
+    h.setAttribute('aria-expanded','false');
+    const set=document.createElement('div'); set.className='lib-set'; set.hidden=true;
+    h.onclick=()=>{ set.hidden=!set.hidden; h.setAttribute('aria-expanded',String(!set.hidden)); };
+    host.appendChild(h); host.appendChild(set);
     byG[g].forEach(e=>{
       const k=pictoKey(e.n), build=BUILDS[k]||'';
       const sess=[PUSH,PULL,LEGS].filter(s=>s.ex.some(x=>x.n===e.n)).map(s=>SESSION_LABEL(s.key));
@@ -2445,7 +2460,7 @@ function renderLibrary(){
           <span class="chev" aria-hidden="true"></span></button>
         <span class="exbody"><div class="lib-build">${t(build)}</div><div class="cue">${t(e.c)}</div></span>`;
       el.querySelector('.exhead').onclick=()=>{ libOpen[e.n]=!libOpen[e.n]; el.classList.toggle('shut',!libOpen[e.n]); el.querySelector('.exhead').setAttribute('aria-expanded',String(!!libOpen[e.n])); };
-      host.appendChild(el);
+      set.appendChild(el);
     });
   });
 }

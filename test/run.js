@@ -284,5 +284,19 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('frame recalculates', /24\.8/.test(fr()), fr());
     check('no script errors', H.errs.length === 0, H.errs.join(' | '));
   }
+  console.log('\nlayout v10');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
+    const L = boot({ now: [2026, 11, 27, 20], seed }); await sleep(1500);
+    check('journey shows day 2 of 90', L.d.getElementById('jrDay').textContent === 'Day 2 of 90', L.d.getElementById('jrDay').textContent);
+    check('journey marks the current phase', L.d.querySelector('#journey .jr-names .on').textContent === 'Foundation');
+    const more = L.d.getElementById('tmMore'), tm = L.d.getElementById('timer');
+    check('timer options start folded', !tm.classList.contains('open'));
+    L.click(more); check('timer options open on tap', tm.classList.contains('open') && more.getAttribute('aria-expanded') === 'true');
+    const g = L.d.querySelector('#library button.lib-g');
+    check('library groups start folded', g.nextElementSibling.hidden === true);
+    L.click(g); check('library group opens on tap', g.nextElementSibling.hidden === false && g.nextElementSibling.querySelectorAll('.row.lib').length > 0);
+    check('no script errors', L.errs.length === 0, L.errs.join(' | '));
+  }
   done();
 })();

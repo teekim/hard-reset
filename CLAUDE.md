@@ -66,7 +66,8 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 ## Layout rules
 
 - Today / Plan / Body / Food tabs. Each tab has one bold element (session ring, 90 grid, weight chart); keep everything else quiet.
-- Timer + tab bar are fixed in `#dock`. While the timer runs the dock collapses to one row — do not add to it.
+- Timer + tab bar are fixed in `#dock`. Idle, the timer is one row (time, label, `#tmMore`, Start); presets, Voice and Reset show only with `#timer.open`. While the timer runs it is one row too — do not add to it.
+- Today header carries the `#journey` strip (day N of 90, three phase segments). Library groups on Plan are folded `button.lib-g` + `.lib-set`.
 - Do not reintroduce tracked-out all-caps labels on small text; display caps are only for `.disp` headings.
 - Every exercise row is rendered inside `#work` and must keep its ids/classes (`.pip`, `.load input`, `.stp`, `.exhead`) — tests and the swipe guard depend on them.
 - Set ticking goes through `tickSet()` only, so the player and the row pips can never disagree.

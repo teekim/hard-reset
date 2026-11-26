@@ -52,6 +52,11 @@
       <span class="sep"></span>
       <span id="dPhase">—</span>
     </div>
+    <div class="journey" id="journey" aria-hidden="true">
+      <div class="jr-top"><span id="jrDay"></span><span id="jrLeft"></span></div>
+      <div class="jr-track"><span class="jr-seg" style="flex:28"><i></i></span><span class="jr-seg" style="flex:28"><i></i></span><span class="jr-seg" style="flex:34"><i></i></span></div>
+      <div class="jr-names"><span style="flex:28"></span><span style="flex:28"></span><span style="flex:34"></span></div>
+    </div>
     <div class="nav">
       <button id="prev" aria-label="Previous day">‹</button>
       <button id="today" data-t="Today">Today</button>
@@ -204,9 +209,10 @@
     <div class="tm-in">
       <span id="tmDisp" class="mono">0:00</span>
       <span id="tmLabel" data-t="Rest timer">Rest timer</span>
+      <button class="tm-btn tm-more" id="tmMore" aria-expanded="false" aria-controls="tmPre" aria-label="Timer options"><span class="chev" aria-hidden="true"></span></button>
       <button class="tm-btn go" id="tmGo">Start</button>
       <button class="tm-btn" id="tmReset" data-t="Reset">Reset</button>
-      <div class="tm-pre">
+      <div class="tm-pre" id="tmPre">
         <button class="tm-btn" id="tmVoice" aria-pressed="true" title="Spoken countdown">Voice</button>
         <button data-s="60">1:00</button>
         <button data-s="90">1:30</button>
