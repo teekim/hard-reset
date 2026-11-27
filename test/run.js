@@ -133,11 +133,13 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('rest overlay appears', !!P.d.querySelector('#player .pl-rest') && /\d:\d\d/.test(P.d.querySelector('.pl-rest-t').textContent));
     P.click(P.d.querySelector('#plSkip')); await sleep(200);
     check('skip clears rest', !P.d.querySelector('#player .pl-rest'));
-    // log the remaining two sets → auto-advance
+    // week 3 adds a set to the first lift, so three more sets → auto-advance
+    check('week 3 gives the first lift a fourth set', P.d.querySelectorAll('#player .pl-sets .pip').length === 4, P.d.querySelectorAll('#player .pl-sets .pip').length);
+    P.click(P.d.querySelector('#plLog')); await sleep(100); P.click(P.d.querySelector('#plSkip')); await sleep(100);
     P.click(P.d.querySelector('#plLog')); await sleep(100); P.click(P.d.querySelector('#plSkip')); await sleep(100);
     P.click(P.d.querySelector('#plLog')); await sleep(900);
     check('auto-advances after the last set', P.d.querySelector('#player .pl-name').textContent === 'Incline dumbbell press', P.d.querySelector('#player .pl-name')?.textContent);
-    check('session progress in player header', P.d.querySelector('.pl-title b').textContent === '3/31', P.d.querySelector('.pl-title b')?.textContent);
+    check('session progress in player header', P.d.querySelector('.pl-title b').textContent === '4/32', P.d.querySelector('.pl-title b')?.textContent);
     // finish → summary
     P.click(P.d.getElementById('plClose')); await sleep(150);
     check('player closes', P.d.getElementById('player').hidden);
@@ -193,10 +195,10 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('score updates', F.d.querySelector('#food .fs-row b').textContent === '600', F.d.querySelector('#food .fs-row b').textContent);
     check('protein score updates', F.d.querySelectorAll('#food .fs-row b')[1].textContent === '42 g');
     const all = [...F.d.querySelectorAll('#food .row.meal')].reduce((a, r) => a + parseInt(r.querySelector('.mac').textContent), 0);
-    check('training-day plan lands near 2,450 kcal', Math.abs(all - 2450) <= 60, all);
+    check('training-day plan lands near 2,450 kcal', Math.abs(all - 2450) <= 110, all);
     F.click(F.d.getElementById('next')); await sleep(200);                                  // Wed → rest day
     const rest = [...F.d.querySelectorAll('#food .row.meal')].reduce((a, r) => a + parseInt(r.querySelector('.mac').textContent), 0);
-    check('rest-day plan lands near 2,050 kcal', Math.abs(rest - 2050) <= 60, rest);
+    check('rest-day plan lands near 2,050 kcal', Math.abs(rest - 2050) <= 130, rest);
     F.click(F.d.getElementById('prev')); F.click([...F.d.querySelectorAll('#tabs button')].find(b => b.dataset.go === 'today')); await sleep(200);
     check('gym planned at 20:00', F.d.querySelector('.row.gymclock .s').textContent.includes('20:00'), F.d.querySelector('.row.gymclock .s')?.textContent);
     check('today strip lists muscle groups in colour', F.d.querySelectorAll('#mstrip .mdot').length >= 4);
@@ -358,6 +360,43 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     swipe(G.d.querySelector('#plQueue .pq-h'), 200, 300, 205, 480);
     check('swipe down closes the queue', !G.d.getElementById('plQueue'));
     check('no script errors', G.errs.length === 0, G.errs.join(' | '));
+  }
+  console.log('\n90 menus and 13 weeks');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
+    const M = boot({ now: [2026, 11, 27, 20], seed }); await sleep(1500);
+    const days = M.w.eval(`(()=>{ const o=[]; for(let i=0;i<90;i++){ const d=addDays(START,i), m=mealsFor(d); o.push({dow:d.getDay(), train:sessionFor(d).key!=='rest', k:m.reduce((a,x)=>a+x[3],0), p:m.reduce((a,x)=>a+x[4],0), sig:m.map(x=>x[2]).join('|')}); } return o; })()`);
+    check('every one of the 90 days has its own menu', new Set(days.map(d => d.sig)).size === 90, new Set(days.map(d => d.sig)).size);
+    const off = days.filter(d => d.dow !== 0 && Math.abs(d.k - (d.train ? 2450 : 2050)) > 175);
+    check('every day lands within 175 kcal of its target (Sunday free meal aside)', off.length === 0, JSON.stringify(off.slice(0, 2)));
+    check('every day carries at least 170 g protein', days.every(d => d.p >= 170), Math.min(...days.map(d => d.p)));
+    check('no natto or slimy foods anywhere', !days.some(d => /natto|okra|yam|mekabu|nameko|mozuku/i.test(d.sig)));
+    const wk = M.w.eval(`(()=>{ const o=[]; for(let w=0;w<13;w++){ const d=addDays(START,w*7+5); const s=sessionFor(d); o.push({key:s.key, sets:s.ex.reduce((a,e)=>a+e.s,0), tech:s.ex.map(e=>(e.tech||[]).join('+')).join(','), t:weekPlan(w*7).t, rir:weekPlan(w*7).rir}); } return o; })()`);
+    check('thirteen distinct week plans', new Set(wk.map(w => w.t)).size === 13);
+    check('week 1 is the plain plan', /^,*$/.test(wk[0].tech), wk[0].tech);
+    check('volume rises from week 1 to week 8', wk[7].sets > wk[2].sets && wk[2].sets > wk[0].sets, wk.map(w => w.sets).join(' '));
+    check('week 9 deloads', wk[8].sets < wk[0].sets, wk[8].sets + ' vs ' + wk[0].sets);
+    check('no two neighbouring weeks are the same session', wk.every((w, x) => x === 0 || w.sets + w.tech + w.rir !== wk[x - 1].sets + wk[x - 1].tech + wk[x - 1].rir), wk.map(w => w.sets + ':' + w.rir + ':' + w.tech).join(' | '));
+    check('no script errors', M.errs.length === 0, M.errs.join(' | '));
+  }
+  console.log('\nJapanese');
+  {
+    const seed = { d: {}, w: { '2026-11-26': 80.4 }, bf: { '2026-11-26': 14.3 }, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
+    const db = {};
+    const J = boot({ now: [2026, 11, 28, 20], seed, db }); await sleep(1500);
+    check('three languages offered', J.d.querySelectorAll('.langsw button').length === 3);
+    J.click(J.d.querySelector('.langsw button[data-l="ja"]')); await sleep(SETTLE + 300);
+    check('page language is ja', J.d.documentElement.lang === 'ja');
+    check('tab bar in Japanese', J.d.querySelector('#tabs button[data-go="today"]').textContent.includes('今日'), J.d.querySelector('#tabs button[data-go="today"]').textContent);
+    check('exercise names in Japanese', J.d.querySelector('#work .row.ex .t').textContent === 'バックスクワット', J.d.querySelector('#work .row.ex .t').textContent);
+    check('week card in Japanese', /第1週/.test(J.d.querySelector('#work .row.wk .k').textContent) && J.d.querySelector('#work .row.wk .t').textContent === '動きを覚える', J.d.querySelector('#work .row.wk').textContent.slice(0, 40));
+    check('journey strip in Japanese', J.d.getElementById('jrDay').textContent === '90日中 3日目', J.d.getElementById('jrDay').textContent);
+    J.click(J.d.querySelector('#tabs button[data-go="food"]')); await sleep(150);
+    check('meals in Japanese', /[ぁ-んァ-ン一-龥]/.test(J.d.querySelector('#food .row').textContent));
+    check('language persisted', JSON.parse(db['hardreset-v4']).opt.lang === 'ja');
+    const miss = J.w.eval(`(()=>{ const m=[]; const all=[...[PUSH,PULL,LEGS,REST,RETURN].flatMap(s=>s.ex.flatMap(e=>[e.n,e.c,...e.m])), ...[TB,TL,TD,RB,RL,RD].flat().map(x=>x[0]), ...TS.flat().map(x=>x[0]), ...RS.flat().map(x=>x[0]), ...WEEKS.flatMap(w=>[w.t,w.d]), ...Object.values(EFFORT), ...Object.values(TECH), ...Object.values(BUILDS)]; all.forEach(k=>{ ['es','ja'].forEach(l=>{ if(I18N[l][k]===undefined) m.push(l+':'+k); }); }); return m; })()`);
+    check('every exercise, cue, meal, week and note exists in Spanish and Japanese', miss.length === 0, miss.slice(0, 4).join(' | '));
+    check('no script errors', J.errs.length === 0, J.errs.join(' | '));
   }
   done();
 })();

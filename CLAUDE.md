@@ -36,7 +36,8 @@ give it an icon, full-screen mode and offline shell.
 | schedule constants | `START` (from `state.opt.start`), `DAYS=90`, phases, `DELOAD_WEEK=9` |
 | exercise data | `PUSH/PULL/LEGS/REST/RETURN` — `E(name,sets,reps[3 phases],group,muscles[],cue)` |
 | `SESSION`, `sessionFor(d)` | weekday → session, overridable per day via `state.d[k].override` |
-| `WARM`, `DAILY`, `mealsFor()`, `GYM` | warm-ups; habits (sub-text may be a function of (isTrain, phase)); six meal slots a day built from `TRAIN_MAINS`/`REST_MAINS` + fixed snacks, each with kcal and protein so the Food tab can score the day; gym 20:00 |
+| week by week | `WEEKS` (13 entries: title, description, `rir`, `plus`, technique flags) → `weekPlan(i)`. `sessionFor(d)` = `weekAdjust(baseSessionFor(d), dayIndex(d))`: it returns the session with that week's set counts and a `tech[]` list per exercise (deload included), so every caller sees the same numbers. Week 1 is the plain plan. `renderWeeks()` draws the roadmap on Plan; the week card is the first row of `#work` |
+| `WARM`, `DAILY`, `mealsFor()`, `GYM` | warm-ups; habits (sub-text may be a function of (isTrain, phase)); meals come from slot pools `TB/TL/TD/TS` (training) and `RB/RL/RD/RS` (rest), indexed by the day's position in the plan. Pool sizes are coprime, so all 90 days differ; keep new items within ~30 kcal of their slot so any combination scores the same. Sunday dinner is the free meal; gym 20:00 |
 | `MCOL` | one colour per muscle group — rows (`--mg`), player chips, load bars, heatmap, today strip. Never reuse the session accents for this |
 | `LOADS`, `suggest()`, `verdict()` | per-exercise bodyweight ratios; double progression up/hold/deload; `easingIn()` 85% after a Return |
 | trend / `calorieCall()` | least-squares weight slope → ±150 kcal advice. Targets 0.25–0.70 kg/wk |
@@ -59,9 +60,9 @@ State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},
 
 ## Languages
 
-English is the source and the key; Spanish is `I18N.es` (about 560 entries). Wrap anything the user reads in `t()`.
+English is the source and the key; Spanish is `I18N.es` and Japanese is `I18N.ja` (about 650 entries each, both on line 5 plus the small `Object.assign` blocks). Every new string needs both. Wrap anything the user reads in `t()`.
 State keys — exercise names, dates — stay English; only display is translated. Static HTML uses `data-t="English text"`.
-Sentences built from numbers branch on `LANG==='es'` in place. Never name a local variable `t` in a function that
+Sentences built from numbers branch on `LANG==='ja'` / `LANG==='es'` in place. Never name a local variable `t` in a function that
 renders text (it shadows the translator — this broke the coach panel once). After adding strings, run the leak
 scan idea in the tests: render with `opt.lang:'es'` and look for English.
 
@@ -76,6 +77,7 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 - The heatmap uses a fixed warm colour, not the day accent — it is a weekly view, not a daily one.
 - `touch-action:manipulation` is set app-wide to stop iOS double-tap zoom — do not remove it.
 - Radii: `--r` 12px cards, `--r-sm` 9px controls, `--r-xs` 7px small, 999px chips. No hard corners anywhere.
+- The exercise list is collapsed except the next exercise to do (`.row.ex.next`). Row head: photo thumbnail (`thumb()`, tap = open the player there), name, target, technique chips, progress bar; swipe right ticks the next set, left unticks the last. The day-swipe ignores `.exhead` for that reason.
 - Exercise rows are three visual rows: head (name + target + primary muscle), set pips with the planned kg under each, log row. Muscle chips are hidden in rows (`.row.ex .muscles{display:none}`) and only shown in the player.
 
 ## Known gaps / next ideas (in priority order)
