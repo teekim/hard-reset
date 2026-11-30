@@ -590,5 +590,24 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('no clips for her yet, so the player shows the photo', C.w.eval("videoUrl('Back squat')") === '');
     check('no script errors', C.errs.length === 0, C.errs.join(' | '));
   }
+  console.log('\nv27: body stages for the women plan');
+  {
+    const seed = { d: {}, w: { '2026-11-30': 62 }, bf: { '2026-11-30': 27 }, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30', sex: 'f', height: 165 }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 19], seed }); await sleep(1500);
+    C.w.eval("showTab('body')"); await sleep(300);
+    const steps = [...C.d.querySelectorAll('.ph-step b')].map(b => b.textContent).join(' ');
+    check('her ladder runs 27 → 19%, not down to 9', /^27% 24% 22% 21% 20% 19%$/.test(steps), steps);
+    const abs = C.d.getElementById('abs').textContent;
+    check('her goal is 20% and no male numbers show', /20%/.test(abs) && !/10%|six-pack/i.test(abs) && !/\b(9|10|11|12|13)% —/.test(abs), abs.slice(0, 160));
+    const pj = C.w.eval('projection()');
+    check('milestone dates are worked out from her lean mass', pj.out.length === 5 && pj.out[3].bf === 20 && Math.abs(pj.out[3].targetW - 62 * 0.73 / 0.8) < 0.05, JSON.stringify(pj.out[3]));
+    check('FFMI note uses the women reference', /17/.test(C.d.getElementById('frame').textContent) && !/22 and up/.test(C.d.getElementById('frame').textContent), C.d.getElementById('frame').textContent.slice(-150));
+    const es = boot({ now: [2026, 12, 1, 19], seed: { ...seed, opt: { ...seed.opt, lang: 'es' } } }); await sleep(1500);
+    es.w.eval("showTab('body')"); await sleep(300);
+    check('her stages are translated', /Contorno/.test(es.d.querySelector('.ph-steps').textContent) && !/Ab outline|Tighter|Lines|This is the goal|Waist tightens/.test(es.d.querySelector('.ph-steps').textContent + es.d.getElementById('abs').textContent), es.d.querySelector('.ph-steps').textContent);
+    const M = boot({ now: [2026, 12, 1, 19], seed: { ...seed, opt: { start: '2026-11-30' }, w: { '2026-11-30': 80.4 }, bf: { '2026-11-30': 14.3 } } }); await sleep(1500);
+    check('the men ladder is unchanged', M.w.eval("stages().map(s=>s.bf).slice(1).join()") === '13,12,11,10,9' && M.w.eval('goalBf()') === 10);
+    check('no script errors', C.errs.length + es.errs.length + M.errs.length === 0, C.errs.concat(es.errs, M.errs).join(' | '));
+  }
   done();
 })();

@@ -368,6 +368,8 @@ Object.assign(I18N.es,{"Spotify playlist": "Lista de Spotify", "Save": "Guardar"
 Object.assign(I18N.ja,{"Spotify playlist": "Spotifyのプレイリスト", "Save": "保存", "Open playlist": "プレイリストを開く", "Add your playlist": "プレイリストを追加", "That is not a Spotify link. In Spotify: Share, then Copy link.": "Spotifyのリンクではありません。Spotifyで「シェア」→「リンクをコピー」。"});
 Object.assign(I18N.es,{'Plan for':'Plan para','Men':'Hombres','Women':'Mujeres','Glutes + Shoulders':'Glúteos + hombros','Back + Hamstrings':'Espalda + isquios','Legs + Glutes':'Piernas + glúteos','Glutes':'Glúteos'});
 Object.assign(I18N.ja,{'Plan for':'プラン','Men':'男性','Women':'女性','Glutes + Shoulders':'臀筋＋肩','Back + Hamstrings':'背中＋ハムストリングス','Legs + Glutes':'脚＋臀筋','Glutes':'臀筋'});
+Object.assign(I18N.es,{"Waist tightens": "La cintura se afina", "Midsection flatter, clothes fit differently.": "Abdomen más plano, la ropa queda distinta.", "Ab outline appears": "Aparece el contorno del abdomen", "Upper lines show in good light.": "Las líneas superiores se ven con buena luz.", "Abs in good light": "Abdominales con buena luz", "Clear lines when tensed.": "Líneas claras al contraer.", "Abs visible": "Abdominales visibles", "Past the goal. Hold it, do not go lower.": "Más allá del objetivo. Mantenlo, no bajes más.", "Toward visible abs (20%)": "Hacia unos abdominales visibles (20%)", "Soft midsection. The shape is there, the lines are not yet.": "Abdomen blando. La forma está, las líneas todavía no.", "Tighter": "Más firme", "Waist pulls in. Shoulders and glutes start to show shape.": "La cintura se recoge. Hombros y glúteos empiezan a marcar forma.", "Ab outline": "Contorno", "Upper ab lines in good light. Legs look firmer.": "Líneas superiores con buena luz. Las piernas se ven más firmes.", "Lines": "Líneas", "Clear ab lines when tensed. Glutes sit higher and rounder.": "Líneas claras al contraer. Glúteos más altos y redondos.", "Abs visible standing relaxed. This is the goal.": "Abdominales visibles de pie y relajada. Este es el objetivo.", "Lean and defined at rest. Past the goal. Hold it, do not go lower.": "Definida en reposo. Más allá del objetivo. Mantenlo, no bajes más."});
+Object.assign(I18N.ja,{"Waist tightens": "ウエストが締まる", "Midsection flatter, clothes fit differently.": "お腹まわりが平らになり、服のフィット感が変わる。", "Ab outline appears": "腹筋の輪郭が出る", "Upper lines show in good light.": "良い光で上のラインが見える。", "Abs in good light": "良い光で腹筋", "Clear lines when tensed.": "力を入れるとラインがはっきり出る。", "Abs visible": "腹筋が見える", "Past the goal. Hold it, do not go lower.": "目標の先。維持する。これ以上は落とさない。", "Toward visible abs (20%)": "腹筋が見えるまで（20%）", "Soft midsection. The shape is there, the lines are not yet.": "お腹まわりはまだ柔らかい。形はあるが、ラインはまだ。", "Tighter": "引き締まる", "Waist pulls in. Shoulders and glutes start to show shape.": "ウエストが締まる。肩とお尻に形が出始める。", "Ab outline": "輪郭", "Upper ab lines in good light. Legs look firmer.": "良い光で上のラインが見える。脚が引き締まって見える。", "Lines": "ライン", "Clear ab lines when tensed. Glutes sit higher and rounder.": "力を入れるとラインがはっきり。お尻が高く丸くなる。", "Abs visible standing relaxed. This is the goal.": "力を抜いて立っても腹筋が見える。ここが目標。", "Lean and defined at rest. Past the goal. Hold it, do not go lower.": "力を抜いても引き締まっている。目標の先。維持する。これ以上は落とさない。"});
 Object.assign(I18N.es,{'Motivation audio':'Audio de motivación'}); Object.assign(I18N.ja,{'Motivation audio':'モチベーション音声'});
 Object.assign(I18N.es,{'Set 1':'Serie 1','Then':'Después'}); Object.assign(I18N.ja,{'Set 1':'1セット目','Then':'以降'});
 Object.assign(I18N.es,{"Session score": "Puntuación", "Sets done": "Series hechas", "Rest discipline": "Disciplina de descanso", "Flow between lifts": "Fluidez entre ejercicios", "between sets": "entre series", "plan": "plan", "longest gap": "pausa más larga", "sets per 10 min": "series cada 10 min", "Timeline": "Cronología", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "Cada marca es una serie que marcaste. Los huecos son descanso, preparación o cambio de ejercicio.", "Time between sets": "Tiempo entre series", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "Una barra por pausa, en orden. Incluye la propia serie. La línea blanca es el plan de ese ejercicio; las barras grises son cambios de ejercicio.", "Next time": "La próxima vez", "Last time": "La última vez", "Focus today": "Enfoque de hoy", "Session reviews": "Análisis de sesiones", "tap one to open it": "toca una para abrirla", "Start the session clock and tick each set as you finish it. Your first review appears here.": "Inicia el reloj de sesión y marca cada serie al terminarla. Tu primer análisis aparecerá aquí.", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "Sesión limpia: lista completa y descansos según el plan. Mismo ritmo la próxima vez, y más peso donde llegaste al tope del rango.", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "La puntuación es mitad series hechas, 30% mantener los descansos cerca del plan y 20% no parar entre ejercicios. Se basa en tus toques, así que marca cada serie en cuanto la termines."});
@@ -1574,15 +1576,15 @@ function renderDay(){
   }else{
     $('m7').textContent=pj.comp.bf.toFixed(1)+'% '+t('now')+' · '+t(pj.measured?'measured':'planned')+' '+pj.rate.toFixed(2)+' kg/wk';
     /* progress from the starting reading toward 10% */
-    const goalW=pj.comp.lean/0.90;
+    const goalW=pj.comp.lean/(1-goalBf()/100);
     const bfKeys=Object.keys(state.bf||{}).filter(x=>state.w[x]).sort();
     const startW=state.w[bfKeys[0]];
     const pct=Math.max(0,Math.min(100, (startW-pj.comp.w)/Math.max(0.1,startW-goalW)*100));
     const head=document.createElement('div'); head.className='mbar';
-    head.innerHTML='<div class="lab"><span class="n">'+t('Toward a visible six-pack (10%)')+'</span><span class="v">'+
+    head.innerHTML='<div class="lab"><span class="n">'+t(isF()?'Toward visible abs (20%)':'Toward a visible six-pack (10%)')+'</span><span class="v">'+
       Math.round(pct)+'%</span></div><div class="track"><i class="'+(pct>=100?'full':'')+'" style="width:'+pct+'%"></i></div>'+
       '<div class="s" style="margin-top:7px">'+pj.comp.fat.toFixed(1)+(LANG==='ja'?' kg 脂肪 · ':LANG==='es'?' kg de grasa · ':' kg fat · ')+pj.comp.lean.toFixed(1)+
-      (LANG==='ja'?' kg 除脂肪。この除脂肪体重を保つことが、ただ小さくなるのではなくシックスパックになる条件だ。':LANG==='es'?' kg magros. Mantener esa masa magra es lo que hace de esto un six-pack y no solo una versión más pequeña de ti.':' kg lean. Holding that lean mass is what makes this a six-pack rather than just a smaller you.')+'</div>';
+      (isF() ? (LANG==='ja'?' kg 除脂肪。この除脂肪体重を保つことが、ただ小さくなるのではなく引き締まった体になる条件だ。':LANG==='es'?' kg magros. Mantener esa masa magra es lo que te deja definida y no solo más pequeña.':' kg lean. Holding that lean mass is what makes you look toned rather than just smaller.') : (LANG==='ja'?' kg 除脂肪。この除脂肪体重を保つことが、ただ小さくなるのではなくシックスパックになる条件だ。':LANG==='es'?' kg magros. Mantener esa masa magra es lo que hace de esto un six-pack y no solo una versión más pequeña de ti.':' kg lean. Holding that lean mass is what makes this a six-pack rather than just a smaller you.'))+'</div>';
     $('abs').appendChild(head);
     pj.out.forEach(m=>{
       const el=document.createElement('div'); el.className='row'+(m.hit?' done':'');
@@ -1820,6 +1822,16 @@ const MILESTONES = [
   {bf:10, label:'Six-pack visible',      note:'Showing most of the time. This is the goal.'},
   {bf:9,  label:'Defined at rest',       note:'Obliques start to show.'}
 ];
+/* Women carry more essential fat, so the same look sits about ten points higher and the plan stops at 19%. */
+const MILESTONES_F = [
+  {bf:24, label:'Waist tightens',     note:'Midsection flatter, clothes fit differently.'},
+  {bf:22, label:'Ab outline appears', note:'Upper lines show in good light.'},
+  {bf:21, label:'Abs in good light',  note:'Clear lines when tensed.'},
+  {bf:20, label:'Abs visible',        note:'Showing most of the time. This is the goal.'},
+  {bf:19, label:'Defined at rest',    note:'Past the goal. Hold it, do not go lower.'}
+];
+const miles = ()=> isF() ? MILESTONES_F : MILESTONES;
+const goalBf = ()=> isF() ? 20 : 10;
 /* height in cm — a fixed fact about the frame, kept in opt so restarts and resets leave it alone */
 const heightCm = ()=>{ const h=+(state.opt&&state.opt.height); return (h>=120&&h<=230)?h:(isF()?163:186); };
 function renderFrame(){
@@ -1831,13 +1843,14 @@ function renderFrame(){
   let h=cell((w/(hm*hm)).toFixed(1),'BMI');
   if(c){
     const ffmi=c.lean/(hm*hm);
-    const need=Math.max(0, 21*hm*hm-c.lean);
+    const FA=isF()?17:20, FT=isF()?19:22, FG=isF()?18:21;
+    const need=Math.max(0, FG*hm*hm-c.lean);
     h+=cell(c.lean.toFixed(1)+' kg','Lean mass')+cell(ffmi.toFixed(1),'FFMI');
     h+=`<div class="note">${LANG==='ja'
-      ? `FFMIは身長に対する筋肉量。20は平均的なトレーニング経験者、22以上ははっきり筋肉質に見える。${need>0.05?`身長${heightCm()}cmでは、21まで除脂肪体重があと${need.toFixed(1)}kg。`:'すでに21以上。'}`
+      ? `FFMIは身長に対する筋肉量。${FA}は平均的なトレーニング経験者、${FT}以上ははっきり筋肉質に見える。${need>0.05?`身長${heightCm()}cmでは、${FG}まで除脂肪体重があと${need.toFixed(1)}kg。`:`すでに${FG}以上。`}`
       : LANG==='es'
-      ? `FFMI es músculo en relación con tu altura: 20 es un cuerpo entrenado normal, 22 o más se ve claramente musculoso. ${need>0.05?`A ${heightCm()} cm, 21 son ${need.toFixed(1)} kg más de masa magra.`:'Ya estás en 21 o más.'}`
-      : `FFMI is muscle for your height: 20 is an average trained build, 22 and up reads as clearly muscular. ${need>0.05?`At ${heightCm()} cm, 21 is ${need.toFixed(1)} kg more lean mass.`:'You are at 21 or above.'}`}</div>`;
+      ? `FFMI es músculo en relación con tu altura: ${FA} es un cuerpo entrenado normal, ${FT} o más se ve claramente musculoso. ${need>0.05?`A ${heightCm()} cm, ${FG} son ${need.toFixed(1)} kg más de masa magra.`:`Ya estás en ${FG} o más.`}`
+      : `FFMI is muscle for your height: ${FA} is an average trained build, ${FT} and up reads as clearly muscular. ${need>0.05?`At ${heightCm()} cm, ${FG} is ${need.toFixed(1)} kg more lean mass.`:`You are at ${FG} or above.`}`}</div>`;
   }
   el.innerHTML=h;
 }
@@ -1856,7 +1869,7 @@ function lossRate(){
 function projection(){
   const c=latestComp(); if(!c) return null;
   const {rate, measured}=lossRate();
-  const out=MILESTONES.map(m=>{
+  const out=miles().map(m=>{
     const targetW=c.lean/(1-m.bf/100);
     const lose=c.w-targetW;
     if(lose<=0.05) return {...m, targetW, lose:0, hit:true};
@@ -2188,7 +2201,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 26 · 30 Nov 2026';
+  ver.textContent='Version 27 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2962,7 +2975,16 @@ const STAGES=[
   {bf:10,   t:'Visible',    see:'Six-pack standing relaxed. Obliques. This is the goal.'},
   {bf:9,    t:'Defined',    see:'Cut at rest, serratus showing. Past the goal — hold it, do not chase it.'}
 ];
-let stageSel=null;
+const STAGES_F=[
+  {bf:26, t:'Now',        see:'Soft midsection. The shape is there, the lines are not yet.'},
+  {bf:24, t:'Tighter',    see:'Waist pulls in. Shoulders and glutes start to show shape.'},
+  {bf:22, t:'Ab outline', see:'Upper ab lines in good light. Legs look firmer.'},
+  {bf:21, t:'Lines',      see:'Clear ab lines when tensed. Glutes sit higher and rounder.'},
+  {bf:20, t:'Visible',    see:'Abs visible standing relaxed. This is the goal.'},
+  {bf:19, t:'Defined',    see:'Lean and defined at rest. Past the goal. Hold it, do not go lower.'}
+];
+const stages = ()=> isF() ? STAGES_F : STAGES;
+let stageSel=null, stageSex=null;
 /* ===================== anatomy: one human figure, three uses =====================
    A tall (8-head) front and back figure drawn as the LEFT half only and mirrored.
    Regions are keyed by muscle group so the same drawing serves the physique ladder
@@ -3044,17 +3066,18 @@ function renderPhysique(){
   const sessionsDone=Object.keys(state.d||{}).filter(k=>Object.values(state.d[k].sets||{}).some(v=>v.some(Boolean))).length;
   /* which stage are you at now? the first whose bf you have reached */
   let cur=0;
-  if(c){ STAGES[0].bf=Math.round(c.bf*10)/10; STAGES.forEach((s,i)=>{ if(c.bf<=s.bf) cur=i; }); }
+  const SG=stages(); if(stageSex!==isF()){ stageSex=isF(); stageSel=null; }
+  if(c){ SG[0].bf=Math.round(c.bf*10)/10; SG.forEach((s,i)=>{ if(c.bf<=s.bf) cur=i; }); }
   if(stageSel===null) stageSel=cur;
-  const i=Math.max(0,Math.min(STAGES.length-1,stageSel));
-  const st=STAGES[i], f=i/(STAGES.length-1);
+  const i=Math.max(0,Math.min(SG.length-1,stageSel));
+  const st=SG[i], f=i/(SG.length-1);
   /* sessions + date for this stage from the live projection */
   let when='', sess='', togo='';
   if(pj && i>0){
     const m=pj.out.find(x=>x.bf===st.bf);
     if(m){ if(m.hit){ when='reached'; } else { when=m.when.toLocaleDateString(LOCALE(),{day:'numeric',month:'short'}); sess='~'+(sessionsDone+Math.round(m.weeks*3))+' '+t('sessions'); togo=m.lose.toFixed(1)+' '+t('kg of fat to go'); } }
   }
-  $('m11').textContent = c ? (cur===0?t('you are at the start'):t('you are at stage')+' '+(cur+1)+' '+t('of')+' '+STAGES.length) : t('needs a reading');
+  $('m11').textContent = c ? (cur===0?t('you are at the start'):t('you are at stage')+' '+(cur+1)+' '+t('of')+' '+SG.length) : t('needs a reading');
   host.innerHTML=`
     <div class="ph-wrap">
       <div class="ph-fig">${silhouette(f)}</div>
@@ -3064,8 +3087,8 @@ function renderPhysique(){
         <div class="ph-meta">${i===cur? '<span class="ph-here">'+t('You are here')+'</span>' : (when==='reached'? '<span class="ph-here">'+t('Reached')+'</span>' : (when? '<span><b>'+when+'</b> '+t('at your current rate')+'</span><span>'+sess+'</span><span>'+togo+'</span>' : ''))}</div>
       </div>
     </div>
-    <input type="range" id="phRange" min="0" max="${STAGES.length-1}" step="1" value="${i}" aria-label="Stage">
-    <div class="ph-steps">${STAGES.map((s,x)=>`<button class="ph-step${x===i?' on':''}${x<=cur?' got':''}" data-i="${x}"><b>${s.bf}%</b><span>${t(s.t)}</span></button>`).join('')}</div>
+    <input type="range" id="phRange" min="0" max="${SG.length-1}" step="1" value="${i}" aria-label="Stage">
+    <div class="ph-steps">${SG.map((s,x)=>`<button class="ph-step${x===i?' on':''}${x<=cur?' got':''}" data-i="${x}"><b>${s.bf}%</b><span>${t(s.t)}</span></button>`).join('')}</div>
     <p class="hint">${t('A schematic of how the shape changes as fat comes off while lean mass holds — not a photo of you. Dates come from your weigh-in trend and move as you do.')}</p>`;
   const paintStage=(x)=>{ stageSel=x; renderPhysique(); };
   $('phRange').oninput=e=>paintStage(+e.target.value);
