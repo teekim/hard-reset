@@ -1043,7 +1043,7 @@ body.player-open #neonRail{display:none}
 .dog-item{cursor:pointer}
 .dog-item.done .t{color:var(--muted);text-decoration:line-through}
 .dog-goal{display:block;font-size:13px;color:var(--bone);margin-top:3px}
-.dog-ph{width:52px;height:52px;border-radius:var(--r-sm);object-fit:cover;flex:none}
+.dog-ph{width:64px;height:64px;border-radius:var(--r-sm);object-fit:cover;flex:none}
 .dog-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;padding:14px}
 .dog-grid i{aspect-ratio:1;border-radius:var(--r-xs);background:#1B1C21;border:1px solid var(--line-soft)}
 .dog-grid i.part{background:rgba(255,42,60,.35)}

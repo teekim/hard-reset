@@ -1730,7 +1730,20 @@ D3('Dog','Perro','犬'); D3("Today's training",'Entrenamiento de hoy','今日の
 D3('Dog session','Sesión del perro','犬のセッション'); D3('Rules for a Shiba','Reglas para un Shiba','柴犬のルール'); D3('Restart dog plan from today','Reiniciar el plan del perro desde hoy','犬のプランを今日からやり直す');
 D3('Week by week','Semana a semana','週ごとの流れ'); D3('90 days','90 días','90日間'); D3('Dog name','Nombre del perro','犬の名前'); D3('streak','racha','連続'); D3('This week','Esta semana','今週'); D3('Shiba Inu','Shiba Inu','柴犬');
 D3('days trained','días entrenados','日トレーニング済み');
-const DOG_PHOTO={/*DOG_PHOTOS*/};
+const DOG_PHOTO={   /* AI pictures made from two photos on Tequila's own Instagram, 30 Nov */
+  att:'hf_20261130_143032_d90a4032-5076-4c6c-b5b7-f5d29399ed41.png',
+  sit:'hf_20261130_143033_355d8da4-5d08-47f8-ae98-0ea084e32b71.png',
+  down:'hf_20261130_143034_85320953-6d80-4f3f-8149-3f5a1c8ec234.png',
+  stay:'hf_20261130_143044_c7f7a636-8684-4deb-87bf-01bf8fb3db39.png',
+  come:'hf_20261130_143030_157614cc-d701-437e-bd6a-e6178832d54b.png',
+  lead:'hf_20261130_143031_8ede4d63-a482-48b7-82c8-3c56d526dd04.png',
+  leave:'hf_20261130_143032_9bcd26d6-d1f3-4a80-b4d9-fe762fa7285f.png',
+  drop:'hf_20261130_143039_dcaad9d7-f31f-47dc-ab35-3afa57299975.png',
+  place:'hf_20261130_143038_a57fffa3-0e8a-4585-868f-9edfd9cdad83.png',
+  wait:'hf_20261130_143037_c0fe872b-f3f3-4a44-9b17-fe8cf796a5e8.png',
+  heel:'hf_20261130_143036_e9fef37c-de18-4976-bf10-22f24544650c.png',
+  calm:'hf_20261130_143038_5729db65-d531-4d6a-a23f-2005c3ead4f5.png'
+};
 function dogState(){ const g=(state.dog&&typeof state.dog==='object')?state.dog:{}; return { start:g.start||null, name:(g.name||'Tequila'), d:g.d||{} }; }
 function dogWrite(fn){ if(!state.dog||typeof state.dog!=='object') state.dog={}; if(!state.dog.d) state.dog.d={}; fn(state.dog); save(); }
 const dogText = str => t(str).replace(/\{dog\}/g, dogState().name);
@@ -2323,7 +2336,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 28 · 30 Nov 2026';
+  ver.textContent='Version 29 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{

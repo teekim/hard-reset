@@ -641,5 +641,18 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('every dog string exists in Spanish and Japanese', missing.length === 0, missing.join(' | '));
     check('no script errors', C.errs.length + W.errs.length === 0, C.errs.concat(W.errs).join(' | '));
   }
+  console.log('\nv29: photos of Tequila on the drills');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 19], seed }); await sleep(1500);
+    C.w.eval("showTab('dog')"); await sleep(100);
+    const miss = C.w.eval("Object.keys(DOG_DRILL).filter(k=>!DOG_PHOTO[k])");
+    check('every drill has a photo', miss.length === 0, miss.join(', '));
+    const im = [...C.d.querySelectorAll('#dogList img.dog-ph')];
+    check('the three drills of the day show their photo, the habits do not', im.length === 3 && /d90a4032/.test(im[0].getAttribute('src')), String(im.length));
+    im[0].onerror(); 
+    check('a photo that fails to load is removed', C.d.querySelectorAll('#dogList img.dog-ph').length === 2);
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
   done();
 })();
