@@ -1154,9 +1154,16 @@ function renderWarm(){
   const on=!!state.opt.warm;
   $('warmSw').checked=on;
   $('warmTxt').textContent=t(on?'On':'Off');
-  $('warm').hidden=!on;
-  if(!on) return;
+  const tog=$('warmTog');
+  tog.classList.toggle('off',!on); tog.disabled=!on;
+  if(!on){ $('warm').hidden=true; $('warmMeta').textContent=''; tog.setAttribute('aria-expanded','false'); return; }
   const k=ymd(sel), r=rec(k), s=sessionFor(sel), list=WARM[s.key]||WARM.return||[];
+  /* folds like the other sections: shut by choice, or by itself once every item is ticked */
+  const wDone=list.filter((w,n)=>r.warm[n]).length;
+  const shut = state.opt.warmShut===undefined ? (list.length>0 && wDone===list.length) : !!state.opt.warmShut;
+  $('warm').hidden=shut; tog.setAttribute('aria-expanded', String(!shut));
+  $('warmMeta').textContent=wDone+' / '+list.length;
+  tog.onclick=()=>{ state.opt.warmShut=!shut; save(); renderWarm(); };
   $('warm').innerHTML='';
   list.forEach((w,n)=>{
     const [nm,sub,secs]=w, done=!!r.warm[n];
@@ -2181,7 +2188,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 25 · 30 Nov 2026';
+  ver.textContent='Version 26 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2467,7 +2474,43 @@ const PHOTO={   /* second pass, 30 Nov: same shots, eyes on the lift instead of 
   'Hanging knee raise':'hf_20261130_120659_10c9f0a4-aa8c-43f1-8221-8452df7aa1aa.png'
 };
 /* the women's plan has its own model; until her pictures exist the pictogram shows instead of the owner */
-const PHOTO_F={/*PHOTOS_F*/}, VIDEO_F={/*VIDEOS_F*/};
+const PHOTO_F={   /* fictional model, neon UVX shoes, 30 Nov */
+  'Barbell hip thrust':'hf_20261130_132825_58f5887c-0c44-497b-9a21-6de91f64c4c5.png',
+  'Back squat':'hf_20261130_132823_8e551a13-1303-4719-8139-3eb4eefea6c4.png',
+  'Bulgarian split squat':'hf_20261130_132827_9e3d424b-ef3a-4f0f-a97b-2a2800402aad.png',
+  'Seated dumbbell shoulder press':'hf_20261130_132821_d6d740be-0891-4c64-a12c-ab3cf7f35d4f.png',
+  'Cable lateral raise':'hf_20261130_132826_c763998f-9208-46e2-b27a-6c862f276748.png',
+  'Incline dumbbell press':'hf_20261130_132821_1303c6ac-ea19-48c4-beed-8a9b9493dd15.png',
+  'Rope triceps pushdown':'hf_20261130_132824_34e06695-849f-4762-9b40-4c78dc31c561.png',
+  'Cable crunch':'hf_20261130_132819_41fcfee7-1513-4582-a78c-93aea142ee6d.png',
+  'Hanging knee raise':'hf_20261130_132821_56f4144e-cbca-4661-99e4-b3b27dc4b9b1.png',
+  'Weighted hanging knee raise':'hf_20261130_132821_56f4144e-cbca-4661-99e4-b3b27dc4b9b1.png',
+  'Pull-up or lat pulldown':'hf_20261130_132828_24d65925-a027-4b42-a6d6-50bbdf14402e.png',
+  'Seated cable row':'hf_20261130_132824_625aad14-efcb-4643-8f54-fa4153fd835d.png',
+  'Romanian deadlift':'hf_20261130_132826_6fcddf0b-fec4-49b0-aa18-e1fdf98481ce.png',
+  'Lying leg curl':'hf_20261130_132946_31489b55-a5cb-47fe-beb9-5dc8bcaa34dc.png',
+  'Face pull':'hf_20261130_132942_65993dac-79bd-4543-825a-2b6fc98f244b.png',
+  'Dumbbell curl':'hf_20261130_132947_eefa16fb-95ce-4fed-9e14-bb5ff177c27a.png',
+  'Seated calf raise':'hf_20261130_133352_005de992-7792-407c-8d85-e01626ca4c94.png',
+  'Seated calf raise — volume':'hf_20261130_133352_005de992-7792-407c-8d85-e01626ca4c94.png',
+  'Weighted decline sit-up':'hf_20261130_132938_0b41e91a-3557-4963-8301-063436de9939.png',
+  'Plank':'hf_20261130_133351_07f7c850-02b8-4d4e-9996-8abcf2a222e3.png',
+  'Leg press':'hf_20261130_132948_bd4b3729-2b05-4bce-909d-2732ed439584.png',
+  'Walking lunge':'hf_20261130_132945_7f4289a7-28d3-473a-8e42-e5e6362b6416.png',
+  'Leg extension':'hf_20261130_133336_2f7ef54a-c2fc-41a2-96a1-0bd0077ce091.png',
+  'Standing calf raise':'hf_20261130_133337_3e30d251-63b2-4ab9-833e-de6522b15255.png',
+  'Standing calf raise — heavy':'hf_20261130_133337_3e30d251-63b2-4ab9-833e-de6522b15255.png',
+  'Ab wheel rollout':'hf_20261130_132943_da543db8-5e6c-434d-8369-be0dc46887da.png',
+  'Hanging leg raise':'hf_20261130_132937_d62a41b8-541a-4f13-89c7-8a673f233f2b.png',
+  'Barbell bench press':'hf_20261130_132951_1b84e3b6-4865-409d-84e5-7336f1f83661.png',
+  'Barbell or chest-supported row':'hf_20261130_132951_9311af45-3162-4a00-a284-55c053aca00d.png',
+  'Hammer curl':'hf_20261130_132955_63a7d054-c1e8-406e-bb34-1a18df3c83e8.png',
+  'Easy movement 20–30 min':'hf_20261130_132950_82baf670-072e-4425-9a22-9f9811dd6d79.png',
+  'Hollow hold':'hf_20261130_132953_a069979d-210a-4781-8efe-434ff86beb4e.png',
+  'Reverse crunch':'hf_20261130_132954_0bfb267d-5443-48f5-b3da-5198f41e08d3.png',
+  'Side plank':'hf_20261130_132953_9fad96be-29f2-4ad6-a2b3-dde4a930aa40.png',
+  'Dead bug':'hf_20261130_132953_2c23d41f-6e03-432d-b643-7f7b264cf7fd.png'
+}, VIDEO_F={/*VIDEOS_F*/};
 const photoUrl = name => { const M=isF()?PHOTO_F:PHOTO; return M[name] ? PHOTO_BASE+M[name] : ''; };
 /* room backdrops: an empty industrial gym behind the whole app, and a hero picture behind the ring —
    the day's first lift on training days, the rack on rest days. Both only appear once they have loaded. */

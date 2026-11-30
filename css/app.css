@@ -1020,3 +1020,13 @@ video.lib-photo{background:#000}
 #neonRail b{position:absolute;right:0;width:3px;height:3px;border-radius:999px;background:#FFD0D4;box-shadow:0 0 6px var(--neon),0 0 12px var(--neon);animation:neonSpark .6s ease-out forwards}
 @keyframes neonSpark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 body.player-open #neonRail{display:none}
+
+/* v26: the warm-up title folds its list; the switch beside it still turns warm-ups on and off */
+.warm-tog{flex:1;display:flex;align-items:center;gap:8px;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.warm-tog h3{flex:1}
+.warm-tog .meta{font-size:12px;color:var(--muted)}
+.warm-tog .chev{margin:-4px 4px 0 2px}
+.warm-tog[aria-expanded="false"] .chev{transform:rotate(-45deg);margin-top:2px}
+.warm-tog.off{cursor:default} .warm-tog.off .chev{display:none}
+.warm-tog:focus-visible{outline:2px solid var(--bone);outline-offset:4px;border-radius:4px}
+#warm[hidden]{display:none}

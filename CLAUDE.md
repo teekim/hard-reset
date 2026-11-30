@@ -39,7 +39,7 @@ give it an icon, full-screen mode and offline shell.
 | exercise data | `PUSH/PULL/LEGS/REST/RETURN` — `E(name,sets,reps[3 phases],group,muscles[],cue)` |
 | `SESSION`, `sessionFor(d)` | weekday → session, overridable per day via `state.d[k].override`. A session done a day early (yesterday overridden to today's session, with sets ticked) turns today into recovery (`movedEarly`). The switcher row states the plan and keeps the six options behind Change (`swOpen`) |
 | week by week | `WEEKS` (13 entries: title, description, `rir`, `plus`, technique flags) → `weekPlan(i)`. `sessionFor(d)` = `weekAdjust(baseSessionFor(d), dayIndex(d))`: it returns the session with that week's set counts and a `tech[]` list per exercise (deload included), so every caller sees the same numbers. Week 1 is the plain plan. `renderWeeks()` draws the roadmap on Plan; the week card is the first row of `#work` |
-| women's plan | `state.opt.sex==='f'` (absent = men, so no migration). `isF()`, `W_PLAN` → `womenSessions()`: same days and session keys, glute/leg-biased split built only from existing lifts. Always go through `sessMap()` / `byKey()`, never the `_M` tables. `sexK(name)` scales starting loads, `targets()` gives kcal/protein (men fixed 2450/2050/175; women Mifflin-St Jeor from weight and height, age taken as 30, 15% under maintenance, floors 1400/1300), `nums()` swaps the men's numbers in translated text, `portion()` scales grams in meal lines. `PHOTO_F`/`VIDEO_F` hold her model's media; empty entries fall back to the pictogram, never to the owner's photos. Switch: `#sexSw` at the bottom of Plan. Not adapted yet: Body ladder stages and FFMI note use male body-fat numbers |
+| women's plan | `state.opt.sex==='f'` (absent = men, so no migration). `isF()`, `W_PLAN` → `womenSessions()`: same days and session keys, glute/leg-biased split built only from existing lifts. Always go through `sessMap()` / `byKey()`, never the `_M` tables. `sexK(name)` scales starting loads, `targets()` gives kcal/protein (men fixed 2450/2050/175; women Mifflin-St Jeor from weight and height, age taken as 30, 15% under maintenance, floors 1400/1300), `nums()` swaps the men's numbers in translated text, `portion()` scales grams in meal lines. `PHOTO_F` holds 32 pictures of a fictional model (neon shoes marked UVX, the owner's event brand) for all 35 names; `VIDEO_F` is still empty, so her player shows the photo. A missing entry falls back to the pictogram, never to the owner's photos. Switch: `#sexSw` at the bottom of Plan. Not adapted yet: Body ladder stages and FFMI note use male body-fat numbers |
 | scroll neon | `#neonRail` (end of app.js): a rail on the right edge that glows and throws sparks while the page scrolls. No pointer events, hidden in the player, off with reduced motion |
 | `WARM`, `DAILY`, `mealsFor()`, `GYM` | warm-ups; habits (sub-text may be a function of (isTrain, phase)); meals come from slot pools `TB/TL/TD/TS` (training) and `RB/RL/RD/RS` (rest), indexed by the day's position in the plan. Pool sizes are coprime, so all 90 days differ; keep new items within ~30 kcal of their slot so any combination scores the same. Sunday dinner is the free meal; gym 20:00 |
 | `MCOL` | one colour per muscle group — rows (`--mg`), player chips, load bars, heatmap, today strip. Never reuse the session accents for this |
@@ -66,7 +66,7 @@ give it an icon, full-screen mode and offline shell.
 | frame | `heightCm()` (`state.opt.height`, default 186) + `renderFrame()` → BMI, lean mass, FFMI under the weigh-in inputs |
 | resets | session / day / all, `restartFromToday()` |
 
-State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},ev[],steps,override,randomEx}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut,height,spotify,sex}, savedAt }`
+State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},ev[],steps,override,randomEx}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,warmShut,voice,lang,nnShut,height,spotify,sex}, savedAt }`
 
 ## Languages
 
@@ -80,6 +80,7 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 
 - Today / Plan / Body / Food tabs. Each tab has one bold element (session ring, 90 grid, weight chart); keep everything else quiet.
 - Timer + tab bar are fixed in `#dock`. Idle, the timer is one row (time, label, `#tmMore`, Start); presets, Voice and Reset show only with `#timer.open`. While the timer runs it is one row too: time, label, −15, +15, Pause. Do not add more.
+- Warm-up header: `#warmTog` (title, done count, chevron) folds the list via `state.opt.warmShut` and folds itself when every item is ticked; the `#warmSw` switch beside it turns warm-ups on or off. Keep both.
 - Today header carries the `#journey` strip (day N of 90, three phase segments). Library groups on Plan are folded `button.lib-g` + `.lib-set`.
 - Do not reintroduce tracked-out all-caps labels on small text; display caps are only for `.disp` headings.
 - Every exercise row is rendered inside `#work` and must keep its ids/classes (`.pip`, `.load input`, `.stp`, `.exhead`) — tests and the swipe guard depend on them.

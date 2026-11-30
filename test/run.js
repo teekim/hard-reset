@@ -558,12 +558,36 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('her food targets come from height and weight', T.train >= 1400 && T.train < 2450 && T.rest < T.train && T.p >= 90 && T.p < 175, JSON.stringify(T));
     const kc = C.w.eval('mealsFor(sel)').reduce((a, m) => a + m[3], 0);
     check('a full day of her meals lands on her target', Math.abs(kc - T.train) <= 130, kc + ' vs ' + T.train);
-    check('no photo of the owner in the women plan', C.w.eval("photoUrl('Back squat')") === '' && !C.d.querySelector('#work img[src*="2cf2ad80"]'));
+    check('no photo of the owner in the women plan', /8e551a13/.test(C.w.eval("photoUrl('Back squat')")) && !C.d.querySelector('#work img[src*="2cf2ad80"]'));
     const sug = C.w.eval("suggest('Back squat','8–10').base");
     C.click(C.d.querySelector('#sexSw [data-s="m"]')); await sleep(SETTLE);
     check('switching back restores the men plan', /bench/i.test(first()) && saved().sex === undefined && C.w.eval('targets().train') === 2450, first());
     check('her starting loads are lighter', sug < C.w.eval("suggest('Back squat','8–10').base"), String(sug));
     check('neon scroll rail exists', !!C.d.getElementById('neonRail'));
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
+  console.log('\nv26: warm-up folds');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30', warm: true }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 19], seed }); await sleep(1500);
+    const tog = C.d.getElementById('warmTog');
+    check('warm-up is on, open and has a fold control', !C.d.getElementById('warm').hidden && C.d.querySelectorAll('#warm .row').length > 3 && tog.getAttribute('aria-expanded') === 'true' && !tog.hidden);
+    C.click(tog); await sleep(SETTLE);
+    check('tapping the title folds the list but keeps warm-up on', C.d.getElementById('warm').hidden && tog.getAttribute('aria-expanded') === 'false' && JSON.parse(C.db['hardreset-v4']).opt.warm === true && C.d.getElementById('warmSw').checked);
+    check('folded header shows how many are done', /0 \/ \d/.test(C.d.getElementById('warmMeta').textContent), C.d.getElementById('warmMeta').textContent);
+    C.click(C.d.getElementById('warmTog')); await sleep(SETTLE);
+    check('tapping again opens it', !C.d.getElementById('warm').hidden);
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
+  console.log('\nv26: her photos');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30', sex: 'f' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 19], seed }); await sleep(1500);
+    const miss = C.w.eval("allExercises().map(e=>e.n).filter(n=>!photoUrl(n))");
+    check('every exercise has a photo of her', miss.length === 0, miss.join(', '));
+    const own = C.w.eval("allExercises().map(e=>e.n).filter(n=>PHOTO[n] && photoUrl(n)===PHOTO_BASE+PHOTO[n])");
+    check('none of them is the owner photo', own.length === 0, own.join(', '));
+    check('no clips for her yet, so the player shows the photo', C.w.eval("videoUrl('Back squat')") === '');
     check('no script errors', C.errs.length === 0, C.errs.join(' | '));
   }
   done();
