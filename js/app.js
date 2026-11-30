@@ -1667,7 +1667,127 @@ function renderDay(){
   const first=Object.keys(state.w).sort()[0];
   $('delta').textContent=(first&&state.w[k])?((state.w[k]-state.w[first])>0?'+':'')+(state.w[k]-state.w[first]).toFixed(1)+' kg '+t('since your first weigh-in'):'';
 }
-function renderAll(){ renderPunch(); renderDay(); renderWeeks(); tickSession(); renderReviews(); paintMusic(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
+/* ===================== dog training =====================
+   A second 90-day plan in its own tab, for the owner's Shiba, Tequila: obedience for a dog that
+   already knows the basics. Reliability is built the usual way: duration, then distance, then
+   distraction, then the street. It keeps its own log in state.dog so it never touches the lifting log.
+   state.dog = { start:'ymd', name, d:{[ymd]:[bool × 5]} }   (three drills + two daily habits)
+   Every string is registered in all three languages where it is written (D3), so nothing can be missed. */
+const D3=(en,es,ja)=>{ if(!(en in I18N.es)) I18N.es[en]=es; if(!(en in I18N.ja)) I18N.ja[en]=ja; return en; };
+const DOG_DRILL={
+  att:  [D3('Attention','Atención','アテンション'), D3('Say {dog} once. The moment the eyes meet yours, say “yes” and treat. Never repeat the name.','Di {dog} una vez. En cuanto te mire a los ojos, di «sí» y premia. Nunca repitas el nombre.','{dog}と一度だけ呼ぶ。目が合った瞬間に「イエス」と言っておやつ。名前は繰り返さない。')],
+  sit:  [D3('Sit','Sienta','おすわり'), D3('One cue, one time. Reward only when the bottom is down and stays down until you release.','Una orden, una vez. Premia solo cuando el trasero está en el suelo y se queda hasta que liberas.','合図は一度だけ。お尻が床につき、解除するまで動かないときだけ褒める。')],
+  down: [D3('Down','Tumba','ふせ'), D3('From a sit, cue once. Reward on the floor between the paws so the elbows stay down.','Desde sentado, una orden. Premia en el suelo entre las patas para que los codos no se levanten.','おすわりから合図は一度。肘が浮かないよう、前足の間の床でおやつをあげる。')],
+  stay: [D3('Stay','Quieto','まて'), D3('Cue, pause, walk back to the dog, then reward. Always go back to reward. Do not call out of a stay.','Orden, pausa, vuelve hasta el perro y premia. Vuelve siempre tú a premiar. No lo llames desde el quieto.','合図、間をおく、犬のところへ戻ってから褒める。必ず自分が戻る。「まて」から呼び寄せない。')],
+  come: [D3('Recall','Llamada','おいで'), D3('Long line on. Say “come” once in a happy voice, reward generously at your feet, then let go again. Never call to end the fun.','Con la correa larga puesta. Di «ven» una vez con voz alegre, premia mucho a tus pies y vuelve a soltar. Nunca llames para acabar la diversión.','ロングリードをつけたまま。明るい声で「おいで」を一度、足元でたっぷり褒めて、また自由にする。楽しい時間を終わらせるために呼ばない。')],
+  lead: [D3('Loose lead','Correa floja','リードを張らない'), D3('The lead goes tight, you stop. It goes slack, you walk. Reward at your knee while the lead hangs loose.','La correa se tensa, te paras. Se afloja, andas. Premia junto a tu rodilla mientras cuelga floja.','リードが張ったら止まる。緩んだら歩く。リードが緩んでいる間に膝の横で褒める。')],
+  leave:[D3('Leave it','Déjalo','リーブイット'), D3('Cover the food and wait for the look away. Say “yes” and reward from the other hand, never with the item itself.','Tapa la comida y espera a que aparte la mirada. Di «sí» y premia con la otra mano, nunca con eso mismo.','食べ物を手で隠し、目をそらすのを待つ。「イエス」と言って反対の手から褒める。その物自体は与えない。')],
+  drop: [D3('Drop it','Suelta','ちょうだい'), D3('Trade the toy for a treat at the nose. Say “drop” as the mouth opens, then give the toy back.','Cambia el juguete por un premio en la nariz. Di «suelta» cuando abra la boca y devuélvele el juguete.','鼻先のおやつとおもちゃを交換。口が開く瞬間に「ちょうだい」と言い、そのあとおもちゃを返す。')],
+  place:[D3('Place','A tu sitio','ハウス（マット）'), D3('Send to the mat and reward lying down on it. The mat means stay there until released.','Mándalo a la manta y premia cuando esté tumbado en ella. La manta significa quedarse hasta que liberes.','マットへ送り、その上で伏せたら褒める。マットは「解除までそこにいる」という意味。')],
+  wait: [D3('Wait at doors','Espera en las puertas','ドアの前でまて'), D3('The door opens only while {dog} holds still. Movement closes it. Release with “okay”.','La puerta solo se abre mientras {dog} está quieto. Si se mueve, se cierra. Libera con «vale».','{dog}が動かない間だけドアが開く。動いたら閉める。「オーケー」で解除する。')],
+  heel: [D3('Heel','Junto','ヒール'), D3('Short stretches at your left knee, treat at the seam of your trousers. A few steps, then release to sniff.','Tramos cortos junto a tu rodilla izquierda, premio en la costura del pantalón. Unos pasos y libera para olfatear.','左膝の横で短い距離を歩き、ズボンの縫い目の位置でおやつ。数歩歩いたら解除して匂いを嗅がせる。')],
+  calm: [D3('Settle','Calma','落ち着く'), D3('On the mat with life going on around. Reward quiet looking around. No cues, just pay for calm.','En la manta con movimiento alrededor. Premia que mire tranquilo. Sin órdenes: solo paga la calma.','周りに動きがある中でマットの上に。静かに周りを見ていたら褒める。合図は出さず、落ち着きにだけ報酬を。')]
+};
+const DOG_WEEKS=[
+  {t:D3('Reset the basics','Repasar la base','基本をやり直す'), d:D3('One cue, one response. Find what {dog} will work for and stop repeating commands.','Una orden, una respuesta. Descubre por qué trabaja {dog} y deja de repetir órdenes.','合図は一度、反応も一度。{dog}が何のためなら動くかを見つけ、合図の繰り返しをやめる。'),
+   x:[['att',D3('10 reps indoors, no distractions','10 repeticiones en casa, sin distracciones','室内で10回、気が散るものなし')],['sit',D3('10 reps, release word every time','10 repeticiones, palabra de liberación siempre','10回、毎回解除の言葉を使う')],['lead',D3('5 minutes in the hallway or a quiet street','5 minutos en el pasillo o una calle tranquila','廊下か静かな道で5分')]]},
+  {t:D3('Duration','Duración','持続時間'), d:D3('Same cues, held longer. Add seconds, not distance.','Las mismas órdenes, más tiempo. Suma segundos, no distancia.','同じ合図を、より長く。距離ではなく秒数を足す。'),
+   x:[['sit',D3('Hold 10 seconds before the reward','Aguanta 10 segundos antes del premio','褒める前に10秒キープ')],['down',D3('Hold 10 seconds','Aguanta 10 segundos','10秒キープ')],['stay',D3('Build to 20 seconds, standing next to {dog}','Llega a 20 segundos, de pie junto a {dog}','{dog}の隣に立ったまま20秒まで伸ばす')]]},
+  {t:D3('Distance','Distancia','距離'), d:D3('Step away and come back. If {dog} breaks, halve the distance.','Aléjate y vuelve. Si {dog} se levanta, reduce la distancia a la mitad.','離れて、戻る。{dog}が動いたら距離を半分にする。'),
+   x:[['stay',D3('5 steps away and back, 5 reps','5 pasos y vuelta, 5 repeticiones','5歩離れて戻る、5回')],['place',D3('Send from 2 steps, hold 30 seconds','Envíalo desde 2 pasos, 30 segundos','2歩の距離から送り、30秒キープ')],['come',D3('Long line, 5 metres, 5 reps','Correa larga, 5 metros, 5 repeticiones','ロングリード、5メートル、5回')]]},
+  {t:D3('Impulse control','Autocontrol','衝動のコントロール'), d:D3('Food and doors are the two best teachers.','La comida y las puertas son los dos mejores maestros.','食べ物とドアが、いちばんの先生になる。'),
+   x:[['leave',D3('Covered food on the floor, 8 reps','Comida tapada en el suelo, 8 repeticiones','床の食べ物を手で隠して8回')],['wait',D3('Every door and every meal bowl today','Hoy en cada puerta y en cada comida','今日はすべてのドアと食事の前で')],['drop',D3('5 trades during play','5 intercambios durante el juego','遊びの中で5回交換')]]},
+  {t:D3('Outside, quiet places','Fuera, en sitios tranquilos','外の静かな場所で'), d:D3('Everything from weeks 1 to 4, moved outdoors. Expect it to fall apart at first. Lower the bar and pay well.','Todo lo de las semanas 1 a 4, en la calle. Al principio se desmorona. Baja el listón y paga bien.','1〜4週目の内容を外で行う。最初は崩れるもの。ハードルを下げて、しっかり褒める。'),
+   x:[['att',D3('10 reps on a quiet street','10 repeticiones en una calle tranquila','静かな道で10回')],['lead',D3('10 minutes, stop every time it goes tight','10 minutos, párate cada vez que se tense','10分、リードが張るたびに止まる')],['come',D3('Long line, 8 metres, 5 reps','Correa larga, 8 metros, 5 repeticiones','ロングリード、8メートル、5回')]]},
+  {t:D3('Recall week','Semana de la llamada','おいでの週'), d:D3('The one that matters most for a Shiba. The long line stays on all week.','La que más importa en un Shiba. La correa larga no se quita en toda la semana.','柴犬にとっていちばん大事な練習。今週はずっとロングリードをつけたまま。'),
+   x:[['come',D3('10 metres, 8 reps, the best treats you have','10 metros, 8 repeticiones, los mejores premios','10メートル、8回、いちばん良いおやつで')],['att',D3('Name once while {dog} is sniffing, 10 reps','El nombre una vez mientras {dog} olfatea, 10 repeticiones','{dog}が匂いを嗅いでいるときに名前を一度、10回')],['stay',D3('Stay, walk to the end of the line, return','Quieto, camina hasta el final de la correa y vuelve','まて、リードの端まで歩いて戻る')]]},
+  {t:D3('Distractions','Distracciones','気が散る状況'), d:D3('Add one distraction at a time: a toy, food on the ground, a person.','Añade una distracción cada vez: un juguete, comida en el suelo, una persona.','気が散るものは一度に一つだけ足す。おもちゃ、地面の食べ物、人。'),
+   x:[['leave',D3('Food on the ground on a walk, 5 passes','Comida en el suelo durante el paseo, 5 pasadas','散歩中に地面の食べ物の横を5回通る')],['sit',D3('Sit while a person walks past, 5 reps','Sentado mientras pasa una persona, 5 repeticiones','人が通り過ぎる間おすわり、5回')],['lead',D3('Past another dog, at a distance {dog} can handle','Junto a otro perro, a una distancia que {dog} tolere','他の犬の横を、{dog}が落ち着いていられる距離で通る')]]},
+  {t:D3('Longer stays','Quietos más largos','長いまて'), d:D3('One minute is the target. Build it in small steps.','El objetivo es un minuto. Constrúyelo poco a poco.','目標は1分。少しずつ伸ばす。'),
+   x:[['stay',D3('Down-stay 1 minute, you 5 steps away','Tumbado quieto 1 minuto, tú a 5 pasos','ふせでまて1分、5歩離れて')],['place',D3('On the mat for 3 minutes while you move around','En la manta 3 minutos mientras te mueves','自分が動き回る間、マットの上で3分')],['wait',D3('Wait at the kerb on every crossing','Espera en el bordillo en cada cruce','横断のたびに縁石で待つ')]]},
+  {t:D3('Easy week','Semana suave','軽めの週'), d:D3('Short, fun sessions. Only things {dog} gets right. Keep the streak, lower the effort.','Sesiones cortas y divertidas. Solo lo que {dog} hace bien. Mantén la racha, baja el esfuerzo.','短く楽しいセッション。{dog}が確実にできることだけ。連続は守り、負荷は下げる。'),
+   x:[['att',D3('5 easy reps','5 repeticiones fáciles','簡単に5回')],['come',D3('3 easy recalls, big reward','3 llamadas fáciles, gran premio','簡単なおいでを3回、大きなご褒美')],['calm',D3('5 minutes on the mat at home','5 minutos en la manta en casa','家でマットの上に5分')]]},
+  {t:D3('Heel','Junto','ヒール'), d:D3('Close walking for short stretches, then free to sniff. Sniffing is the reward.','Caminar pegado en tramos cortos y luego libre para olfatear. Olfatear es el premio.','短い距離をぴったり歩き、そのあと自由に匂いを嗅がせる。匂い嗅ぎがご褒美。'),
+   x:[['heel',D3('10 steps at the knee, 6 reps','10 pasos junto a la rodilla, 6 repeticiones','膝の横で10歩、6回')],['lead',D3('15 minutes, loose all the way','15 minutos, floja todo el tiempo','15分、最後までリードを緩めたまま')],['leave',D3('Walk past dropped food without a cue','Pasa junto a comida caída sin dar la orden','合図なしで落ちている食べ物の横を通る')]]},
+  {t:D3('Busy places','Sitios concurridos','人の多い場所'), d:D3('Station front, the park at the weekend, a café terrace. Stay far enough away that {dog} can still eat.','La estación, el parque en fin de semana, una terraza. Quédate lo bastante lejos para que {dog} aún acepte comida.','駅前、週末の公園、カフェのテラス。{dog}がおやつを食べられる距離を保つ。'),
+   x:[['calm',D3('10 minutes on the mat outside a café','10 minutos en la manta en una terraza','カフェの外でマットの上に10分')],['att',D3('10 reps in a busy place','10 repeticiones en un sitio concurrido','人の多い場所で10回')],['heel',D3('20 steps past people','20 pasos pasando junto a gente','人の横を20歩')]]},
+  {t:D3('Put it together','Unirlo todo','ひとつにまとめる'), d:D3('Chain the cues into one routine and reward only at the end.','Encadena las órdenes en una rutina y premia solo al final.','合図をつなげて一連の流れにし、最後にだけ褒める。'),
+   x:[['sit',D3('Sit, down, stay 30 seconds, come: one reward at the end','Sienta, tumba, quieto 30 segundos, ven: un premio al final','おすわり、ふせ、まて30秒、おいで。ご褒美は最後に一度')],['place',D3('Send to the mat from across the room, 2 minutes','Envíalo a la manta desde el otro lado de la sala, 2 minutos','部屋の反対側からマットへ送り、2分')],['come',D3('Recall away from play, 5 reps','Llamada en mitad del juego, 5 repeticiones','遊びの途中から呼び戻す、5回')]]},
+  {t:D3('Test week','Semana de prueba','テストの週'), d:D3('Run every cue once, cold, outdoors. Write down what held and what did not. That list is the next 90 days.','Haz cada orden una vez, en frío, en la calle. Apunta qué aguantó y qué no. Esa lista son los próximos 90 días.','すべての合図を、準備なしで、外で一度ずつ。できたこと、できなかったことを書き出す。それが次の90日の計画になる。'),
+   x:[['att',D3('Name once in a busy place: pass or not','El nombre una vez en un sitio concurrido: pasa o no','人の多い場所で名前を一度。できたか、できなかったか')],['stay',D3('Down-stay 1 minute outdoors','Tumbado quieto 1 minuto en la calle','外でふせのまて1分')],['come',D3('Recall on the long line past a distraction','Llamada con la correa larga junto a una distracción','気が散るものの横を通ってロングリードで呼び戻す')]]}
+];
+const DOG_HABITS=[
+  [D3('Walk','Paseo','散歩'), D3('30 minutes on a loose lead. Let {dog} sniff. That is the walk.','30 minutos con la correa floja. Deja que {dog} olfatee. Eso es el paseo.','リードを緩めて30分。{dog}に匂いを嗅がせる。それが散歩。')],
+  [D3('Two short sessions','Dos sesiones cortas','短いセッションを2回'), D3('5 minutes each. Stop while {dog} still wants more.','5 minutos cada una. Para cuando {dog} todavía quiera más.','1回5分。{dog}がまだやりたがっているうちに終える。')]
+];
+const DOG_RULES=[
+  D3('Short sessions. A Shiba quits when bored. Five minutes beats twenty.','Sesiones cortas. Un Shiba se planta cuando se aburre. Cinco minutos valen más que veinte.','セッションは短く。柴犬は飽きるとやめる。20分より5分。'),
+  D3('Pay well. Chicken or cheese outdoors, normal food indoors.','Paga bien. Pollo o queso en la calle, su comida normal en casa.','報酬はしっかり。外では鶏肉かチーズ、室内ではいつものフード。'),
+  D3('Say it once, wait, then reward or reset. No repeating, no scolding.','Dilo una vez, espera, y premia o vuelve a empezar. Sin repetir, sin regañar.','一度言って、待って、褒めるかやり直す。繰り返さない、叱らない。'),
+  D3('Outside fenced areas the long line stays on. Most Shibas are never safe off lead near roads.','Fuera de zonas valladas la correa larga no se quita. La mayoría de los Shiba nunca son fiables sueltos cerca de carreteras.','囲いのない場所ではロングリードを外さない。ほとんどの柴犬は、道路の近くでノーリードにできるほど確実にはならない。')
+];
+D3('Dog','Perro','犬'); D3("Today's training",'Entrenamiento de hoy','今日のトレーニング'); D3('Start a 5 min session','Empezar sesión de 5 min','5分のセッションを始める');
+D3('Dog session','Sesión del perro','犬のセッション'); D3('Rules for a Shiba','Reglas para un Shiba','柴犬のルール'); D3('Restart dog plan from today','Reiniciar el plan del perro desde hoy','犬のプランを今日からやり直す');
+D3('Week by week','Semana a semana','週ごとの流れ'); D3('90 days','90 días','90日間'); D3('Dog name','Nombre del perro','犬の名前'); D3('streak','racha','連続'); D3('This week','Esta semana','今週'); D3('Shiba Inu','Shiba Inu','柴犬');
+D3('days trained','días entrenados','日トレーニング済み');
+const DOG_PHOTO={/*DOG_PHOTOS*/};
+function dogState(){ const g=(state.dog&&typeof state.dog==='object')?state.dog:{}; return { start:g.start||null, name:(g.name||'Tequila'), d:g.d||{} }; }
+function dogWrite(fn){ if(!state.dog||typeof state.dog!=='object') state.dog={}; if(!state.dog.d) state.dog.d={}; fn(state.dog); save(); }
+const dogText = str => t(str).replace(/\{dog\}/g, dogState().name);
+function dogDayIndex(){ const g=dogState(); if(!g.start) return 0; const a=new Date(g.start+'T00:00:00'), b=new Date(ymd(new Date())+'T00:00:00'); return Math.max(0, Math.min(DAYS-1, Math.round((b-a)/86400000))); }
+const dogWeek = i => Math.min(DOG_WEEKS.length-1, Math.floor(i/7));
+function dogItems(i){ const w=DOG_WEEKS[dogWeek(i)]; return w.x.map(([k,goal])=>({k, name:DOG_DRILL[k][0], how:DOG_DRILL[k][1], goal})).concat(DOG_HABITS.map(h=>({k:'habit', name:h[0], how:h[1], goal:''}))); }
+const dogDone = k => { const a=dogState().d[k]; return Array.isArray(a) ? a.filter(Boolean).length : 0; };
+function dogStreak(){ let n=0; const d=new Date(); if(!dogDone(ymd(d))) d.setDate(d.getDate()-1); while(dogDone(ymd(d))>0 && n<400){ n++; d.setDate(d.getDate()-1); } return n; }
+function renderDog(){
+  const root=$('dogRoot'); if(!root) return;
+  const g=dogState(), i=dogDayIndex(), wk=dogWeek(i), W=DOG_WEEKS[wk], today=ymd(new Date());
+  const items=dogItems(i), ticks=(g.d[today]||[]), done=items.filter((x,n)=>ticks[n]).length;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const dayLine = LANG==='ja' ? `90日中 ${i+1}日目 · 第${wk+1}週` : LANG==='es' ? `Día ${i+1} de 90 · semana ${wk+1}` : `Day ${i+1} of 90 · week ${wk+1}`;
+  const trained=Object.keys(g.d).filter(k=>dogDone(k)>0).length;
+  let cells='';
+  if(g.start){ for(let n=0;n<DAYS;n++){ const k=ymd(addDays(new Date(g.start+'T00:00:00'),n)), c=dogDone(k); cells+=`<i class="${c>=5?'full':c>0?'part':''}${n===i?' now':''}"></i>`; } }
+  else { for(let n=0;n<DAYS;n++) cells+=`<i class="${n===0?'now':''}"></i>`; }
+  root.innerHTML=`
+    <header class="dog-head">
+      <div class="dog-id"><span class="disp dog-name">${esc(g.name)}</span><span class="dog-breed">${t('Shiba Inu')}</span></div>
+      <div class="dog-sub"><span>${dayLine}</span><span>${t('streak')} ${dogStreak()} d</span></div>
+      <div class="track"><i style="width:${(i+1)/DAYS*100}%"></i></div>
+    </header>
+    <section aria-labelledby="dg1">
+      <div class="sect-h"><h3 class="disp" id="dg1">${t("Today's training")}</h3><span class="meta" id="dogMeta">${done} / ${items.length}</span></div>
+      <div class="card" id="dogList">
+        <div class="row dog-week"><span class="txt"><span class="t">${t('This week')}: ${dogText(W.t)}</span><span class="s">${dogText(W.d)}</span></span></div>
+        ${items.map((x,n)=>`<label class="row dog-item${ticks[n]?' done':''}"><input type="checkbox" class="cb" data-n="${n}" ${ticks[n]?'checked':''}>
+          ${DOG_PHOTO[x.k]?`<img class="dog-ph" src="${PHOTO_BASE+DOG_PHOTO[x.k]}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+          <span class="txt"><span class="t">${dogText(x.name)}</span>${x.goal?`<span class="dog-goal">${dogText(x.goal)}</span>`:''}<span class="s">${dogText(x.how)}</span></span></label>`).join('')}
+      </div>
+      <button class="start-cta" id="dogGo">${t('Start a 5 min session')}</button>
+    </section>
+    <section aria-labelledby="dg2">
+      <div class="sect-h"><h3 class="disp" id="dg2">${t('90 days')}</h3><span class="meta">${trained} ${t('days trained')}</span></div>
+      <div class="card dog-grid" id="dogGrid">${cells}</div>
+    </section>
+    <section aria-labelledby="dg3">
+      <div class="sect-h"><h3 class="disp" id="dg3">${t('Week by week')}</h3></div>
+      <div class="card" id="dogWeeks">${DOG_WEEKS.map((w,n)=>`<div class="row dog-wk${n===wk?' cur':''}${n<wk?' past':''}"><span class="dog-wn mono">${n+1}</span><span class="txt"><span class="t">${dogText(w.t)}</span><span class="s">${dogText(w.d)}</span></span></div>`).join('')}</div>
+    </section>
+    <section aria-labelledby="dg4">
+      <div class="sect-h"><h3 class="disp" id="dg4">${t('Rules for a Shiba')}</h3></div>
+      <div class="card">${DOG_RULES.map(r=>`<div class="row"><span class="txt"><span class="s dog-rule">${dogText(r)}</span></span></div>`).join('')}</div>
+    </section>
+    <div class="musicset dog-set"><label for="dogName">${t('Dog name')}</label><div class="ms-in"><input id="dogName" type="text" maxlength="20" autocomplete="off" value="${esc(g.name)}"><button class="act" id="dogNameSave">${t('Save')}</button></div></div>
+    <div class="tools" id="dogTools"></div>`;
+  root.querySelectorAll('#dogList .cb').forEach(cb=>{ cb.onchange=()=>{ const n=+cb.dataset.n;
+    dogWrite(d=>{ if(!d.start) d.start=today; const a=Array.isArray(d.d[today])?d.d[today]:[]; while(a.length<items.length) a.push(false); a[n]=cb.checked; d.d[today]=a; });
+    renderDog(); }; });
+  $('dogGo').onclick=()=>{ startTimer(300, t('Dog session')); };
+  $('dogNameSave').onclick=()=>{ const v=$('dogName').value.trim().slice(0,20); dogWrite(d=>{ if(v) d.name=v; else delete d.name; }); flush(true); renderDog(); };
+  $('dogTools').appendChild(dangerBtn('Restart dog plan from today','Tap again — today becomes day 1',()=>{ dogWrite(d=>{ d.start=ymd(new Date()); }); flush(true); renderDog(); }));
+}
+
+function renderAll(){ renderDog(); renderPunch(); renderDay(); renderWeeks(); tickSession(); renderReviews(); paintMusic(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
 
 /* ===================== redesign: ring, tabs, swipe, charts ===================== */
 let pulsePip=null;
@@ -2049,7 +2169,9 @@ function resetDay(date){
   save(); flush(true); renderAll();
 }
 function resetAll(){
+  const keepDog=state.dog;   /* the dog plan has its own restart */
   state={ d:{}, w:{}, pb:{}, last:{}, hist:{}, bf:{}, opt:state.opt };
+  if(keepDog) state.dog=keepDog;
   save(); flush(true); sel=new Date(); renderAll();
 }
 /* two-tap confirmation — no native dialogs, which artifacts can block */
@@ -2201,7 +2323,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 27 · 30 Nov 2026';
+  ver.textContent='Version 28 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2231,6 +2353,7 @@ $('restore').onclick=()=>{
     const parsed=JSON.parse(txt);
     if(!parsed || typeof parsed!=='object' || !parsed.d) throw new Error('not a backup');
     state={ d:parsed.d||{}, w:parsed.w||{}, pb:parsed.pb||{}, last:parsed.last||{}, hist:parsed.hist||{}, bf:parsed.bf||{}, opt:parsed.opt||{warm:false} };
+    if(parsed.dog && typeof parsed.dog==='object') state.dog=parsed.dog;
     box.hidden=true; box.value='';
     save(); flush(true); renderAll();
     $('backupMsg').textContent='Backup restored.';

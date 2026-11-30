@@ -1030,3 +1030,29 @@ body.player-open #neonRail{display:none}
 .warm-tog.off{cursor:default} .warm-tog.off .chev{display:none}
 .warm-tog:focus-visible{outline:2px solid var(--bone);outline-offset:4px;border-radius:4px}
 #warm[hidden]{display:none}
+
+/* v28: Dog tab */
+#tabs button{min-width:0}
+.dog-head{background:linear-gradient(180deg,rgba(24,25,29,.94),rgba(16,17,20,.94));border:1px solid rgba(255,42,60,.35);border-radius:var(--r);padding:18px 16px 16px;margin-bottom:22px;box-shadow:0 0 24px rgba(255,42,60,.12)}
+.dog-id{display:flex;align-items:baseline;gap:10px}
+.dog-name{font-size:34px;line-height:1;color:var(--bone);text-shadow:0 0 18px rgba(255,42,60,.55)}
+.dog-breed{font-size:13px;color:var(--muted)}
+.dog-sub{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin:10px 0 10px}
+.dog-head .track i{background:var(--neon);box-shadow:0 0 10px var(--neon)}
+.dog-week{background:rgba(255,42,60,.06)}
+.dog-item{cursor:pointer}
+.dog-item.done .t{color:var(--muted);text-decoration:line-through}
+.dog-goal{display:block;font-size:13px;color:var(--bone);margin-top:3px}
+.dog-ph{width:52px;height:52px;border-radius:var(--r-sm);object-fit:cover;flex:none}
+.dog-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;padding:14px}
+.dog-grid i{aspect-ratio:1;border-radius:var(--r-xs);background:#1B1C21;border:1px solid var(--line-soft)}
+.dog-grid i.part{background:rgba(255,42,60,.35)}
+.dog-grid i.full{background:var(--neon);box-shadow:0 0 8px rgba(255,42,60,.6)}
+.dog-grid i.now{border-color:var(--bone)}
+.dog-wk .dog-wn{flex:none;width:22px;font-size:13px;color:var(--muted);padding-top:1px}
+.dog-wk.cur{background:rgba(255,42,60,.07)} .dog-wk.cur .dog-wn{color:var(--neon)}
+.dog-wk.past .t{color:var(--muted)}
+.dog-rule{font-size:13.5px !important;color:var(--bone) !important;margin:0 !important}
+.dog-set{margin-top:22px}
+.dog-set input{flex:1;min-width:0}
+#dogTools{margin-top:12px}

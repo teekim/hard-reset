@@ -609,5 +609,37 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('the men ladder is unchanged', M.w.eval("stages().map(s=>s.bf).slice(1).join()") === '13,12,11,10,9' && M.w.eval('goalBf()') === 10);
     check('no script errors', C.errs.length + es.errs.length + M.errs.length === 0, C.errs.concat(es.errs, M.errs).join(' | '));
   }
+  console.log('\nv28: dog training tab');
+  {
+    const seed = { d: { '2026-12-01': { daily: [], sets: { 0: [true] }, meals: [], warm: {}, load: {}, open: {} } }, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 19], seed }); await sleep(1500);
+    const saved = () => JSON.parse(C.db['hardreset-v4']);
+    C.click(C.d.querySelector('#tabs button[data-go="dog"]')); await sleep(200);
+    check('Dog tab opens with Tequila and day 1', !C.d.querySelector('.tab[data-tab="dog"]').hidden && /Tequila/.test(C.d.querySelector('.dog-name').textContent) && /Day 1 of 90/.test(C.d.querySelector('.dog-sub').textContent), C.d.querySelector('.dog-sub').textContent);
+    check('today has three drills and two habits', C.d.querySelectorAll('#dogList .cb').length === 5 && /Reset the basics/.test(C.d.querySelector('.dog-week').textContent));
+    check('the dog name is filled into the text', /Tequila/.test(C.d.getElementById('dogList').textContent) && !/\{dog\}/.test(C.d.getElementById('dogRoot').textContent));
+    check('nothing is written until a box is ticked', saved().dog === undefined);
+    const cb = C.d.querySelector('#dogList .cb'); cb.checked = true; cb.onchange(); await sleep(SETTLE);
+    check('a tick is saved in its own log and starts the plan today', saved().dog.start === '2026-12-01' && saved().dog.d['2026-12-01'][0] === true && C.d.getElementById('dogMeta').textContent.trim() === '1 / 5');
+    check('the lifting log is untouched', saved().d['2026-12-01'].sets[0][0] === true && Object.keys(saved().d).length === 1 && saved().opt.start === '2026-11-30', JSON.stringify(saved().d['2026-12-01'].sets));
+    check('90-day grid and all 13 weeks are drawn', C.d.querySelectorAll('#dogGrid i').length === 90 && C.d.querySelectorAll('#dogGrid i.part').length === 1 && C.d.querySelectorAll('#dogWeeks .row').length === 13);
+    C.click(C.d.getElementById('dogGo')); await sleep(100);
+    check('session button starts a 5 minute timer', /^[45]:\d\d$/.test(C.d.getElementById('tmTime') ? C.d.getElementById('tmTime').textContent.trim() : C.w.eval('String(Math.floor(tmLeft/60))+":00"')) && C.w.eval('tmTotal') === 300);
+    C.w.eval('stopT()');
+    C.w.eval("resetAll()"); await sleep(SETTLE);
+    check('erasing the lifting log keeps the dog log', saved().dog && saved().dog.d['2026-12-01'][0] === true && !Object.values(saved().d).some(r => Object.values(r.sets || {}).some(a => a.some(Boolean))), JSON.stringify(saved().d).slice(0, 200));
+    const W = boot({ now: [2027, 1, 20, 19], seed: { ...seed, dog: { start: '2026-12-01', name: 'Mochi', d: {} } } }); await sleep(1500);
+    W.w.eval("showTab('dog')"); await sleep(100);
+    check('day and week follow the dog plan start, and the name can be changed', /Day 51 of 90 · week 8/.test(W.d.querySelector('.dog-sub').textContent) && /Mochi/.test(W.d.querySelector('.dog-name').textContent) && /Longer stays/.test(W.d.querySelector('.dog-week').textContent), W.d.querySelector('.dog-sub').textContent);
+    for (const lang of ['es', 'ja']) {
+      const L = boot({ now: [2026, 12, 1, 19], seed: { ...seed, opt: { start: '2026-11-30', lang } } }); await sleep(1500);
+      L.w.eval("showTab('dog')"); await sleep(100);
+      const tx = L.d.getElementById('dogRoot').textContent;
+      check('dog tab translated: ' + lang, !/Attention|Loose lead|Reset the basics|Rules for a Shiba|Start a 5 min|Say Tequila once|One cue/.test(tx) && L.errs.length === 0, tx.slice(0, 120));
+    }
+    const missing = C.w.eval("(()=>{const need=[];const all=[].concat(...Object.values(DOG_DRILL), ...DOG_WEEKS.map(w=>[w.t,w.d].concat(w.x.map(x=>x[1]))), ...DOG_HABITS, DOG_RULES);all.forEach(s=>{ if(!I18N.es[s]||!I18N.ja[s]) need.push(s); });return need;})()");
+    check('every dog string exists in Spanish and Japanese', missing.length === 0, missing.join(' | '));
+    check('no script errors', C.errs.length + W.errs.length === 0, C.errs.concat(W.errs).join(' | '));
+  }
   done();
 })();
