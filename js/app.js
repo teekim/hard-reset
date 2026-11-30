@@ -7,7 +7,7 @@ const I18N = { es: {"Up next": "Siguiente", "Last exercise": "Último ejercicio"
 let LANG = 'en';
 function t(s){ if(LANG==='en' || s==null) return s; const d=I18N[LANG]; return (d && d[s]!==undefined) ? d[s] : s; }
 const LOCALE = () => LANG==='es' ? 'es-ES' : LANG==='ja' ? 'ja-JP' : 'en-GB';
-const SESSION_LABEL = k => t({push:'Push',pull:'Pull',legs:'Legs',return:'Return',random:'Random',rest:'Rest'}[k] || k);
+const SESSION_LABEL = k => t((isF()&&{push:'Glutes',pull:'Back'}[k]) || {push:'Push',pull:'Pull',legs:'Legs',return:'Return',random:'Random',rest:'Rest'}[k] || k);
 function applyLang(){
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-t]').forEach(el=>{
@@ -166,8 +166,44 @@ const RETURN = { key:'return', name:'Return — full body', ex:[
 
 const ACCENT = { push:'#FF2A3C', pull:'#4FA8E8', legs:'#F5C542', rest:'#35C48C', return:'#B98CF5', random:'#FF8FAB' };
 
-const SESSION = { 2:PUSH, 4:PULL, 6:LEGS };
-const BYKEY = { push:PUSH, pull:PULL, legs:LEGS, rest:REST, return:RETURN };
+const SESSION_M = { 2:PUSH, 4:PULL, 6:LEGS };
+const BYKEY_M = { push:PUSH, pull:PULL, legs:LEGS, rest:REST, return:RETURN };
+/* ===================== women's plan =====================
+   Same 90 days, same three evenings, same session keys (so accents, overrides, week-by-week and
+   reviews all work). Different split: glutes and legs get the volume, chest and arms get less.
+   It only uses lifts that already exist, so cues, pictograms, load-outs and translations carry over.
+   state.opt.sex==='f' switches it on; absent means the men's plan, so no migration is needed. */
+function isF(){ try{ return !!(state && state.opt && state.opt.sex==='f'); }catch(e){ return false; } }
+const W_PLAN = {
+  push:{name:'Glutes + Shoulders', fin:PUSH.fin, ex:[['Barbell hip thrust',4],['Bulgarian split squat',3],['Seated dumbbell shoulder press',3],['Cable lateral raise',3],['Incline dumbbell press',3],['Rope triceps pushdown',2],['Cable crunch',3],['Hanging knee raise',3]]},
+  pull:{name:'Back + Hamstrings', fin:PULL.fin, ex:[['Pull-up or lat pulldown',3],['Seated cable row',3],['Romanian deadlift',3],['Lying leg curl',3],['Face pull',3],['Dumbbell curl',2],['Seated calf raise',3],['Weighted decline sit-up',3],['Plank',3]]},
+  legs:{name:'Legs + Glutes', fin:LEGS.fin, ex:[['Back squat',4],['Barbell hip thrust',3],['Leg press',3],['Walking lunge',3],['Lying leg curl',3],['Leg extension',2],['Standing calf raise',3],['Ab wheel rollout',3],['Hanging leg raise',3]]}
+};
+let W_CACHE=null;
+function womenSessions(){
+  if(W_CACHE) return W_CACHE;
+  const mk=k=>({ key:k, name:W_PLAN[k].name, fin:W_PLAN[k].fin, ex:W_PLAN[k].ex.map(([n,sets])=>({...findExercise(n), s:sets})) });
+  return W_CACHE={ push:mk('push'), pull:mk('pull'), legs:mk('legs') };
+}
+const sessMap = ()=>{ if(!isF()) return SESSION_M; const w=womenSessions(); return {2:w.push,4:w.pull,6:w.legs}; };
+const byKey = ()=>{ if(!isF()) return BYKEY_M; const w=womenSessions(); return {push:w.push,pull:w.pull,legs:w.legs,rest:REST,return:RETURN}; };
+/* starting loads are bodyweight ratios tuned on a man; scale them rather than keep a second table */
+const sexK = name => { if(!isF()) return 1; const e=findExercise(name), g=e&&e.g; return /chest|back|shoulders|arms/.test(g)?0.55 : g==='core'?0.6 : 0.75; };
+/* food targets. Men: the owner's fixed numbers. Women: Mifflin-St Jeor from her weight and height
+   (age taken as 30), training-day and rest-day activity, 15% under maintenance, never below a floor. */
+function targets(){
+  if(!isF()) return {train:2450, rest:2050, p:175, f:1, fr:1};
+  const w=bodyWeight(), h=heightCm(), bmr=10*w+6.25*h-150-161;
+  const train=Math.max(1400, Math.round(bmr*1.55*0.85/50)*50), rest=Math.max(1300, Math.round(bmr*1.4*0.85/50)*50);
+  return {train, rest, p:Math.round(175*train/2450/5)*5, f:train/2450, fr:rest/2050};
+}
+/* the plan's texts carry the men's numbers; swap them after translation */
+function nums(str){
+  if(!isF()) return str; const T=targets();
+  return String(str).replace(/2[,.]?450/g,T.train.toLocaleString()).replace(/2[,.]?050/g,T.rest.toLocaleString()).replace(/175(\s?g)/g,T.p+'$1');
+}
+/* scale the gram and millilitre amounts in a meal line */
+const portion = (str,f)=> (!f||f===1) ? str : String(str).replace(/(\d+)(\s?(?:g|ml))(?![a-z])/g,(m,n,u)=>Math.max(5,Math.round(n*f/5)*5)+u);
 /* one of each pattern, drawn from the programme, 3 × 10 everywhere. For a day
    off the rotation when you just want to train. */
 const RANDOM_POOL = {
@@ -194,8 +230,8 @@ function randomSession(names){
 const baseSessionFor = d => {
   const r = (typeof state!=='undefined' && state.d) ? state.d[ymd(d)] : null;
   if(r && r.override==='random' && Array.isArray(r.randomEx)) return randomSession(r.randomEx);
-  if(r && r.override && BYKEY[r.override]) return BYKEY[r.override];
-  const nat=SESSION[d.getDay()];
+  if(r && r.override && byKey()[r.override]) return byKey()[r.override];
+  const nat=sessMap()[d.getDay()];
   if(nat && typeof state!=='undefined' && state.d){
     const y=new Date(d); y.setDate(y.getDate()-1);
     const pr=state.d[ymd(y)];
@@ -204,7 +240,7 @@ const baseSessionFor = d => {
   }
   return nat || REST;
 };
-const movedEarly = d => { const nat=SESSION[d.getDay()]; const r=state.d[ymd(d)]; return !!(nat && !(r&&r.override) && baseSessionFor(d).key==='rest'); };
+const movedEarly = d => { const nat=sessMap()[d.getDay()]; const r=state.d[ymd(d)]; return !!(nat && !(r&&r.override) && baseSessionFor(d).key==='rest'); };
 /* ===================== week by week =====================
    The lifts stay the same so progress is measurable; what changes every week is how hard
    they are made: reps left in the tank, extra sets, tempo, pauses, rest-pause, drop sets,
@@ -330,6 +366,8 @@ I18N.es['walk / swim / cycle']='caminar / nadar / bici';
 [20,30,40,45,60,75,90].forEach(n=>{ I18N.es[n+'s/side']=n+'s/lado'; I18N.ja[n+'s/side']=n+'秒／片側'; I18N.ja[n+'s']=n+'秒'; });
 Object.assign(I18N.es,{"Spotify playlist": "Lista de Spotify", "Save": "Guardar", "Open playlist": "Abrir lista", "Add your playlist": "Añade tu lista", "That is not a Spotify link. In Spotify: Share, then Copy link.": "Eso no es un enlace de Spotify. En Spotify: Compartir y luego Copiar enlace."});
 Object.assign(I18N.ja,{"Spotify playlist": "Spotifyのプレイリスト", "Save": "保存", "Open playlist": "プレイリストを開く", "Add your playlist": "プレイリストを追加", "That is not a Spotify link. In Spotify: Share, then Copy link.": "Spotifyのリンクではありません。Spotifyで「シェア」→「リンクをコピー」。"});
+Object.assign(I18N.es,{'Plan for':'Plan para','Men':'Hombres','Women':'Mujeres','Glutes + Shoulders':'Glúteos + hombros','Back + Hamstrings':'Espalda + isquios','Legs + Glutes':'Piernas + glúteos','Glutes':'Glúteos'});
+Object.assign(I18N.ja,{'Plan for':'プラン','Men':'男性','Women':'女性','Glutes + Shoulders':'臀筋＋肩','Back + Hamstrings':'背中＋ハムストリングス','Legs + Glutes':'脚＋臀筋','Glutes':'臀筋'});
 Object.assign(I18N.es,{'Motivation audio':'Audio de motivación'}); Object.assign(I18N.ja,{'Motivation audio':'モチベーション音声'});
 Object.assign(I18N.es,{'Set 1':'Serie 1','Then':'Después'}); Object.assign(I18N.ja,{'Set 1':'1セット目','Then':'以降'});
 Object.assign(I18N.es,{"Session score": "Puntuación", "Sets done": "Series hechas", "Rest discipline": "Disciplina de descanso", "Flow between lifts": "Fluidez entre ejercicios", "between sets": "entre series", "plan": "plan", "longest gap": "pausa más larga", "sets per 10 min": "series cada 10 min", "Timeline": "Cronología", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "Cada marca es una serie que marcaste. Los huecos son descanso, preparación o cambio de ejercicio.", "Time between sets": "Tiempo entre series", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "Una barra por pausa, en orden. Incluye la propia serie. La línea blanca es el plan de ese ejercicio; las barras grises son cambios de ejercicio.", "Next time": "La próxima vez", "Last time": "La última vez", "Focus today": "Enfoque de hoy", "Session reviews": "Análisis de sesiones", "tap one to open it": "toca una para abrirla", "Start the session clock and tick each set as you finish it. Your first review appears here.": "Inicia el reloj de sesión y marca cada serie al terminarla. Tu primer análisis aparecerá aquí.", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "Sesión limpia: lista completa y descansos según el plan. Mismo ritmo la próxima vez, y más peso donde llegaste al tope del rango.", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "La puntuación es mitad series hechas, 30% mantener los descansos cerca del plan y 20% no parar entre ejercicios. Se basa en tus toques, así que marca cada serie en cuanto la termines."});
@@ -396,8 +434,8 @@ function mealsFor(d){
     const j=wk*4+(REST_POS[dow]!==undefined?REST_POS[dow]:dow%4);
     rows=[RB[j%RB.length], RS[0][j%3], RL[j%RL.length], RS[1][(j+1)%3], dow===0?FREE_MEAL:RD[j%RD.length], RS[2][(j+2)%3]];
   }
-  const tm = train ? SLOT_T : SLOT_R;
-  return rows.map((m,x)=>[tm[x], (train&&x===3)?'Pre-workout':NAMES[x], m[0], m[1], m[2]]);
+  const tm = train ? SLOT_T : SLOT_R, T=targets(), f=train?T.f:T.fr;
+  return rows.map((m,x)=>[tm[x], (train&&x===3)?'Pre-workout':NAMES[x], m[0], f===1?m[1]:Math.round(m[1]*f/5)*5, f===1?m[2]:Math.round(m[2]*f), f]);
 }
 
 /* gym slot by weekday — evening beats the heat, early enough to protect sleep */
@@ -605,7 +643,7 @@ function gearLine(name, plan, typed){
 }
 const bodyWeight = ()=>{
   const ks=Object.keys(state.w||{}).sort();
-  return ks.length ? state.w[ks[ks.length-1]] : 82.6;
+  return ks.length ? state.w[ks[ks.length-1]] : (isF()?60:82.6);
 };
 const roundTo = (v,step)=> Math.max(step, Math.round(v/step)*step);
 /* parse a rep target: '8–10' -> {lo:8,hi:10} | '12' -> {lo:12,hi:12}
@@ -664,13 +702,13 @@ function suggest(name, repsTarget){
   const step=loadStep(L.u);
   if(returnMode){
     const last=state.last[name];
-    const base=roundTo((last&&last.w ? last.w : bodyWeight()*L.k)*0.6, step);
+    const base=roundTo((last&&last.w ? last.w : bodyWeight()*L.k*sexK(name))*0.6, step);
     return {...L, base, step, note:{kind:'return', text:(LANG==='ja' ? (last&&last.w?'前回の '+last.w+' kg の60%。':'目安の60%。')+' 今日は記録を狙う日ではない。復帰の日だ。' : LANG==='es' ? (last&&last.w?'60% de tus últimos '+last.w+' kg.':'60% de la estimación.')+' No es día de récords — es una reentrada.' : (last&&last.w?'60% of your last '+last.w+' kg.':'60% of the estimate.')+' Do not log this as a PB day — it is a re-entry.')}};
   }
   const v=verdict(name, repsTarget);
   let base, note;
   if(!v || v.kind==='start'){
-    base=roundTo(bodyWeight()*L.k, step);
+    base=roundTo(bodyWeight()*L.k*sexK(name), step);
     note={kind:'start', text:'Week-1 estimate — adjust after your first set.'};
   }else if(v.kind==='up'){
     base=roundTo(v.base+incFor(name), step);
@@ -1142,7 +1180,7 @@ function renderDay(){
   const i=dayIndex(sel), k=ymd(sel), r=rec(k), dl=isDeload(i);
   const ph=phaseOf(Math.min(Math.max(i,0),DAYS-1));
   const s=sessionFor(sel), isTrain=s.key!=='rest';
-  const overridden=!!(r.override && r.override!==(SESSION[sel.getDay()]||REST).key);
+  const overridden=!!(r.override && r.override!==(sessMap()[sel.getDay()]||REST).key);
   document.documentElement.style.setProperty('--accent', ACCENT[s.key]);
   paintBackdrops(s);
 
@@ -1183,7 +1221,7 @@ function renderDay(){
     const el=document.createElement('label');
     el.className='row nn'+(r.daily[n]?' done':'');
     el.innerHTML=`<span class="when">${t(when)}</span>
-      <span class="txt"><span class="t">${t(row[0])}</span>${sub?`<span class="s">${t(sub)}</span>`:''}</span>
+      <span class="txt"><span class="t">${t(row[0])}</span>${sub?`<span class="s">${nums(t(sub))}</span>`:''}</span>
       <input type="checkbox" class="cb" ${r.daily[n]?'checked':''}>`;
     el.querySelector('input.cb').onchange=e=>{ r.daily[n]=e.target.checked; save(); renderAll(); };
     if(n===3){
@@ -1266,7 +1304,7 @@ function renderDay(){
   /* session switcher — the plan is stated first; the alternatives sit behind Change */
   {
     const el=document.createElement('div'); el.className='row switcher';
-    const natural=(SESSION[sel.getDay()]||REST).key, moved=movedEarly(sel);
+    const natural=(sessMap()[sel.getDay()]||REST).key, moved=movedEarly(sel);
     const dayName=sel.toLocaleDateString(LOCALE(),{weekday:'long'});
     const planLine = moved ? t('You did this session a day early, so today is recovery.')
       : overridden ? t('You switched this day. The plan was')+' '+SESSION_LABEL(natural)+'.'
@@ -1576,17 +1614,18 @@ function renderDay(){
   addCoach('Calorie call', call.text, call.state==='good'?'ok':(call.state==='wait'?'':'warn'));
   const adj=(call.delta||0);
   if(adj) addCoach('Adjusted targets',
-    t('Training days')+' '+(2450+adj).toLocaleString()+' kcal · '+t('rest days')+' '+(2050+adj).toLocaleString()+' kcal. '+t('Protein stays 175 g.'), 'warn');
+    t('Training days')+' '+(targets().train+adj).toLocaleString()+' kcal · '+t('rest days')+' '+(targets().rest+adj).toLocaleString()+' kcal. '+nums(t('Protein stays 175 g.')), 'warn');
 
   /* food */
-  const kc=(isTrain?KCAL.train:KCAL.rest).slice();
-  if(adj) kc[0]=((isTrain?2450:2050)+adj).toLocaleString()+' kcal';
+  const TG=targets();
+  const kc=isF() ? [(isTrain?TG.train:TG.rest).toLocaleString()+' kcal', TG.p+' g P'] : (isTrain?KCAL.train:KCAL.rest).slice();
+  if(adj) kc[0]=((isTrain?TG.train:TG.rest)+adj).toLocaleString()+' kcal';
   $('m3').textContent=kc.join(' · ');
   $('m3').title='No natto or neba-neba foods anywhere in this plan.';
   $('food').innerHTML='';
   const todayMeals=mealsFor(sel);
   if(!Array.isArray(r.meals) || r.meals.length<todayMeals.length) r.meals=(r.meals||[]).concat(Array(todayMeals.length-(r.meals||[]).length).fill(false));
-  const targetK = isTrain ? 2450+adj : 2050+adj, targetP = 175;
+  const targetK = (isTrain ? TG.train : TG.rest)+adj, targetP = TG.p;
   const gotK = todayMeals.reduce((a,m,n)=>a+(r.meals[n]?m[3]:0),0), gotP = todayMeals.reduce((a,m,n)=>a+(r.meals[n]?m[4]:0),0);
   const sc=document.createElement('div'); sc.className='fscore';
   sc.innerHTML=`<div class="fs-row"><span>${t('Calories')}</span><b>${gotK.toLocaleString()}</b><span class="of">/ ${targetK.toLocaleString()}</span></div><div class="track"><i style="width:${Math.min(100,gotK/targetK*100)}%"></i></div>
@@ -1596,7 +1635,7 @@ function renderDay(){
     const el=document.createElement('div');
     el.className='row meal'+(r.meals[n]?' done':'');
     el.innerHTML=`<input type="checkbox" class="cb" ${r.meals[n]?'checked':''} aria-label="${m[1]} logged">
-      <span class="txt"><span class="t"><span class="clock mono">${m[0]}</span>${t(m[1])}</span><span class="s">${t(m[2])}</span><span class="mac">${m[3]} kcal · ${m[4]} ${t('g protein')}</span></span>
+      <span class="txt"><span class="t"><span class="clock mono">${m[0]}</span>${t(m[1])}</span><span class="s">${portion(t(m[2]),m[5])}</span><span class="mac">${m[3]} kcal · ${m[4]} ${t('g protein')}</span></span>
       <button class="act logb${r.meals[n]?' on':''}">${t(r.meals[n]?'Logged':'Log')}</button>`;
     const toggle=()=>{ r.meals[n]=!r.meals[n]; save(); renderAll(); };
     el.querySelector('input').onchange=e=>{ r.meals[n]=e.target.checked; save(); renderAll(); };
@@ -1775,7 +1814,7 @@ const MILESTONES = [
   {bf:9,  label:'Defined at rest',       note:'Obliques start to show.'}
 ];
 /* height in cm — a fixed fact about the frame, kept in opt so restarts and resets leave it alone */
-const heightCm = ()=>{ const h=+(state.opt&&state.opt.height); return (h>=120&&h<=230)?h:186; };
+const heightCm = ()=>{ const h=+(state.opt&&state.opt.height); return (h>=120&&h<=230)?h:(isF()?163:186); };
 function renderFrame(){
   const el=$('frame'); if(!el) return;
   const hm=heightCm()/100, ks=Object.keys(state.w||{}).sort();
@@ -1870,7 +1909,7 @@ function suggestedMakeup(){
 }
 function setOverride(date, key){
   const r=rec(ymd(date));
-  const natural=(SESSION[date.getDay()]||REST).key;
+  const natural=(sessMap()[date.getDay()]||REST).key;
   if(!key || key===natural) delete r.override; else r.override=key;
   delete r.randomEx;
   r.sets={}; r.load={}; r.warm={}; r.open={};
@@ -2131,12 +2170,18 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.innerHTML='<span data-t="Language">'+t('Language')+'</span><button class="act'+(LANG==='en'?' on':'')+'" data-l="en">English</button><button class="act'+(LANG==='es'?' on':'')+'" data-l="es">Español</button><button class="act'+(LANG==='ja'?' on':'')+'" data-l="ja">日本語</button>';
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
+  /* which plan: men's (default) or women's */
+  const sw=document.createElement('div'); sw.className='plansw'; sw.id='sexSw';
+  sw.innerHTML='<span data-t="Plan for">'+t('Plan for')+'</span><button class="act'+(isF()?'':' on')+'" data-s="m" data-t="Men">'+t('Men')+'</button><button class="act'+(isF()?' on':'')+'" data-s="f" data-t="Women">'+t('Women')+'</button>';
+  sw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ if(b.dataset.s==='f') state.opt.sex='f'; else delete state.opt.sex;
+    sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',(x.dataset.s==='f')===isF())); save(); flush(true); renderAll(); }; });
+  $('footTools').parentNode.insertBefore(sw, $('footTools'));
   /* music: one Spotify playlist link, opened from Today and from the player */
   const mw=document.createElement('div'); mw.className='musicset'; mw.id='musicSet';
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 24 · 30 Nov 2026';
+  ver.textContent='Version 25 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2421,7 +2466,9 @@ const PHOTO={   /* second pass, 30 Nov: same shots, eyes on the lift instead of 
   'Dead bug':'hf_20261130_120656_7583520c-4e3d-45b4-abf9-25ba6d951df1.png',
   'Hanging knee raise':'hf_20261130_120659_10c9f0a4-aa8c-43f1-8221-8452df7aa1aa.png'
 };
-const photoUrl = name => PHOTO[name] ? PHOTO_BASE+PHOTO[name] : '';
+/* the women's plan has its own model; until her pictures exist the pictogram shows instead of the owner */
+const PHOTO_F={/*PHOTOS_F*/}, VIDEO_F={/*VIDEOS_F*/};
+const photoUrl = name => { const M=isF()?PHOTO_F:PHOTO; return M[name] ? PHOTO_BASE+M[name] : ''; };
 /* room backdrops: an empty industrial gym behind the whole app, and a hero picture behind the ring —
    the day's first lift on training days, the rack on rest days. Both only appear once they have loaded. */
 const BG_ROOM=PHOTO_BASE+'hf_20261130_121329_e733cf05-b1eb-4693-8be8-059b5aecb86c.png';
@@ -2474,7 +2521,7 @@ const VIDEO={
   'Dead bug':'hf_20261130_125039_b0354731-a18c-4a64-827d-ce3e2f6f1a5d.mp4',
   'Hanging knee raise':'hf_20261130_125039_6d237bd3-d999-414c-b104-2ece77c86ff8.mp4'
 };
-const videoUrl = name => VIDEO[name] ? PHOTO_BASE+VIDEO[name] : '';
+const videoUrl = name => { const M=isF()?VIDEO_F:VIDEO; return M[name] ? PHOTO_BASE+M[name] : ''; };
 /* clip if there is one, else the photo, with the pictogram underneath as the last fallback */
 function hero(name){
   const u=photoUrl(name), v=videoUrl(name);
@@ -2769,7 +2816,7 @@ function finishWorkout(){
   const now=sessionVolume(r,ex), total=ex.reduce((a,x)=>a+x.s,0);
   const prs=Object.keys(state.pb).filter(n=>state.pb[n].d===k);
   const prev=previousSameSession(k,s.key);
-  const prevVol = prev ? sessionVolume(prev.r, prev.r.override ? BYKEY[prev.r.override].ex : sessionFor(prev.d).ex).vol : null;
+  const prevVol = prev ? sessionVolume(prev.r, prev.r.override ? byKey()[prev.r.override].ex : sessionFor(prev.d).ex).vol : null;
   const mins=gymDuration(r.gym);
   let sh=$('summary'); if(!sh){ sh=document.createElement('div'); sh.id='summary'; document.body.appendChild(sh); }
   const delta = prevVol!=null ? now.vol-prevVol : null;
@@ -3011,3 +3058,31 @@ function renderLibrary(){
     });
   });
 }
+
+/* ===================== scroll neon =====================
+   A thin rail on the right edge that lights up while the page moves and throws a few sparks
+   from the glowing marker. Decoration only: no pointer events, off with reduced motion. */
+(function scrollNeon(){
+  try{
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rail=document.createElement('div'); rail.id='neonRail'; rail.setAttribute('aria-hidden','true');
+    rail.innerHTML='<i></i>'; document.body.appendChild(rail);
+    const dot=rail.firstChild; let offT=null, lastSpark=0, lastY=window.scrollY||0;
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY||0, max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+      const h=rail.clientHeight||window.innerHeight, pos=Math.min(1,Math.max(0,y/max))*(h-44);
+      dot.style.transform='translateY('+pos+'px)';
+      rail.classList.add('lit'); clearTimeout(offT); offT=setTimeout(()=>rail.classList.remove('lit'),450);
+      const now=Date.now();
+      if(now-lastSpark>70 && Math.abs(y-lastY)>6 && rail.childElementCount<14){
+        lastSpark=now;
+        const sp=document.createElement('b'), down=y>lastY;
+        sp.style.top=(pos+22)+'px';
+        sp.style.setProperty('--dx',(-(8+Math.random()*26))+'px');
+        sp.style.setProperty('--dy',((down?-1:1)*(10+Math.random()*34))+'px');
+        rail.appendChild(sp); setTimeout(()=>sp.remove(),620);
+      }
+      lastY=y;
+    },{passive:true});
+  }catch(e){}
+})();

@@ -543,5 +543,28 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('two motivation audio links under the playlist button', links.length === 2 && /^https:\/\/open\.spotify\.com\/search\//.test(links[0]) && /^https:\/\/music\.youtube\.com\/search/.test(links[1]), links.join(' '));
     check('no script errors', C.errs.length === 0, C.errs.join(' | '));
   }
+  console.log('\nv25: women plan and scroll neon');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 20], seed }); await sleep(1500);
+    const first = () => C.d.querySelector('#work .row.ex .exhead .t').textContent.trim();
+    const saved = () => JSON.parse(C.db['hardreset-v4']).opt;
+    const men = first();
+    check('men is the default plan', /bench/i.test(men) && !!C.d.querySelector('#sexSw [data-s="m"].on'), men);
+    C.click(C.d.querySelector('#sexSw [data-s="f"]')); await sleep(SETTLE);
+    check('switching to Women changes the session', /hip thrust/i.test(first()), first());
+    check('the choice is saved in opt.sex and nothing else moves', saved().sex === 'f' && saved().start === '2026-11-30');
+    const T = C.w.eval('targets()');
+    check('her food targets come from height and weight', T.train >= 1400 && T.train < 2450 && T.rest < T.train && T.p >= 90 && T.p < 175, JSON.stringify(T));
+    const kc = C.w.eval('mealsFor(sel)').reduce((a, m) => a + m[3], 0);
+    check('a full day of her meals lands on her target', Math.abs(kc - T.train) <= 130, kc + ' vs ' + T.train);
+    check('no photo of the owner in the women plan', C.w.eval("photoUrl('Back squat')") === '' && !C.d.querySelector('#work img[src*="2cf2ad80"]'));
+    const sug = C.w.eval("suggest('Back squat','8–10').base");
+    C.click(C.d.querySelector('#sexSw [data-s="m"]')); await sleep(SETTLE);
+    check('switching back restores the men plan', /bench/i.test(first()) && saved().sex === undefined && C.w.eval('targets().train') === 2450, first());
+    check('her starting loads are lighter', sug < C.w.eval("suggest('Back squat','8–10').base"), String(sug));
+    check('neon scroll rail exists', !!C.d.getElementById('neonRail'));
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
   done();
 })();
