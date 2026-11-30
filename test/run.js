@@ -307,7 +307,7 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     Q.click(Q.d.getElementById('startCta')); await sleep(300);
     const segs = Q.d.querySelectorAll('.pl-segs i').length, pips = Q.d.querySelectorAll('#work .pip').length;
     check('one segment per set in the session', segs > 0 && segs === pips, segs + ' vs ' + pips);
-    check('clock shows elapsed m:ss', /^\d+:\d\d$/.test(Q.d.getElementById('plClock').textContent), Q.d.getElementById('plClock').textContent);
+    check('clock shows elapsed m:ss', /^\d+:\d\d$/.test(Q.d.querySelector('#plClock .sess-clock').textContent), Q.d.getElementById('plClock').textContent);
     check('up-next names the second exercise', Q.d.querySelector('#plUp .t').textContent.length > 0 && Q.d.querySelector('#plUp .k').textContent === 'Up next');
     Q.click(Q.d.getElementById('plUp')); await sleep(100);
     const rows = Q.d.querySelectorAll('#plQueue .pq-row');
@@ -397,6 +397,28 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     const miss = J.w.eval(`(()=>{ const m=[]; const all=[...[PUSH,PULL,LEGS,REST,RETURN].flatMap(s=>s.ex.flatMap(e=>[e.n,e.c,...e.m])), ...[TB,TL,TD,RB,RL,RD].flat().map(x=>x[0]), ...TS.flat().map(x=>x[0]), ...RS.flat().map(x=>x[0]), ...WEEKS.flatMap(w=>[w.t,w.d]), ...Object.values(EFFORT), ...Object.values(TECH), ...Object.values(BUILDS)]; all.forEach(k=>{ ['es','ja'].forEach(l=>{ if(I18N[l][k]===undefined) m.push(l+':'+k); }); }); return m; })()`);
     check('every exercise, cue, meal, week and note exists in Spanish and Japanese', miss.length === 0, miss.slice(0, 4).join(' | '));
     check('no script errors', J.errs.length === 0, J.errs.join(' | '));
+  }
+  console.log('\nv17: session clock and plan-first switcher');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const db = {};
+    const T = boot({ now: [2026, 11, 30, 20], seed, db }); await sleep(1500);            // Monday: recovery in the plan
+    const sw = T.d.querySelector('#work .row.switcher');
+    check('switcher states the plan', /Today's plan/.test(sw.textContent) && /Rest/.test(sw.querySelector('.plan-t .t').textContent), sw.textContent.slice(0, 60));
+    check('alternatives are hidden until Change', sw.querySelector('.plan-alt').hidden === true);
+    check('no session pill before starting', T.d.getElementById('sessPill').hidden === true);
+    T.click(T.d.getElementById('swToggle')); await sleep(100);
+    check('Change reveals the six options', T.d.querySelector('#work .plan-alt').hidden === false && T.d.querySelectorAll('#work .seg .act').length === 6);
+    T.click(T.d.querySelectorAll('#work .seg .act')[0]); await sleep(300);                 // Push tonight
+    check('switched day says what the plan was', /Switched to/.test(T.d.querySelector('#work .row.switcher').textContent) && /The plan was Rest/.test(T.d.querySelector('#work .plan-s').textContent), T.d.querySelector('#work .row.switcher').textContent.slice(0, 80));
+    T.click(T.d.getElementById('startCta')); await sleep(1300);
+    check('session pill runs once started', T.d.getElementById('sessPill').hidden === false && /^\d+:\d\d$/.test(T.d.querySelector('#sessPill b').textContent), T.d.querySelector('#sessPill b').textContent);
+    T.click(T.d.getElementById('plLog')); await sleep(SETTLE + 300);
+    T.w.eval('closePlayer()'); await sleep(100);
+    check('gym row shows the big session clock', /^\d+:\d\d$/.test((T.d.querySelector('#work .sess-big') || {}).textContent || ''), (T.d.querySelector('#work .sess-big') || {}).textContent);
+    const T2 = boot({ now: [2026, 12, 1, 12], db, ls: T.ls }); await sleep(1500);         // Tuesday: Push was done yesterday
+    check('a session done a day early turns its own day into recovery', /Rest/.test(T2.d.querySelector('#work .plan-t .t').textContent) && /a day early/.test(T2.d.querySelector('#work .plan-s').textContent), T2.d.querySelector('#work .row.switcher').textContent.slice(0, 90));
+    check('no script errors', T.errs.length === 0 && T2.errs.length === 0, T.errs.concat(T2.errs).join(' | '));
   }
   done();
 })();

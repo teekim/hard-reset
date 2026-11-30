@@ -195,8 +195,16 @@ const baseSessionFor = d => {
   const r = (typeof state!=='undefined' && state.d) ? state.d[ymd(d)] : null;
   if(r && r.override==='random' && Array.isArray(r.randomEx)) return randomSession(r.randomEx);
   if(r && r.override && BYKEY[r.override]) return BYKEY[r.override];
-  return SESSION[d.getDay()] || REST;
+  const nat=SESSION[d.getDay()];
+  if(nat && typeof state!=='undefined' && state.d){
+    const y=new Date(d); y.setDate(y.getDate()-1);
+    const pr=state.d[ymd(y)];
+    /* done a day early: yesterday was switched to today's session and sets were ticked */
+    if(pr && pr.override===nat.key && pr.sets && Object.values(pr.sets).some(v=>Array.isArray(v)&&v.some(Boolean))) return REST;
+  }
+  return nat || REST;
 };
+const movedEarly = d => { const nat=SESSION[d.getDay()]; const r=state.d[ymd(d)]; return !!(nat && !(r&&r.override) && baseSessionFor(d).key==='rest'); };
 /* ===================== week by week =====================
    The lifts stay the same so progress is measurable; what changes every week is how hard
    they are made: reps left in the tank, extra sets, tempo, pauses, rest-pause, drop sets,
@@ -260,6 +268,7 @@ function renderWeeks(){
   host.querySelectorAll('.wkrow').forEach(b=>{ b.onclick=()=>b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded')!=='true')); });
 }
 const wkLabel = n => LANG==='es' ? ('Semana '+n+' de '+WEEKS.length) : LANG==='ja' ? ('第'+n+'週 / 全'+WEEKS.length+'週') : ('Week '+n+' of '+WEEKS.length);
+let swOpen=false;
 function setRandom(date, reseed){
   const r=rec(ymd(date));
   const seed=(reseed? Date.now() : (dayIndex(date)+1)*7919) & 0xffffffff;
@@ -319,6 +328,8 @@ Object.assign(I18N.ja,{'reps':'回数','Every meal':'毎食','After each meal':'
 I18N.es['walk / swim / cycle']='caminar / nadar / bici';
 [8,10,12,14,15,16,20].forEach(n=>{ I18N.es[n+'/leg']=n+'/pierna'; I18N.ja[n+'/leg']=n+'回／片脚'; I18N.es[n+'/side']=n+'/lado'; I18N.ja[n+'/side']=n+'回／片側'; });
 [20,30,40,45,60,75,90].forEach(n=>{ I18N.es[n+'s/side']=n+'s/lado'; I18N.ja[n+'s/side']=n+'秒／片側'; I18N.ja[n+'s']=n+'秒'; });
+Object.assign(I18N.es,{"Today's plan": "Plan de hoy", "Switched to": "Cambiado a", "Change": "Cambiar", "Back to plan": "Volver al plan", "This is the planned session for today.": "Esta es la sesión planificada para hoy.", "You switched this day. The plan was": "Has cambiado este día. El plan era", "You did this session a day early, so today is recovery.": "Hiciste esta sesión un día antes, así que hoy toca recuperación.", "The plan is Push on Tuesday, Pull on Thursday, Legs on Saturday. Every other day is recovery. Change a day only to make up a missed session or to train a day early.": "El plan es Empuje el martes, Tirón el jueves y Pierna el sábado. Los demás días son de recuperación. Cambia un día solo para recuperar una sesión perdida o para entrenar un día antes.", "Session time": "Tiempo de sesión"});
+Object.assign(I18N.ja,{"Today's plan": "今日の予定", "Switched to": "変更後", "Change": "変更", "Back to plan": "予定に戻す", "This is the planned session for today.": "今日の予定どおりのセッションです。", "You switched this day. The plan was": "この日は変更済み。元の予定は", "You did this session a day early, so today is recovery.": "このセッションは1日早く実施済みなので、今日は回復の日です。", "The plan is Push on Tuesday, Pull on Thursday, Legs on Saturday. Every other day is recovery. Change a day only to make up a missed session or to train a day early.": "予定は火曜プッシュ、木曜プル、土曜レッグ。それ以外の日は回復。変更するのは、未実施のセッションを取り戻すときか、1日早く行うときだけ。", "Session time": "セッション時間"});
 
 /* Six slots a day. Training days carry the carbs around the 20:00 session;
    rest days hold protein and drop starch. [time, slot, detail, kcal, protein] */
@@ -1199,12 +1210,19 @@ function renderDay(){
     el.querySelector('.acts').appendChild(rb);
     $('work').appendChild(el);
   }
-  /* session switcher — any day can carry any session */
+  /* session switcher — the plan is stated first; the alternatives sit behind Change */
   {
     const el=document.createElement('div'); el.className='row switcher';
-    const natural=(SESSION[sel.getDay()]||REST).key;
-    el.innerHTML='<span class="txt"><span class="acts seg" role="group" aria-label="Session type"></span>'+
-      (s.key==='random' ? '<span class="s">'+t('One of each pattern, 3 × 10. Tap Random again to shuffle. Tap the scheduled day to go back.')+'</span>' : overridden?'<span class="s">'+t('Changed from')+' '+SESSION_LABEL(natural)+' '+t('— tap it to go back.')+'</span>':'')+'</span>';
+    const natural=(SESSION[sel.getDay()]||REST).key, moved=movedEarly(sel);
+    const dayName=sel.toLocaleDateString(LOCALE(),{weekday:'long'});
+    const planLine = moved ? t('You did this session a day early, so today is recovery.')
+      : overridden ? t('You switched this day. The plan was')+' '+SESSION_LABEL(natural)+'.'
+      : s.key==='random' ? t('One of each pattern, 3 × 10. Tap Random again to shuffle. Tap the scheduled day to go back.')
+      : t('This is the planned session for today.');
+    el.innerHTML='<span class="txt"><span class="plan-h"><span class="plan-t"><span class="k">'+(overridden?t('Switched to'):t("Today's plan"))+' · '+dayName+'</span><span class="t">'+SESSION_LABEL(s.key)+(s.key!=='rest'&&s.key!=='random'?' · '+t(s.name):s.key==='rest'?' · '+t(s.name):'')+'</span></span>'+
+      '<button class="act plan-b" id="swToggle" aria-expanded="'+(swOpen?'true':'false')+'">'+(overridden?t('Back to plan'):t(swOpen?'Close':'Change'))+'</button></span>'+
+      '<span class="s plan-s">'+planLine+'</span>'+
+      '<span class="plan-alt"'+(swOpen?'':' hidden')+'><span class="acts seg" role="group" aria-label="Session type"></span><span class="s">'+t('The plan is Push on Tuesday, Pull on Thursday, Legs on Saturday. Every other day is recovery. Change a day only to make up a missed session or to train a day early.')+'</span></span></span>';
     const a=el.querySelector('.acts');
     [['push','Push'],['pull','Pull'],['legs','Legs'],['return','Return'],['random','Random'],['rest','Rest']].forEach(([k,lab])=>{
       const b=document.createElement('button');
@@ -1212,9 +1230,10 @@ function renderDay(){
       b.textContent=t(lab);
       if(k===natural) b.classList.add('sched');
       b.title = k===natural ? t('Scheduled for this weekday') : '';
-      b.onclick=()=>{ if(k==='random'){ setRandom(sel, s.key==='random'); return; } if(s.key===k) return; setOverride(sel,k); };
+      b.onclick=()=>{ if(k==='random'){ setRandom(sel, s.key==='random'); return; } if(s.key===k) return; swOpen=false; setOverride(sel,k); };
       a.appendChild(b);
     });
+    el.querySelector('#swToggle').onclick=()=>{ if(overridden){ swOpen=false; setOverride(sel,natural); return; } swOpen=!swOpen; renderDay(); };
     $('work').appendChild(el);
   }
 
@@ -1226,7 +1245,7 @@ function renderDay(){
     if(g.start&&g.end)      sub=clockOf(g.start)+'–'+clockOf(g.end)+' · '+mins+' min'+(av&&av.n>1?' · '+t('your average')+' '+av.avg+' min':'');
     else if(running)        sub=t('Started')+' '+clockOf(g.start)+' · '+t('running')+' '+mins+' min';
     else                    sub=t('Planned')+' '+planned[0]+'–'+planned[1]+(av?' · '+t('your average')+' '+av.avg+' min '+t('over')+' '+av.n+' '+t('sessions'):'');
-    gr.innerHTML='<span class="txt"><span class="t">'+t(running?'In the gym':(g.end?'Session logged':'Gym'))+'</span><span class="s">'+sub+'</span></span><span class="acts"></span>';
+    gr.innerHTML='<span class="txt"><span class="t">'+t(running?'In the gym':(g.end?'Session logged':'Gym'))+'</span>'+(running?'<span class="sess-big mono sess-clock" aria-label="'+t('Session time')+'">'+plElapsed(g)+'</span>':'')+'<span class="s">'+sub+'</span></span><span class="acts"></span>';
     const ga=gr.querySelector('.acts');
     const btn=document.createElement('button');
     btn.className='act'+(running?' live':'');
@@ -1546,7 +1565,7 @@ function renderDay(){
   const first=Object.keys(state.w).sort()[0];
   $('delta').textContent=(first&&state.w[k])?((state.w[k]-state.w[first])>0?'+':'')+(state.w[k]-state.w[first]).toFixed(1)+' kg '+t('since your first weigh-in'):'';
 }
-function renderAll(){ renderPunch(); renderDay(); renderWeeks(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
+function renderAll(){ renderPunch(); renderDay(); renderWeeks(); tickSession(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
 
 /* ===================== redesign: ring, tabs, swipe, charts ===================== */
 let pulsePip=null;
@@ -2034,6 +2053,7 @@ $('tmVoice').onclick=()=>{
   /* unlock audio and speech on this first user gesture */
   if(state.opt.voice!==false){ speak(LANG==='ja'?'音声オン':LANG==='es'?'Voz activada':'Voice on', 1.05); tone(880,0,0.12,0.10); }
 };
+$('sessPill').onclick=()=>{ const run=runningGym(); if(!run) return; const [y,m,d]=run.k.split('-').map(Number); sel=new Date(y,m-1,d); showTab('today'); renderAll(); openPlayer(); };
 $('tmMore').onclick=()=>{ const o=$('timer').classList.toggle('open'); $('tmMore').setAttribute('aria-expanded',String(o)); };
 document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   b.onclick=()=>startTimer(parseInt(b.dataset.s,10),'Rest '+b.textContent);
@@ -2044,7 +2064,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 16 · 27 Nov 2026';
+  ver.textContent='Version 17 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2219,6 +2239,18 @@ function openPlayer(){
   renderPlayer();
 }
 let plClockT=null, plCtx=null, plSlide=0;
+/* ---- one clock for the whole session: gym row, player header and a pill on every tab ---- */
+function runningGym(){
+  const now=Date.now(); let best=null;
+  Object.keys(state.d||{}).forEach(k=>{ const g=state.d[k]&&state.d[k].gym; if(g&&g.start&&!g.end&&now-g.start<5*3600000&&(!best||g.start>best.g.start)) best={k,g}; });
+  return best;
+}
+function tickSession(){
+  const run=runningGym(), pill=$('sessPill');
+  if(pill){ pill.hidden=!run; if(run) pill.querySelector('b').textContent=plElapsed(run.g); }
+  if(run) document.querySelectorAll('.sess-clock').forEach(el=>{ el.textContent=plElapsed(run.g); });
+}
+setInterval(()=>{ try{ if(typeof state!=='undefined'&&state.d) tickSession(); }catch(e){} },1000);
 /* player gestures: left/right changes exercise (also during rest), up from the bottom opens the queue, down closes it */
 function plStep(d){
   if(!plCtx) return false;
@@ -2339,7 +2371,7 @@ function renderPlayer(){
     <div class="pl-top">
       <button class="pl-x" id="plClose" aria-label="${t('Close player')}">✕</button>
       <span class="pl-title">${L} <b>${totalDone}/${total}</b></span>
-      <span class="pl-clock mono" id="plClock">${running? plElapsed(g) : (g.end? t('done') : '')}</span>
+      <span class="pl-clock mono" id="plClock">${running? '<small>'+t('Session time')+'</small><b class="sess-clock">'+plElapsed(g)+'</b>' : (g.end? t('done') : '')}</span>
     </div>
     <div class="pl-segs" aria-hidden="true">${ex.map((x,xi)=>{ const ss=r.sets[xi]||[]; return '<span class="sg'+(xi===n?' cur':'')+'" style="flex:'+x.s+'">'+Array.from({length:x.s},(_,q)=>'<i class="'+(ss[q]?'on':'')+'"></i>').join('')+'</span>'; }).join('')}</div>
     <div class="pl-body">
@@ -2380,7 +2412,7 @@ function renderPlayer(){
   if(!p.dataset.sw){ p.dataset.sw='1'; bindPlayerSwipe(p); }
   { const im=p.querySelector('.pl-photo'); if(im) im.onclick=()=>openPhoto(im.src,im.alt); }
   clearInterval(plClockT);
-  if(running) plClockT=setInterval(()=>{ const c=$('plClock'); if(!playerOpen||!c){ clearInterval(plClockT); return; } c.textContent=plElapsed(g); },1000);
+  /* the clock itself is driven by the app-wide session ticker */
   $('plPrev').onclick=()=>{ pIdx--; renderPlayer(); };
   $('plNext').onclick=()=>{ pIdx++; renderPlayer(); };
   p.querySelectorAll('.pl-sets .pip').forEach(b=>{ b.onclick=()=>tickSet(r,n,+b.dataset.x,e); });

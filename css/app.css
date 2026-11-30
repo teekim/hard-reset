@@ -866,3 +866,23 @@ html,body,button,a,input,label,select,.pip,#player,#player *,#dock,#dock *{touch
 .wkrow.dl .lv i.on{background:var(--done)}
 .wkrow:focus-visible{outline:2px solid var(--bone);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.row.ex .exhead,.exbar i{transition:none}}
+
+/* ---- v17: session clock, plan-first session switcher ---- */
+.sess-pill{display:inline-flex;align-items:center;gap:7px;margin-right:8px;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--done) 55%,var(--line));background:color-mix(in srgb,var(--done) 12%,transparent);color:var(--bone);font-size:14px;cursor:pointer}
+.sess-pill[hidden]{display:none}
+.sess-pill i{width:8px;height:8px;border-radius:999px;background:var(--done);animation:sessBlink 1.6s ease-in-out infinite}
+.sess-pill b{font-weight:600}
+@keyframes sessBlink{50%{opacity:.25}}
+.sess-big{display:block;font-size:40px;line-height:1.05;font-weight:600;color:var(--bone);margin:2px 0 4px;letter-spacing:.01em}
+.pl-clock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;min-width:64px}
+.pl-clock small{font:500 10.5px/1.2 Inter,sans-serif;color:var(--muted)}
+.pl-clock b{font-size:19px;font-weight:600}
+.plan-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plan-t .k{display:block;font-size:12px;color:var(--muted)}
+.plan-t .t{display:block;font-size:17px;font-weight:600;margin-top:2px}
+.plan-b{flex:none}
+.plan-s{display:block;margin-top:6px}
+.plan-alt{display:block;margin-top:12px}
+.plan-alt[hidden]{display:none}
+.plan-alt .s{display:block;margin-top:9px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.sess-pill i{animation:none}}
