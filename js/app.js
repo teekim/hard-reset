@@ -55,7 +55,7 @@ const $ = id => document.getElementById(id);
 /* ===================== muscle taxonomy ===================== */
 /* one colour per muscle group — used in rows, the player, the load bars and the heatmap */
 const MCOL = { chest:'#FF6F7D', shoulders:'#FFA94D', arms:'#FFD84D', core:'#9FE870',
-               back:'#3DD6C4', quads:'#58A6FF', post:'#A78BFA', calves:'#F06BC5', cond:'#93A9B8' };
+               back:'#3DD6C4', quads:'#58A6FF', post:'#A78BFA', calves:'#F06BC5', cond:'#9A9DA6' };
 const GROUPS = {
   chest:'Chest', back:'Back', shoulders:'Shoulders', arms:'Arms',
   quads:'Quads', post:'Hams / Glutes', calves:'Calves', core:'Core', cond:'Conditioning'
@@ -164,7 +164,7 @@ const RETURN = { key:'return', name:'Return — full body', ex:[
   E('Hanging knee raise',2,['12','12','12'],'core',['Lower abs','Hip flexors'],'Bodyweight only today.')
 ], fin:['10 min easy walk','10 min easy walk','10 min easy walk'] };
 
-const ACCENT = { push:'#FF6B2C', pull:'#4FA8E8', legs:'#F5C542', rest:'#35C48C', return:'#B98CF5', random:'#FF8FAB' };
+const ACCENT = { push:'#FF2A3C', pull:'#4FA8E8', legs:'#F5C542', rest:'#35C48C', return:'#B98CF5', random:'#FF8FAB' };
 
 const SESSION = { 2:PUSH, 4:PULL, 6:LEGS };
 const BYKEY = { push:PUSH, pull:PULL, legs:LEGS, rest:REST, return:RETURN };
@@ -1141,6 +1141,7 @@ function renderDay(){
   const s=sessionFor(sel), isTrain=s.key!=='rest';
   const overridden=!!(r.override && r.override!==(SESSION[sel.getDay()]||REST).key);
   document.documentElement.style.setProperty('--accent', ACCENT[s.key]);
+  paintBackdrops(s);
 
   $('dLabel').textContent=sel.toLocaleDateString(LOCALE(),{weekday:'long',day:'numeric',month:'short'});
   returnMode = s.key==='return';
@@ -2117,7 +2118,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 20 · 30 Nov 2026';
+  ver.textContent='Version 21 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2396,6 +2397,20 @@ const PHOTO={   /* second pass, 30 Nov: same shots, eyes on the lift instead of 
   'Hanging knee raise':'hf_20261130_120659_10c9f0a4-aa8c-43f1-8221-8452df7aa1aa.png'
 };
 const photoUrl = name => PHOTO[name] ? PHOTO_BASE+PHOTO[name] : '';
+/* room backdrops: an empty industrial gym behind the whole app, and a hero picture behind the ring —
+   the day's first lift on training days, the rack on rest days. Both only appear once they have loaded. */
+const BG_ROOM=PHOTO_BASE+'hf_20261130_121329_e733cf05-b1eb-4693-8be8-059b5aecb86c.png';
+const BG_RACK=PHOTO_BASE+'hf_20261130_121330_e8929ce9-17ac-403a-876f-9c6302bb86a5.png';
+const bgSeen={};
+function whenLoaded(u,fn){ if(bgSeen[u]===true){ fn(); return; } if(bgSeen[u]) { bgSeen[u].push(fn); return; } bgSeen[u]=[fn];
+  try{ const im=new Image(); im.onload=()=>{ const q=bgSeen[u]; bgSeen[u]=true; q.forEach(f=>f()); }; im.onerror=()=>{ bgSeen[u]=[]; }; im.src=u; }catch(e){} }
+function paintBackdrops(sn){
+  const bg=$('bg'); if(bg && !bg.dataset.set){ bg.dataset.set='1'; whenLoaded(BG_ROOM,()=>{ bg.style.backgroundImage='url("'+BG_ROOM+'")'; bg.classList.add('on'); }); }
+  const hero=$('hero'); if(!hero) return;
+  const first=sn.ex.find(e=>photoUrl(e.n)&&e.g!=='cond'), u=(sn.key!=='rest'&&first)?photoUrl(first.n):BG_RACK;
+  if(hero.dataset.img===u) return; hero.dataset.img=u; hero.style.setProperty('--hero-op','0');
+  whenLoaded(u,()=>{ if(hero.dataset.img!==u) return; hero.style.setProperty('--hero-img','url("'+u+'")'); hero.style.setProperty('--hero-op', sn.key==='rest'?'.55':'.5'); });
+}
 /* photo if there is one, pictogram underneath as the fallback */
 function hero(name){
   const u=photoUrl(name);

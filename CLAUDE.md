@@ -25,6 +25,8 @@ give it an icon, full-screen mode and offline shell.
 3. **Never write to `state.pb` / `state.hist` from a Return session** (`returnMode` guard).
 4. **Dark theme only.** `color-scheme: dark only` is deliberate — the UI turned white in
    daylight before this was pinned. Do not add a light theme.
+   The look is black steel with red neon (`--neon`), set by the owner on 30 Nov: black surfaces, red glow on
+   the frame (top bar, dock, section bars, Start buttons). Session accents still colour the day. No navy.
 5. **One write per burst.** `save()` batches; `flush(true)` forces. Storage is rate-limited —
    a write per tap gets rejected. `SETTLE`/`MIN_GAP` in app.js are tuned; leave them.
 6. All text the user reads is plain, direct, no hype. Match the existing motivation lines.
@@ -52,6 +54,7 @@ give it an icon, full-screen mode and offline shell.
 | heatmap / milestones | `renderHeat()` (front + back `anatFigure` on Plan, sets this week vs `HEAT_TARGET`), `renderMilestones()` |
 | pictograms | `PICTO` (42 stick-figure SVGs, 48×48, body/gear/head strokes), `ALIAS` name→key, `picto(name,cls)`. Rows, warm-ups, player and library all use it. Draw new ones in the same system; check them on a contact sheet before shipping |
 | photos | `PHOTO` (exercise name → file on `PHOTO_BASE`), `hero(name)` in the player, `.lib-photo` in the library, `openPhoto()` lightbox. AI-generated images of the owner, hotlinked from Higgsfield; `onerror` falls back to the pictogram. Motivation only, never the form reference. Move them into `img/` when the files are available |
+| backdrops | `#bg` (empty industrial gym, `BG_ROOM`) behind the whole app and a picture behind the hero ring (`paintBackdrops`: the day's first lift, or `BG_RACK` on rest days). Hotlinked like the photos and shown only after they load; without them the CSS gradients carry the look |
 | library / random | `BUILDS` (what each movement does for the physique), `allExercises()`, `renderLibrary()` on Plan (built once). `RANDOM_POOL` + `shuffleWorkout(seed)` → `randomSession(names)`; a day's shuffle is stored in `state.d[k].randomEx` with `override:'random'` so it is stable until re-shuffled |
 | physique ladder | `renderPhysique()` + `silhouette(f)` on Body: the anatomy figure morphing across `STAGES` (bf %), each stage dated from `projection()`. Schematic only — never present it as a photo or a prediction of his body |
 | missed / make-up / Return | `missedSessions()`, `suggestedMakeup()`, `daysSinceLift()`, `needsReturn()` (≥10 days) |
