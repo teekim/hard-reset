@@ -328,6 +328,8 @@ Object.assign(I18N.ja,{'reps':'回数','Every meal':'毎食','After each meal':'
 I18N.es['walk / swim / cycle']='caminar / nadar / bici';
 [8,10,12,14,15,16,20].forEach(n=>{ I18N.es[n+'/leg']=n+'/pierna'; I18N.ja[n+'/leg']=n+'回／片脚'; I18N.es[n+'/side']=n+'/lado'; I18N.ja[n+'/side']=n+'回／片側'; });
 [20,30,40,45,60,75,90].forEach(n=>{ I18N.es[n+'s/side']=n+'s/lado'; I18N.ja[n+'s/side']=n+'秒／片側'; I18N.ja[n+'s']=n+'秒'; });
+Object.assign(I18N.es,{"Spotify playlist": "Lista de Spotify", "Save": "Guardar", "Open playlist": "Abrir lista", "Add your playlist": "Añade tu lista", "That is not a Spotify link. In Spotify: Share, then Copy link.": "Eso no es un enlace de Spotify. En Spotify: Compartir y luego Copiar enlace."});
+Object.assign(I18N.ja,{"Spotify playlist": "Spotifyのプレイリスト", "Save": "保存", "Open playlist": "プレイリストを開く", "Add your playlist": "プレイリストを追加", "That is not a Spotify link. In Spotify: Share, then Copy link.": "Spotifyのリンクではありません。Spotifyで「シェア」→「リンクをコピー」。"});
 Object.assign(I18N.es,{'Set 1':'Serie 1','Then':'Después'}); Object.assign(I18N.ja,{'Set 1':'1セット目','Then':'以降'});
 Object.assign(I18N.es,{"Session score": "Puntuación", "Sets done": "Series hechas", "Rest discipline": "Disciplina de descanso", "Flow between lifts": "Fluidez entre ejercicios", "between sets": "entre series", "plan": "plan", "longest gap": "pausa más larga", "sets per 10 min": "series cada 10 min", "Timeline": "Cronología", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "Cada marca es una serie que marcaste. Los huecos son descanso, preparación o cambio de ejercicio.", "Time between sets": "Tiempo entre series", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "Una barra por pausa, en orden. Incluye la propia serie. La línea blanca es el plan de ese ejercicio; las barras grises son cambios de ejercicio.", "Next time": "La próxima vez", "Last time": "La última vez", "Focus today": "Enfoque de hoy", "Session reviews": "Análisis de sesiones", "tap one to open it": "toca una para abrirla", "Start the session clock and tick each set as you finish it. Your first review appears here.": "Inicia el reloj de sesión y marca cada serie al terminarla. Tu primer análisis aparecerá aquí.", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "Sesión limpia: lista completa y descansos según el plan. Mismo ritmo la próxima vez, y más peso donde llegaste al tope del rango.", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "La puntuación es mitad series hechas, 30% mantener los descansos cerca del plan y 20% no parar entre ejercicios. Se basa en tus toques, así que marca cada serie en cuanto la termines."});
 Object.assign(I18N.ja,{"Session score": "セッションスコア", "Sets done": "完了セット", "Rest discipline": "レストの規律", "Flow between lifts": "種目間の流れ", "between sets": "セット間", "plan": "予定", "longest gap": "最長の間隔", "sets per 10 min": "10分あたりのセット", "Timeline": "タイムライン", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "1本の線がチェックした1セット。空いた部分はレスト、準備、種目間の移動。", "Time between sets": "セット間の時間", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "間隔ごとに1本、順番どおり。セット自体の時間を含む。白い線はその種目の予定、灰色のバーは種目の切り替え。", "Next time": "次回に向けて", "Last time": "前回", "Focus today": "今日の重点", "Session reviews": "セッションの振り返り", "tap one to open it": "タップで開く", "Start the session clock and tick each set as you finish it. Your first review appears here.": "セッションの時計を開始し、各セットが終わるたびにチェックする。最初の振り返りがここに表示される。", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "きれいなセッション：リストは完了、レストも予定どおり。次回も同じペースで、回数の上限に届いた種目は重量を上げる。", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "スコアは完了セットが半分、レストを予定どおり保てたかが30%、種目間で止まらなかったかが20%。タップの時刻から計算するので、セットが終わった瞬間にチェックする。"});
@@ -1616,7 +1618,7 @@ function renderDay(){
   const first=Object.keys(state.w).sort()[0];
   $('delta').textContent=(first&&state.w[k])?((state.w[k]-state.w[first])>0?'+':'')+(state.w[k]-state.w[first]).toFixed(1)+' kg '+t('since your first weigh-in'):'';
 }
-function renderAll(){ renderPunch(); renderDay(); renderWeeks(); tickSession(); renderReviews(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
+function renderAll(){ renderPunch(); renderDay(); renderWeeks(); tickSession(); renderReviews(); paintMusic(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
 
 /* ===================== redesign: ring, tabs, swipe, charts ===================== */
 let pulsePip=null;
@@ -2117,10 +2119,21 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.innerHTML='<span data-t="Language">'+t('Language')+'</span><button class="act'+(LANG==='en'?' on':'')+'" data-l="en">English</button><button class="act'+(LANG==='es'?' on':'')+'" data-l="es">Español</button><button class="act'+(LANG==='ja'?' on':'')+'" data-l="ja">日本語</button>';
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
+  /* music: one Spotify playlist link, opened from Today and from the player */
+  const mw=document.createElement('div'); mw.className='musicset'; mw.id='musicSet';
+  mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
+  $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 21 · 30 Nov 2026';
+  ver.textContent='Version 22 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
+$('spSave').onclick=()=>{
+  const raw=$('spLink').value, u=cleanSpotify(raw), note=$('spNote');
+  if(!raw.trim()){ delete state.opt.spotify; note.textContent=''; }
+  else if(!u){ note.textContent=t('That is not a Spotify link. In Spotify: Share, then Copy link.'); note.className='ms-note bad'; return; }
+  else { state.opt.spotify=u; $('spLink').value=u; note.textContent=t('Saved ✓'); note.className='ms-note ok'; }
+  save(); flush(true); renderAll();
+};
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
   restartFromToday();
   $('backupMsg').textContent=t('Day 1 is now')+' '+fmtD(START)+'. '+t('Lift history, PBs and weigh-ins kept.');
@@ -2422,6 +2435,29 @@ function openPhoto(u,alt){
   o.innerHTML=`<img src="${u}" alt="${alt}"><button aria-label="${t('Close')}">✕</button>`;
   o.onclick=()=>o.remove(); document.body.appendChild(o);
 }
+/* ---- music ---- */
+const MUSIC_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>';
+function spotifyLink(){ const u=(state.opt&&state.opt.spotify)||''; return /^https:\/\/open\.spotify\.com\//.test(u) ? u : ''; }
+function cleanSpotify(v){
+  v=String(v||'').trim();
+  const m=v.match(/^spotify:(playlist|album|artist|track|show):([A-Za-z0-9]+)$/);
+  if(m) return 'https://open.spotify.com/'+m[1]+'/'+m[2];
+  const w=v.match(/^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|artist|track|show)\/([A-Za-z0-9]+)/);
+  return w ? 'https://open.spotify.com/'+w[1]+'/'+w[2] : '';
+}
+/* a real link, so iOS hands it to the Spotify app; with no link saved it leads to the setting instead */
+function musicBtn(cls){
+  const u=spotifyLink();
+  return u ? `<a class="music ${cls||''}" href="${u}" target="_blank" rel="noopener" aria-label="${t('Open playlist')}">${MUSIC_SVG}<span>${t('Open playlist')}</span></a>`
+           : `<button class="music ${cls||''} unset" data-music="set" aria-label="${t('Add your playlist')}">${MUSIC_SVG}<span>${t('Add your playlist')}</span></button>`;
+}
+function gotoMusicSetting(){ closePlayer(); showTab('plan'); setTimeout(()=>{ const f=$('spLink'); if(f){ f.scrollIntoView({block:'center'}); f.focus(); } },120); }
+function paintMusic(){
+  let m=$('musicToday'); const cta=$('startCta');
+  if(!m && cta){ m=document.createElement('div'); m.id='musicToday'; cta.after(m); }
+  if(m){ m.innerHTML=musicBtn('wide'); const b=m.querySelector('[data-music]'); if(b) b.onclick=gotoMusicSetting; }
+  const f=$('spLink'); if(f && document.activeElement!==f) f.value=(state.opt&&state.opt.spotify)||'';
+}
 function closeQueue(){ const q=$('plQueue'); if(q) q.remove(); }
 function closePlayer(){ clearInterval(plClockT); playerOpen=false; document.body.classList.remove('player-open'); const p=$('player'); if(p) p.hidden=true; }
 function renderPlayer(){
@@ -2444,6 +2480,7 @@ function renderPlayer(){
   p.innerHTML=`
     <div class="pl-top">
       <button class="pl-x" id="plClose" aria-label="${t('Close player')}">✕</button>
+      ${musicBtn('mini')}
       <span class="pl-title">${L} <b>${totalDone}/${total}</b></span>
       <span class="pl-clock mono" id="plClock">${running? '<small>'+t('Session time')+'</small><b class="sess-clock">'+plElapsed(g)+'</b>' : (g.end? t('done') : '')}</span>
     </div>
@@ -2481,6 +2518,7 @@ function renderPlayer(){
     </div>`;
   $('plClose').onclick=closePlayer;
   plCtx={ex,r,ph};
+  { const mb=p.querySelector('[data-music]'); if(mb) mb.onclick=gotoMusicSetting; }
   $('plUp').onclick=()=>openQueue(ex,r,ph);
   if(plSlide){ const bd=p.querySelector('.pl-body'); if(bd) bd.classList.add(plSlide>0?'in-r':'in-l'); plSlide=0; }
   if(!p.dataset.sw){ p.dataset.sw='1'; bindPlayerSwipe(p); }
@@ -2708,10 +2746,11 @@ function renderStartCta(){
   const r=rec(ymd(sel)), s=sessionFor(sel), isTrain=s.key!=='rest';
   const g=r.gym||{}, running=!!(g.start&&!g.end), ex=sessionExercises();
   const done=Object.values(r.sets||{}).reduce((a,v)=>a+v.filter(Boolean).length,0), total=ex.reduce((a,x)=>a+x.s,0);
-  if(!isTrain || (g.end && done>=total)){ c.hidden=true; return; }
+  if(!isTrain || (g.end && done>=total)){ c.hidden=true; paintMusic(); return; }
   c.hidden=false;
   c.textContent = t(running ? 'Continue workout' : (done>0 ? 'Resume workout' : 'Start workout'));
   c.onclick=()=>{ if(!running && !g.end) gymStart(ymd(sel)); openPlayer(); };
+  paintMusic();
 }
 
 /* --- muscle heatmap (Plan tab) --- */

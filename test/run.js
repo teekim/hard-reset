@@ -498,5 +498,23 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('finishing an exercise starts the 90 s changeover', N.w.eval('tmTotal') === 90 && /Incline dumbbell press/.test(N.d.getElementById('tmLabel').textContent), N.w.eval('tmTotal') + ' ' + N.d.getElementById('tmLabel').textContent);
     check('no script errors', N.errs.length === 0, N.errs.join(' | '));
   }
+  console.log('\nv22: Spotify playlist link');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const db = {};
+    const M = boot({ now: [2026, 12, 1, 20], seed, db }); await sleep(1500);
+    check('with no link the Today button asks for one', !!M.d.querySelector('#musicToday button.music.unset'));
+    const f = M.d.getElementById('spLink');
+    f.value = 'hello'; M.click(M.d.getElementById('spSave')); await sleep(50);
+    check('a non-Spotify link is refused', /not a Spotify link/.test(M.d.getElementById('spNote').textContent) && !M.w.eval('state.opt.spotify'));
+    f.value = 'https://open.spotify.com/intl-ja/playlist/37i9dQZF1DX76Wlfdnj7AP?si=abc123'; M.click(M.d.getElementById('spSave')); await sleep(SETTLE + 300);
+    check('a share link is saved without its tracking part', JSON.parse(db['hardreset-v4']).opt.spotify === 'https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP', JSON.parse(db['hardreset-v4']).opt.spotify);
+    const a = M.d.querySelector('#musicToday a.music');
+    check('Today gets a real link to the playlist', !!a && a.getAttribute('href') === 'https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP' && a.target === '_blank');
+    M.click(M.d.querySelector('#tabs button[data-go="today"]')); await sleep(100);
+    M.click(M.d.getElementById('startCta')); await sleep(300);
+    check('the player header carries the same link', !!M.d.querySelector('#player a.music.mini[href*="37i9dQZF1DX76Wlfdnj7AP"]'));
+    check('no script errors', M.errs.length === 0, M.errs.join(' | '));
+  }
   done();
 })();

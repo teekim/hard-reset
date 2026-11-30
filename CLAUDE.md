@@ -55,6 +55,7 @@ give it an icon, full-screen mode and offline shell.
 | pictograms | `PICTO` (42 stick-figure SVGs, 48×48, body/gear/head strokes), `ALIAS` name→key, `picto(name,cls)`. Rows, warm-ups, player and library all use it. Draw new ones in the same system; check them on a contact sheet before shipping |
 | photos | `PHOTO` (exercise name → file on `PHOTO_BASE`), `hero(name)` in the player, `.lib-photo` in the library, `openPhoto()` lightbox. AI-generated images of the owner, hotlinked from Higgsfield; `onerror` falls back to the pictogram. Motivation only, never the form reference. Move them into `img/` when the files are available |
 | backdrops | `#bg` (empty industrial gym, `BG_ROOM`) behind the whole app and a picture behind the hero ring (`paintBackdrops`: the day's first lift, or `BG_RACK` on rest days). Hotlinked like the photos and shown only after they load; without them the CSS gradients carry the look |
+| music | `state.opt.spotify` holds one cleaned `open.spotify.com` link (set at the bottom of Plan, `cleanSpotify`). `musicBtn()` renders a real `<a target=_blank>` on Today (`#musicToday`) and in the player header so iOS hands it to the Spotify app; with no link it leads to the setting. No Spotify API, no login |
 | library / random | `BUILDS` (what each movement does for the physique), `allExercises()`, `renderLibrary()` on Plan (built once). `RANDOM_POOL` + `shuffleWorkout(seed)` → `randomSession(names)`; a day's shuffle is stored in `state.d[k].randomEx` with `override:'random'` so it is stable until re-shuffled |
 | physique ladder | `renderPhysique()` + `silhouette(f)` on Body: the anatomy figure morphing across `STAGES` (bf %), each stage dated from `projection()`. Schematic only — never present it as a photo or a prediction of his body |
 | missed / make-up / Return | `missedSessions()`, `suggestedMakeup()`, `daysSinceLift()`, `needsReturn()` (≥10 days) |
@@ -62,7 +63,7 @@ give it an icon, full-screen mode and offline shell.
 | frame | `heightCm()` (`state.opt.height`, default 186) + `renderFrame()` → BMI, lean mass, FFMI under the weigh-in inputs |
 | resets | session / day / all, `restartFromToday()` |
 
-State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},ev[],steps,override,randomEx}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut,height}, savedAt }`
+State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},ev[],steps,override,randomEx}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut,height,spotify}, savedAt }`
 
 ## Languages
 
