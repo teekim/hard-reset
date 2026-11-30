@@ -100,11 +100,11 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     const [minus, plus] = row.querySelectorAll('.stp');
     T.click(plus); await sleep(100);
     const wi = row.querySelector('.load input');
-    check('plus stepper seeds from the suggested weight and adds 2.5', parseFloat(wi.value) > 0 && Number.isInteger(parseFloat(wi.value) * 2), wi.value);
+    check('plus stepper seeds from the suggested weight and adds one step', parseFloat(wi.value) > 0 && Number.isInteger(parseFloat(wi.value) * 2), wi.value);
     const v1 = parseFloat(wi.value);
     T.click(minus); await sleep(SETTLE);
-    check('minus stepper steps back by the increment', parseFloat(row.querySelector('.load input').value) === v1 - 2.5, row.querySelector('.load input').value);
-    check('stepper value persisted', JSON.parse(db['hardreset-v4']).d['2026-09-08'].load[0].w === v1 - 2.5);
+    check('minus stepper steps back by the increment (a 2.5 kg plate each side = 5 kg)', parseFloat(row.querySelector('.load input').value) === v1 - 5, row.querySelector('.load input').value);
+    check('stepper value persisted', JSON.parse(db['hardreset-v4']).d['2026-09-08'].load[0].w === v1 - 5);
     T.click(T.d.querySelector('.cell[data-today="1"]')); await sleep(150);
     check('grid tap opens Today', vis() === 'today', vis());
     check('no script errors', T.errs.length === 0, T.errs.join(' | '));
@@ -456,6 +456,30 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     st = JSON.parse(db['hardreset-v4']).d['2026-12-08'];
     check('unticking removes it', st.ev.length === 0, JSON.stringify(st.ev));
     check('no script errors', V.errs.length === 0, V.errs.join(' | '));
+  }
+  console.log('\nv19: load-outs');
+  {
+    const seed = { d: {}, w: { '2026-11-30': 80.4 }, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const G = boot({ now: [2026, 12, 1, 20], seed }); await sleep(1500);                  // Tuesday: Push
+    const g = (n, w) => G.w.eval('gearText')(n, w);
+    check('barbell: 20 kg bar plus plates per side', g('Barbell bench press', 60) === '20 kg bar + 15 + 5 per side', g('Barbell bench press', 60));
+    check('barbell: heavier uses the 25s first', g('Back squat', 100) === '20 kg bar + 25 + 15 per side', g('Back squat', 100));
+    check('barbell: 20 kg is the bar alone', /^Bar only/.test(g('Barbell bench press', 20)), g('Barbell bench press', 20));
+    check('barbell: an unloadable number shows the nearest real total', g('Barbell bench press', 52.5) === '20 kg bar + 15 + 2.5 per side (= 55 kg)', g('Barbell bench press', 52.5));
+    check('dumbbells come in even kilos, two of them', g('Incline dumbbell press', 15) === '2 × 16 kg dumbbells (one per hand)' && g('Dumbbell curl', 12) === '2 × 12 kg dumbbells (one per hand)', g('Incline dumbbell press', 15));
+    check('single-dumbbell lifts say one', g('Weighted hanging knee raise', 6) === '1 × 6 kg dumbbell', g('Weighted hanging knee raise', 6));
+    check('leg press counts plates per side, no bar', g('Leg press', 110) === '25 + 25 + 5 per side', g('Leg press', 110));
+    const plans = G.w.eval("['Barbell bench press','Back squat','Romanian deadlift','Barbell hip thrust','Barbell or chest-supported row'].flatMap(n=>setWeights(n,4,'8–10').list)");
+    check('every barbell suggestion is loadable (20 + multiples of 5)', plans.every(w => w >= 20 && (w - 20) % 5 === 0), plans.join(' '));
+    const dbs = G.w.eval("['Incline dumbbell press','Seated dumbbell shoulder press','Dumbbell curl','Hammer curl','Walking lunge'].flatMap(n=>setWeights(n,3,'10–12').list)");
+    check('every dumbbell suggestion is an even number', dbs.every(w => w % 2 === 0), dbs.join(' '));
+    const row = [...G.d.querySelectorAll('#work .row.ex')].find(r => r.querySelector('.t').textContent === 'Barbell bench press');
+    check('row shows the load-out for the first set and the rest', row.querySelectorAll('.gear span').length === 2 && /20 kg bar/.test(row.querySelector('.gear').textContent), row.querySelector('.gear').textContent);
+    const wi = row.querySelector('.load input'); wi.value = '70'; wi.oninput(); await sleep(50);
+    check('typing a weight updates the load-out', /70 kg/.test(row.querySelector('.gear').textContent) && /25 per side/.test(row.querySelector('.gear').textContent), row.querySelector('.gear').textContent);
+    G.click(G.d.getElementById('startCta')); await sleep(300);
+    check('player shows the load-out for the set in hand', /20 kg bar|Bar only/.test(G.d.getElementById('plGear').textContent), G.d.getElementById('plGear').textContent);
+    check('no script errors', G.errs.length === 0, G.errs.join(' | '));
   }
   done();
 })();

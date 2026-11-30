@@ -40,6 +40,7 @@ give it an icon, full-screen mode and offline shell.
 | `WARM`, `DAILY`, `mealsFor()`, `GYM` | warm-ups; habits (sub-text may be a function of (isTrain, phase)); meals come from slot pools `TB/TL/TD/TS` (training) and `RB/RL/RD/RS` (rest), indexed by the day's position in the plan. Pool sizes are coprime, so all 90 days differ; keep new items within ~30 kcal of their slot so any combination scores the same. Sunday dinner is the free meal; gym 20:00 |
 | `MCOL` | one colour per muscle group — rows (`--mg`), player chips, load bars, heatmap, today strip. Never reuse the session accents for this |
 | `LOADS`, `suggest()`, `verdict()` | per-exercise bodyweight ratios; double progression up/hold/deload; `easingIn()` 85% after a Return |
+| load-outs | The owner's gym: 20 kg bar (`BAR_KG`), plates 25/15/10/5/2.5 (`PLATES`), dumbbells in 2 kg steps. `loadStep(u)` rounds suggestions to loadable weights (bar and plate-loaded 5 kg, dumbbells 2 kg, pin stacks 2.5), `incFor(name)` is the real jump, `gearText(name,w)` spells the load-out (bar + plates per side, which dumbbells, pin) and `gearLine()` puts it under each row's sets and in the player. Barbell totals always include the bar |
 | trend / `calorieCall()` | least-squares weight slope → ±150 kcal advice. Targets 0.25–0.70 kg/wk |
 | state + persistence | dual-layer (host `window.storage` + localStorage), newer-copy-wins by `savedAt`, loss-detection marker, rolling backup key |
 | render | `renderPunch()` (90-day grid), `renderDay()` (Today tab), `renderRing()`, `renderWeightChart()`, `renderLifts()` |

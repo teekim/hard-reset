@@ -328,6 +328,7 @@ Object.assign(I18N.ja,{'reps':'回数','Every meal':'毎食','After each meal':'
 I18N.es['walk / swim / cycle']='caminar / nadar / bici';
 [8,10,12,14,15,16,20].forEach(n=>{ I18N.es[n+'/leg']=n+'/pierna'; I18N.ja[n+'/leg']=n+'回／片脚'; I18N.es[n+'/side']=n+'/lado'; I18N.ja[n+'/side']=n+'回／片側'; });
 [20,30,40,45,60,75,90].forEach(n=>{ I18N.es[n+'s/side']=n+'s/lado'; I18N.ja[n+'s/side']=n+'秒／片側'; I18N.ja[n+'s']=n+'秒'; });
+Object.assign(I18N.es,{'Set 1':'Serie 1','Then':'Después'}); Object.assign(I18N.ja,{'Set 1':'1セット目','Then':'以降'});
 Object.assign(I18N.es,{"Session score": "Puntuación", "Sets done": "Series hechas", "Rest discipline": "Disciplina de descanso", "Flow between lifts": "Fluidez entre ejercicios", "between sets": "entre series", "plan": "plan", "longest gap": "pausa más larga", "sets per 10 min": "series cada 10 min", "Timeline": "Cronología", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "Cada marca es una serie que marcaste. Los huecos son descanso, preparación o cambio de ejercicio.", "Time between sets": "Tiempo entre series", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "Una barra por pausa, en orden. Incluye la propia serie. La línea blanca es el plan de ese ejercicio; las barras grises son cambios de ejercicio.", "Next time": "La próxima vez", "Last time": "La última vez", "Focus today": "Enfoque de hoy", "Session reviews": "Análisis de sesiones", "tap one to open it": "toca una para abrirla", "Start the session clock and tick each set as you finish it. Your first review appears here.": "Inicia el reloj de sesión y marca cada serie al terminarla. Tu primer análisis aparecerá aquí.", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "Sesión limpia: lista completa y descansos según el plan. Mismo ritmo la próxima vez, y más peso donde llegaste al tope del rango.", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "La puntuación es mitad series hechas, 30% mantener los descansos cerca del plan y 20% no parar entre ejercicios. Se basa en tus toques, así que marca cada serie en cuanto la termines."});
 Object.assign(I18N.ja,{"Session score": "セッションスコア", "Sets done": "完了セット", "Rest discipline": "レストの規律", "Flow between lifts": "種目間の流れ", "between sets": "セット間", "plan": "予定", "longest gap": "最長の間隔", "sets per 10 min": "10分あたりのセット", "Timeline": "タイムライン", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "1本の線がチェックした1セット。空いた部分はレスト、準備、種目間の移動。", "Time between sets": "セット間の時間", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "間隔ごとに1本、順番どおり。セット自体の時間を含む。白い線はその種目の予定、灰色のバーは種目の切り替え。", "Next time": "次回に向けて", "Last time": "前回", "Focus today": "今日の重点", "Session reviews": "セッションの振り返り", "tap one to open it": "タップで開く", "Start the session clock and tick each set as you finish it. Your first review appears here.": "セッションの時計を開始し、各セットが終わるたびにチェックする。最初の振り返りがここに表示される。", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "きれいなセッション：リストは完了、レストも予定どおり。次回も同じペースで、回数の上限に届いた種目は重量を上げる。", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "スコアは完了セットが半分、レストを予定どおり保てたかが30%、種目間で止まらなかったかが20%。タップの時刻から計算するので、セットが終わった瞬間にチェックする。"});
 Object.assign(I18N.es,{"Today's plan": "Plan de hoy", "Switched to": "Cambiado a", "Change": "Cambiar", "Back to plan": "Volver al plan", "This is the planned session for today.": "Esta es la sesión planificada para hoy.", "You switched this day. The plan was": "Has cambiado este día. El plan era", "You did this session a day early, so today is recovery.": "Hiciste esta sesión un día antes, así que hoy toca recuperación.", "The plan is Push on Tuesday, Pull on Thursday, Legs on Saturday. Every other day is recovery. Change a day only to make up a missed session or to train a day early.": "El plan es Empuje el martes, Tirón el jueves y Pierna el sábado. Los demás días son de recuperación. Cambia un día solo para recuperar una sesión perdida o para entrenar un día antes.", "Session time": "Tiempo de sesión"});
@@ -522,7 +523,8 @@ function findExercise(name){ return allExercises().find(e=>e.n===name); }
 
 /* ===================== loads & progression =====================
    k  = week-1 starting estimate as a multiple of bodyweight
-   u  = bar (rounds to 2.5) | db (per hand, rounds to 1) | mach (rounds to 2.5) | bw
+   u  = bar (20 kg bar + plate pairs, so 5 kg steps) | db (per hand, even kg only) | plates (plate-loaded machine, 5 kg steps)
+        | mach (pin stack, 2.5) | bw
    inc= what you add when you earn the jump
    sc = ramp (first set at 85% as a feeler) | straight (same weight all sets) | bw
 */
@@ -550,7 +552,7 @@ const LOADS = {
   'Plank':                          {u:'bw'},
   'Back squat':                     {k:0.75,u:'bar', inc:5,  sc:'ramp'},
   'Romanian deadlift':              {k:0.70,u:'bar', inc:5,  sc:'ramp'},
-  'Leg press':                      {k:1.40,u:'mach',inc:10, sc:'ramp'},
+  'Leg press':                      {k:1.40,u:'plates',inc:10, sc:'ramp'},
   'Walking lunge':                  {k:0.15,u:'db',  inc:2,  sc:'straight'},
   'Standing calf raise':            {k:0.80,u:'mach',inc:5,  sc:'straight'},
   'Seated calf raise':              {k:0.50,u:'mach',inc:2.5,sc:'straight'},
@@ -562,6 +564,42 @@ const LOADS = {
   'Side plank':                     {u:'bw'},
   'Dead bug':                       {u:'bw'}
 };
+/* ===================== what to actually pick up =====================
+   The owner's gym: 20 kg bar, plates of 25/15/10/5/2.5, dumbbells in 2 kg steps. Suggestions are rounded to
+   weights that can be loaded with that kit, and gearText() spells the load-out next to every number. */
+const BAR_KG=20, PLATES=[25,15,10,5,2.5];
+const GEAR_ONE={'Weighted hanging knee raise':1,'Weighted decline sit-up':1};
+const loadStep = u => (u==='bar'||u==='plates') ? 5 : u==='db' ? 2 : 2.5;
+const incFor = name => { const L=LOADS[name]; if(!L||L.u==='bw') return 2.5; const st=loadStep(L.u); return Math.max(st, Math.round((L.inc||st)/st)*st); };
+function platesFor(side){ const o=[]; let rest=side; PLATES.forEach(pk=>{ while(rest>=pk-1e-9){ o.push(pk); rest-=pk; } }); return o; }
+function gearText(name,w){
+  const L=LOADS[name]; w=parseFloat(w);
+  if(!L||L.u==='bw'||isNaN(w)||w<=0) return '';
+  const J=LANG==='ja', S=LANG==='es', f=v=>String(Math.round(v*10)/10);
+  if(L.u==='db'){
+    const each=Math.max(2,Math.round(w/2)*2);
+    if(GEAR_ONE[name]) return J?`${each}kgのダンベル1個`:S?`1 mancuerna de ${each} kg`:`1 × ${each} kg dumbbell`;
+    return J?`${each}kgのダンベル2個（片手に1個ずつ）`:S?`2 mancuernas de ${each} kg (una por mano)`:`2 × ${each} kg dumbbells (one per hand)`;
+  }
+  if(L.u==='bar'||L.u==='plates'){
+    const bar=L.u==='bar'?BAR_KG:0;
+    if(L.u==='bar' && w<bar+2.5) return J?`バーのみ（${bar}kg）、プレートなし`:S?`Solo la barra (${bar} kg), sin discos`:`Bar only (${bar} kg), no plates`;
+    const side=Math.max(2.5,Math.round(((w-bar)/2)/2.5)*2.5), pl=platesFor(side).map(f).join(' + '), tot=bar+side*2;
+    const head=L.u==='bar' ? (J?`バー${bar}kg ＋ 片側に ${pl}`:S?`Barra de ${bar} kg + ${pl} por lado`:`${bar} kg bar + ${pl} per side`)
+                           : (J?`片側に ${pl}`:S?`${pl} por lado`:`${pl} per side`);
+    return head+(Math.abs(tot-w)>0.01 ? (J?`（合計${f(tot)}kg）`:` (= ${f(tot)} kg)`) : '');
+  }
+  return J?`ウェイトスタックのピン：${f(w)}kg`:S?`Selector de placas en ${f(w)} kg`:`Stack pin at ${f(w)} kg`;
+}
+/* the load-out line under a row's sets: what is typed if anything, else the plan (first set apart when it ramps) */
+function gearLine(name, plan, typed){
+  typed=parseFloat(typed);
+  if(!isNaN(typed)&&typed>0) return `<span><b class="mono">${typed} kg</b> ${gearText(name,typed)}</span>`;
+  if(!plan||!plan.list.length) return '';
+  const a=plan.list[0], b=plan.list[plan.list.length-1];
+  if(a===b) return `<span><b class="mono">${b} kg</b> ${gearText(name,b)}</span>`;
+  return `<span><i>${t('Set 1')}</i><b class="mono">${a} kg</b> ${gearText(name,a)}</span><span><i>${t('Then')}</i><b class="mono">${b} kg</b> ${gearText(name,b)}</span>`;
+}
 const bodyWeight = ()=>{
   const ks=Object.keys(state.w||{}).sort();
   return ks.length ? state.w[ks[ks.length-1]] : 82.6;
@@ -620,7 +658,7 @@ let returnMode=false;   /* set by renderDay when the selected day is a Return se
 function suggest(name, repsTarget){
   const L=LOADS[name];
   if(!L||L.u==='bw') return null;
-  const step=L.u==='db'?1:2.5;
+  const step=loadStep(L.u);
   if(returnMode){
     const last=state.last[name];
     const base=roundTo((last&&last.w ? last.w : bodyWeight()*L.k)*0.6, step);
@@ -632,8 +670,8 @@ function suggest(name, repsTarget){
     base=roundTo(bodyWeight()*L.k, step);
     note={kind:'start', text:'Week-1 estimate — adjust after your first set.'};
   }else if(v.kind==='up'){
-    base=roundTo(v.base+L.inc, step);
-    note={kind:'up', text:(LANG==='ja'?'前回、回数の上限に到達。重量アップ：+':LANG==='es'?'La última vez llegaste al tope del rango — te has ganado +':'You hit the top of the range last time — earned +')+L.inc+' kg.'};
+    base=roundTo(v.base+incFor(name), step);
+    note={kind:'up', text:(LANG==='ja'?'前回、回数の上限に到達。重量アップ：+':LANG==='es'?'La última vez llegaste al tope del rango — te has ganado +':'You hit the top of the range last time — earned +')+incFor(name)+' kg.'};
   }else if(v.kind==='ease'){
     base=roundTo(v.base*0.85, step);
     note={kind:'hold', text:(LANG==='ja'?'リターン後の最初の通常セッション。前回の重量の85%。次回から元の数字に戻る。':LANG==='es'?'Primera sesión normal tras tu día de Vuelta — 85% de tu último peso. La próxima, números completos.':'First normal session after your Return day — 85% of your last weight. Back to full numbers next time.')};
@@ -653,7 +691,7 @@ function setWeights(name,sets,repsTarget){
     const f = (s.sc==='ramp' && i===0) ? 0.85 : 1;
     out.push(roundTo(s.base*f, s.step));
   }
-  return {list:out, unit:s.u, inc:s.inc, note:s.note};
+  return {list:out, unit:s.u, inc:incFor(name), note:s.note};
 }
 
 /* ===================== weight trend & calorie call =====================
@@ -1365,6 +1403,7 @@ function renderDay(){
                   : '<span class="vd est">'+t('Estimate')+'</span>';
       p.innerHTML=`${badge}<span class="mono" hidden>${plan.list.join(' → ')} kg</span><span class="pl2">${t(plan.note.text)}${plan.unit==='db'?' '+t('Per hand.'):''}</span>`;
       el.querySelector('.sets').after(p);
+      const gl=document.createElement('div'); gl.className='gear'; gl.innerHTML=gearLine(e.n, plan, (r.load[n]||{}).w); p.after(gl);
     }
 
     /* load logging */
@@ -1372,7 +1411,7 @@ function renderDay(){
       const lw=el.querySelector('.load');
       const cur=r.load[n]||{};
       const last=state.last[e.n], pb=state.pb[e.n];
-      const inc=(LOADS[e.n]&&LOADS[e.n].inc)||2.5;
+      const inc=incFor(e.n);
       lw.innerHTML=`<button class="stp" type="button" aria-label="${e.n} minus ${inc} kg">−</button><input type="number" step="0.5" inputmode="decimal" placeholder="${last&&last.w?last.w:'kg'}" value="${cur.w??''}" aria-label="${e.n} weight"><button class="stp" type="button" aria-label="${e.n} plus ${inc} kg">+</button>
         <span class="x">×</span>
         <input type="number" step="1" inputmode="numeric" placeholder="${last&&last.r?last.r:'reps'}" value="${cur.r??''}" aria-label="${e.n} reps">
@@ -1407,7 +1446,7 @@ function renderDay(){
         save();
         if(rerender===true) renderDay();
       };
-      wi.oninput=()=>commit(false); ri.oninput=()=>commit(false);
+      wi.oninput=()=>{ commit(false); const gl=el.querySelector('.gear'); if(gl) gl.innerHTML=gearLine(e.n, plan, parseFloat(wi.value)); }; ri.oninput=()=>commit(false);
       wi.onblur=()=>{ commit(true); clearTimeout(saveTimer); flush(true); };
       ri.onblur=()=>{ commit(true); clearTimeout(saveTimer); flush(true); };
     }
@@ -2075,7 +2114,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 18 · 30 Nov 2026';
+  ver.textContent='Version 19 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2394,7 +2433,7 @@ function renderPlayer(){
       <div class="pl-target disp">${e.s} × ${t(e.r[ph])}</div>
       ${e.tech&&e.tech.length?'<div class="techs pl">'+techChips(e)+'</div>':''}
       <div class="sets pl-sets">${r.sets[n].map((v,x)=>'<button class="pip'+(v?' on':'')+'" aria-pressed="'+v+'" data-x="'+x+'">'+(x+1)+'</button>').join('')}</div>
-      ${plan? `<div class="pl-plan">${plan.list.map((w,x)=>'<span class="'+(x===nextSet?'now':'')+'">'+w+'</span>').join('<i>→</i>')} <small>kg${plan.unit==='db'?' '+t('each'):''}</small></div>`:''}
+      ${plan? `<div class="pl-plan">${plan.list.map((w,x)=>'<span class="'+(x===nextSet?'now':'')+'">'+w+'</span>').join('<i>→</i>')} <small>kg${plan.unit==='db'?' '+t('each'):''}</small></div><div class="pl-gear" id="plGear">${gearText(e.n, cur.w!=null&&cur.w!==''?cur.w:plan.list[Math.max(0,nextSet)])}</div>`:''}
       ${e.g!=='cond'? `<div class="pl-log">
         <button class="stp" data-d="-1" aria-label="minus">−</button>
         <input id="plW" type="number" step="0.5" inputmode="decimal" placeholder="${last&&last.w?last.w:'kg'}" value="${cur.w??''}" aria-label="weight">
@@ -2444,12 +2483,13 @@ function renderPlayer(){
     b.onclick=()=>{
       const wi=$('plW'); let base=parseFloat(wi.value);
       if(isNaN(base)) base = plan ? plan.list[Math.max(0,nextSet)] : (last?last.w:0);
-      const inc=(LOADS[e.n]&&LOADS[e.n].inc)||2.5;
+      const inc=incFor(e.n);
       wi.value=Math.max(0, Math.round((base+(+b.dataset.d)*inc)*2)/2);
+      wi.dispatchEvent(new Event('input'));
     };
   });
   if($('plW')){ const wi=$('plW'), ri=$('plR');
-    const c=()=>{ commitLoad(r,n,e,k,parseFloat(wi.value),parseInt(ri.value,10)); };
+    const c=()=>{ commitLoad(r,n,e,k,parseFloat(wi.value),parseInt(ri.value,10)); const pg=$('plGear'); if(pg){ const tv=parseFloat(wi.value); pg.textContent=gearText(e.n, isNaN(tv)?(plan?plan.list[Math.max(0,nextSet)]:null):tv); } };
     wi.onblur=c; ri.onblur=c; }
   /* rest overlay inside the player */
   renderRestOverlay();

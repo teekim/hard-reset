@@ -928,3 +928,12 @@ html,body,button,a,input,label,select,.pip,#player,#player *,#dock,#dock *{touch
 .rvrow .sc i b{display:block;height:100%;background:var(--accent);border-radius:999px}
 .rvrow .sc em{font-style:normal;font-size:13px;width:24px;text-align:right}
 .rvrow:focus-visible{outline:2px solid var(--bone);outline-offset:-2px}
+
+/* ---- v19: load-out line (which dumbbells, which plates) ---- */
+.gear{display:grid;gap:5px;margin:8px 0 2px;padding:9px 12px;border-radius:var(--r-sm);background:var(--ink);font-size:13px;line-height:1.4;color:var(--bone)}
+.gear:empty{display:none}
+.gear span{display:block}
+.gear i{font-style:normal;color:var(--muted);margin-right:8px}
+.gear b{font-weight:600;margin-right:8px;color:var(--mg,var(--accent))}
+.pl-gear{margin:6px auto 2px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line-soft);font-size:14px;color:var(--bone);text-align:center;width:fit-content;max-width:100%}
+.pl-gear:empty{display:none}
