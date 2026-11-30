@@ -330,6 +330,7 @@ I18N.es['walk / swim / cycle']='caminar / nadar / bici';
 [20,30,40,45,60,75,90].forEach(n=>{ I18N.es[n+'s/side']=n+'s/lado'; I18N.ja[n+'s/side']=n+'秒／片側'; I18N.ja[n+'s']=n+'秒'; });
 Object.assign(I18N.es,{"Spotify playlist": "Lista de Spotify", "Save": "Guardar", "Open playlist": "Abrir lista", "Add your playlist": "Añade tu lista", "That is not a Spotify link. In Spotify: Share, then Copy link.": "Eso no es un enlace de Spotify. En Spotify: Compartir y luego Copiar enlace."});
 Object.assign(I18N.ja,{"Spotify playlist": "Spotifyのプレイリスト", "Save": "保存", "Open playlist": "プレイリストを開く", "Add your playlist": "プレイリストを追加", "That is not a Spotify link. In Spotify: Share, then Copy link.": "Spotifyのリンクではありません。Spotifyで「シェア」→「リンクをコピー」。"});
+Object.assign(I18N.es,{'Motivation audio':'Audio de motivación'}); Object.assign(I18N.ja,{'Motivation audio':'モチベーション音声'});
 Object.assign(I18N.es,{'Set 1':'Serie 1','Then':'Después'}); Object.assign(I18N.ja,{'Set 1':'1セット目','Then':'以降'});
 Object.assign(I18N.es,{"Session score": "Puntuación", "Sets done": "Series hechas", "Rest discipline": "Disciplina de descanso", "Flow between lifts": "Fluidez entre ejercicios", "between sets": "entre series", "plan": "plan", "longest gap": "pausa más larga", "sets per 10 min": "series cada 10 min", "Timeline": "Cronología", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "Cada marca es una serie que marcaste. Los huecos son descanso, preparación o cambio de ejercicio.", "Time between sets": "Tiempo entre series", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "Una barra por pausa, en orden. Incluye la propia serie. La línea blanca es el plan de ese ejercicio; las barras grises son cambios de ejercicio.", "Next time": "La próxima vez", "Last time": "La última vez", "Focus today": "Enfoque de hoy", "Session reviews": "Análisis de sesiones", "tap one to open it": "toca una para abrirla", "Start the session clock and tick each set as you finish it. Your first review appears here.": "Inicia el reloj de sesión y marca cada serie al terminarla. Tu primer análisis aparecerá aquí.", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "Sesión limpia: lista completa y descansos según el plan. Mismo ritmo la próxima vez, y más peso donde llegaste al tope del rango.", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "La puntuación es mitad series hechas, 30% mantener los descansos cerca del plan y 20% no parar entre ejercicios. Se basa en tus toques, así que marca cada serie en cuanto la termines."});
 Object.assign(I18N.ja,{"Session score": "セッションスコア", "Sets done": "完了セット", "Rest discipline": "レストの規律", "Flow between lifts": "種目間の流れ", "between sets": "セット間", "plan": "予定", "longest gap": "最長の間隔", "sets per 10 min": "10分あたりのセット", "Timeline": "タイムライン", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "1本の線がチェックした1セット。空いた部分はレスト、準備、種目間の移動。", "Time between sets": "セット間の時間", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "間隔ごとに1本、順番どおり。セット自体の時間を含む。白い線はその種目の予定、灰色のバーは種目の切り替え。", "Next time": "次回に向けて", "Last time": "前回", "Focus today": "今日の重点", "Session reviews": "セッションの振り返り", "tap one to open it": "タップで開く", "Start the session clock and tick each set as you finish it. Your first review appears here.": "セッションの時計を開始し、各セットが終わるたびにチェックする。最初の振り返りがここに表示される。", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "きれいなセッション：リストは完了、レストも予定どおり。次回も同じペースで、回数の上限に届いた種目は重量を上げる。", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "スコアは完了セットが半分、レストを予定どおり保てたかが30%、種目間で止まらなかったかが20%。タップの時刻から計算するので、セットが終わった瞬間にチェックする。"});
@@ -2035,7 +2036,7 @@ function runT(){
   tmEnd=Date.now()+tmLeft*1000;
   tmTick=setInterval(()=>{
     tmLeft=Math.max(0,Math.round((tmEnd-Date.now())/1000));
-    if(tmLeft>0 && tmLeft<=5) countdownTick(tmLeft);
+    if(tmLeft>0 && tmLeft<=3) countdownTick(tmLeft);
     if(tmLeft<=0){ stopT(); ping(); }
     paint();
   },250);
@@ -2063,18 +2064,29 @@ function tone(freq, when, dur, vol){
     o.start(t); o.stop(t+(dur||0.18)+0.02);
   }catch(e){}
 }
-/* speech if the device offers it, tones as the fallback */
+/* speech if the device offers it, tones as the fallback.
+   The coach is the deepest male voice the phone has for the language, pitched down. */
+const MALE_VOICE=/daniel|aaron|arthur|gordon|oliver|alex|fred|reed|rocko|eddy|rishi|jorge|diego|carlos|juan|otoya|hattori|ichiro|male|男/i;
+function coachVoice(){
+  try{
+    const lang=LANG==='es'?'es':LANG==='ja'?'ja':'en';
+    const vs=window.speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith(lang));
+    return vs.find(v=>MALE_VOICE.test(v.name)) || null;
+  }catch(e){ return null; }
+}
+try{ if('speechSynthesis' in window) window.speechSynthesis.getVoices(); }catch(e){}
 let voiceOK=null;
 function speak(text, rate){
   try{
     if(!('speechSynthesis' in window)) return false;
     const u=new SpeechSynthesisUtterance(text);
-    u.rate=rate||1.05; u.pitch=1; u.volume=0.9; u.lang=LANG==='es'?'es-ES':LANG==='ja'?'ja-JP':'en-GB';
+    u.rate=rate||1.0; u.pitch=0.6; u.volume=1; u.lang=LANG==='es'?'es-ES':LANG==='ja'?'ja-JP':'en-GB';
+    const v=coachVoice(); if(v) u.voice=v;
     window.speechSynthesis.speak(u);
     return true;
   }catch(e){ return false; }
 }
-/* fires once per second over the last five */
+/* fires once per second over the last three: 3, 2, 1, then "Go. Next!" */
 function countdownTick(secLeft){
   if(spoken.has(secLeft)) return;
   spoken.add(secLeft);
@@ -2083,7 +2095,7 @@ function countdownTick(secLeft){
 }
 function ping(){
   spoken.clear();
-  if(state.opt.voice!==false) speak(LANG==='ja'?'スタート':LANG==='es'?'Ya':'Go', 1.0);
+  if(state.opt.voice!==false) speak(LANG==='ja'?'ゴー。次！':LANG==='es'?'¡Ya! ¡Siguiente!':'Go. Next!', 0.95);
   /* rising two-note chime, then a short double buzz */
   tone(784, 0,    0.20, 0.16);
   tone(1046, 0.16, 0.30, 0.16);
@@ -2124,7 +2136,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 23 · 30 Nov 2026';
+  ver.textContent='Version 24 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2486,6 +2498,8 @@ function cleanSpotify(v){
   const w=v.match(/^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|artist|track|show)\/([A-Za-z0-9]+)/);
   return w ? 'https://open.spotify.com/'+w[1]+'/'+w[2] : '';
 }
+/* motivation speeches, audio only: searches that open in the music apps, which keep playing behind this one */
+const MOTI=[['Spotify','https://open.spotify.com/search/gym%20motivation%20speeches'],['YouTube Music','https://music.youtube.com/search?q=gym+motivation+speeches']];
 /* a real link, so iOS hands it to the Spotify app; with no link saved it leads to the setting instead */
 function musicBtn(cls){
   const u=spotifyLink();
@@ -2496,7 +2510,7 @@ function gotoMusicSetting(){ closePlayer(); showTab('plan'); setTimeout(()=>{ co
 function paintMusic(){
   let m=$('musicToday'); const cta=$('startCta');
   if(!m && cta){ m=document.createElement('div'); m.id='musicToday'; cta.after(m); }
-  if(m){ m.innerHTML=musicBtn('wide'); const b=m.querySelector('[data-music]'); if(b) b.onclick=gotoMusicSetting; }
+  if(m){ m.innerHTML=musicBtn('wide')+`<div class="moti"><span>${t('Motivation audio')}</span>${MOTI.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div>`; const b=m.querySelector('[data-music]'); if(b) b.onclick=gotoMusicSetting; }
   const f=$('spLink'); if(f && document.activeElement!==f) f.value=(state.opt&&state.opt.spotify)||'';
 }
 function closeQueue(){ const q=$('plQueue'); if(q) q.remove(); }

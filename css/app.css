@@ -1004,3 +1004,9 @@ body{background:
 .pl-hero.hasvid img.pl-photo{display:none}
 .pl-video{cursor:pointer;object-fit:cover;background:#000}
 video.lib-photo{background:#000}
+
+/* v24: motivation audio links under the playlist button */
+.moti{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;color:var(--muted)}
+.moti span{margin-right:auto}
+.moti a{color:var(--bone);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#15161A}
+.moti a:focus-visible{outline:2px solid var(--bone);outline-offset:2px}

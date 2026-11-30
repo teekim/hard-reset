@@ -530,5 +530,18 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('a clip that fails to load gives way to the photo', !C.d.querySelector('#player video') && !C.d.querySelector('#player .pl-hero').classList.contains('hasvid'));
     check('no script errors', C.errs.length === 0, C.errs.join(' | '));
   }
+  console.log('\nv24: coach countdown and motivation audio');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 20], seed }); await sleep(1500);
+    const said = [];
+    C.w.eval("speak=function(x){ __said.push(x); return true; }".replace('__said','window.__said=window.__said||[];window.__said'));
+    C.w.eval("spoken.clear(); [5,4,3,2,1].forEach(n=>{ if(n<=3) countdownTick(n); }); ping();");
+    const got = C.w.__said.join('|');
+    check('coach counts 3, 2, 1 and then says go next', got === '3|2|1|Go. Next!', got);
+    const links = [...C.d.querySelectorAll('#musicToday .moti a')].map(a => a.getAttribute('href'));
+    check('two motivation audio links under the playlist button', links.length === 2 && /^https:\/\/open\.spotify\.com\/search\//.test(links[0]) && /^https:\/\/music\.youtube\.com\/search/.test(links[1]), links.join(' '));
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
   done();
 })();
