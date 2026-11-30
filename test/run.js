@@ -654,5 +654,19 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('a photo that fails to load is removed', C.d.querySelectorAll('#dogList img.dog-ph').length === 2);
     check('no script errors', C.errs.length === 0, C.errs.join(' | '));
   }
+  console.log('\nv30: warm-up photos');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30', warm: true, warmShut: false }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 19], seed }); await sleep(1500);
+    const miss = C.w.eval("[...new Set(Object.values(WARM).flat().map(w=>w[0]))].filter(n=>!warmPhoto(n))");
+    check('every warm-up has a photo', miss.length === 0, miss.join(', '));
+    const rows = [...C.d.querySelectorAll('#warm .row')], im = C.d.querySelectorAll('#warm .row img.warm-img');
+    check('each warm-up row shows its photo with the pictogram behind it', rows.length > 3 && im.length === rows.length && !!rows[0].querySelector('.warm-ph .pic'), rows.length + ' rows, ' + im.length + ' photos');
+    im[0].onerror();
+    check('a photo that fails falls back to the pictogram', !rows[0].querySelector('img.warm-img') && rows[0].querySelector('.warm-ph').classList.contains('nophoto'));
+    C.click(C.d.querySelector('#sexSw [data-s="f"]')); await sleep(SETTLE);
+    check('the women plan never shows the owner in warm-ups', C.w.eval("warmPhoto('Arm circles')") === '' && !/194806|194807|194808|19481/.test(C.d.getElementById('warm').innerHTML));
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
   done();
 })();

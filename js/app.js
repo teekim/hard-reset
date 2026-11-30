@@ -1172,7 +1172,7 @@ function renderWarm(){
     const el=document.createElement('div');
     el.className='row'+(done?' done':'');
     el.innerHTML=`<input type="checkbox" class="cb" ${done?'checked':''}>
-      ${picto(nm,'sm')}
+      <span class="warm-ph${warmPhoto(nm)?'':' nophoto'}">${warmPhoto(nm)?`<img class="warm-img" src="${warmPhoto(nm)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nophoto');this.remove()">`:''}${picto(nm,'sm')}</span>
       <span class="txt"><span class="t">${t(nm)}</span><span class="s">${t(sub)}</span><span class="acts"></span></span>`;
     el.querySelector('input').onchange=e=>{ r.warm[n]=e.target.checked; save(); renderAll(); };
     if(secs){
@@ -2336,7 +2336,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 29 · 30 Nov 2026';
+  ver.textContent='Version 30 · 1 Dec 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2713,6 +2713,27 @@ const VIDEO={
   'Dead bug':'hf_20261130_125039_b0354731-a18c-4a64-827d-ce3e2f6f1a5d.mp4',
   'Hanging knee raise':'hf_20261130_125039_6d237bd3-d999-414c-b104-2ece77c86ff8.mp4'
 };
+/* warm-up pictures of the owner; the women's plan shows only her own (or the pictogram) */
+const WARM_PHOTO={
+  '5 min bike or rower':'hf_20261130_194807_aeccebff-18c0-4304-ad55-a5a67a7094ed.png',
+  '5 min bike':'hf_20261130_194807_aeccebff-18c0-4304-ad55-a5a67a7094ed.png',
+  '8 min bike or rower':'hf_20261130_194807_aeccebff-18c0-4304-ad55-a5a67a7094ed.png',
+  'Arm circles':'hf_20261130_194806_22dede05-0043-4272-b3eb-513dca6015e9.png',
+  'Band pull-apart':'hf_20261130_194808_b3b9b857-5bfc-4a8e-aef0-97799d4bfac6.png',
+  'Scapular push-up':'hf_20261130_194806_c30e3338-e170-4ccc-9c03-7d1f68981031.png',
+  'Empty bar bench':'hf_20261130_194806_9f222268-97f3-4e67-90f7-5fb3b0252bc4.png',
+  'Bodyweight squat':'hf_20261130_194807_fac7819f-9121-46fb-876d-c3a1066df7ed.png',
+  'Dead hang':'hf_20261130_194807_0c3fc73a-737a-4b78-aa9b-06854fc6733d.png',
+  'Scapular pull-up':'hf_20261130_194808_5c2b08f4-97d2-4464-a305-eebff6696d06.png',
+  'Cat-cow':'hf_20261130_194812_7fe04767-64a8-426f-bcfa-74aca00f2df8.png',
+  'Glute bridge':'hf_20261130_194811_fce65165-bf05-4a62-a8a8-8182f898260a.png',
+  'Leg swings':'hf_20261130_194812_80725686-e812-40ae-bb71-a29e389c4aed.png',
+  'Empty bar squat':'hf_20261130_194811_00d83191-b41e-40e8-987a-2645314c159d.png',
+  'Bodyweight calf raise':'hf_20261130_194813_a6ed8164-9a19-467f-a63e-2fd9d43ab0bb.png',
+  'Hip flexor stretch':'hf_20261130_194812_4e58e296-fc86-4eda-b4d0-fea96138af55.png',
+  'Thoracic rotation':'hf_20261130_194812_bae1e75b-fb8d-4023-acb2-ce649f6e15c9.png'
+};
+const warmPhoto = name => { const f=isF() ? PHOTO_F[name] : (WARM_PHOTO[name]||PHOTO[name]); return f ? PHOTO_BASE+f : ''; };
 const videoUrl = name => { const M=isF()?VIDEO_F:VIDEO; return M[name] ? PHOTO_BASE+M[name] : ''; };
 /* clip if there is one, else the photo, with the pictogram underneath as the last fallback */
 function hero(name){
