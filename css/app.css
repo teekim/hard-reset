@@ -937,3 +937,8 @@ html,body,button,a,input,label,select,.pip,#player,#player *,#dock,#dock *{touch
 .gear b{font-weight:600;margin-right:8px;color:var(--mg,var(--accent))}
 .pl-gear{margin:6px auto 2px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line-soft);font-size:14px;color:var(--bone);text-align:center;width:fit-content;max-width:100%}
 .pl-gear:empty{display:none}
+
+/* ---- v20: quick ±15 s on the running timer ---- */
+.tm-nudge{display:none;min-width:46px;padding:8px 6px;font-family:'IBM Plex Mono',monospace;font-size:13px}
+#timer.running .tm-nudge{display:inline-flex;align-items:center;justify-content:center}
+#timer.running #tmLabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

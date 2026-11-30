@@ -320,7 +320,7 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
   {
     const R = boot({ now: [2026, 11, 28, 20], seed: { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 } }); await sleep(1500);
     const f = R.w.restFor || R.w.eval('restFor');
-    check('heavy compound rests 90 s', f('Back squat') === 90, String(f('Back squat')));
+    check('every lift rests 60 s between sets', f('Back squat') === 60 && f('Barbell bench press') === 60, String(f('Back squat')));
     check('accessory rests 60 s', f('Leg extension') === 60 && f('Standing calf raise') === 60);
     check('abs rest 30 s', f('Ab wheel rollout') === 30 && f('Hanging leg raise') === 30 && f('Plank') === 30);
   }
@@ -330,7 +330,7 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     const H = boot({ now: [2026, 11, 28, 20], seed }); await sleep(1500);          // Saturday → Legs, back squat first
     H.click(H.d.getElementById('startCta')); await sleep(300);
     const im = H.d.querySelector('#player .pl-photo');
-    check('player shows the photo for back squat', !!im && /2bea40c7/.test(im.getAttribute('src')), im && im.getAttribute('src'));
+    check('player shows the photo for back squat', !!im && /2cf2ad80/.test(im.getAttribute('src')), im && im.getAttribute('src'));
     check('pictogram stays underneath as fallback', !!H.d.querySelector('#player .pl-hero .pic.big'));
     H.click(H.d.getElementById('plNext')); await sleep(100);
     { const im2 = H.d.querySelector('#player .pl-photo'); check('next exercise shows its own photo', !!im2 && im2.getAttribute('src') !== im.getAttribute('src') && !!H.d.querySelector('#player .pic.big'), im2 && im2.getAttribute('src')); }
@@ -480,6 +480,23 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     G.click(G.d.getElementById('startCta')); await sleep(300);
     check('player shows the load-out for the set in hand', /20 kg bar|Bar only/.test(G.d.getElementById('plGear').textContent), G.d.getElementById('plGear').textContent);
     check('no script errors', G.errs.length === 0, G.errs.join(' | '));
+  }
+  console.log('\nv20: timer nudge and changeover rest');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const N = boot({ now: [2026, 12, 1, 20], seed }); await sleep(1500);
+    N.click(N.d.getElementById('startCta')); await sleep(300); N.w.eval('closePlayer()'); await sleep(100);
+    const pips = () => N.d.querySelectorAll('#work .row.ex')[0].querySelectorAll('.pip');
+    N.click(pips()[0]); await sleep(150);
+    check('a set starts a 60 s rest', N.w.eval('tmTotal') === 60 && N.d.getElementById('timer').classList.contains('running'), String(N.w.eval('tmTotal')));
+    const before = N.w.eval('tmLeft');
+    N.click(N.d.getElementById('tmPlus')); await sleep(50);
+    check('+15 on the bar adds fifteen seconds', N.w.eval('tmLeft') === before + 15, before + ' → ' + N.w.eval('tmLeft'));
+    N.click(N.d.getElementById('tmMinus')); N.click(N.d.getElementById('tmMinus')); await sleep(50);
+    check('−15 takes them off', N.w.eval('tmLeft') === before - 15, String(N.w.eval('tmLeft')));
+    for (let x = 1; x < pips().length; x++) { N.click(pips()[x]); await sleep(120); }
+    check('finishing an exercise starts the 90 s changeover', N.w.eval('tmTotal') === 90 && /Incline dumbbell press/.test(N.d.getElementById('tmLabel').textContent), N.w.eval('tmTotal') + ' ' + N.d.getElementById('tmLabel').textContent);
+    check('no script errors', N.errs.length === 0, N.errs.join(' | '));
   }
   done();
 })();

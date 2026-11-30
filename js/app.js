@@ -2008,13 +2008,13 @@ function dangerBtn(label, confirmLabel, fn){
 /* ===================== timer ===================== */
 let tmTotal=60, tmLeft=60, tmTick=null, tmEnd=0, spoken=new Set();
 const HEAVY=['bench','squat','deadlift','row','pulldown','pull-up','press','thrust','lunge','leg press'];
-/* rest between sets: 30 s for abs/core, 90 s for the heavy compounds, 60 s for everything else */
+/* rest between sets: 30 s for abs/core, 60 s for everything else (owner's choice). After the last set of
+   an exercise the changeover gets NEXT_REST. The late-phase "cut" still trims accessory rests. */
+const NEXT_REST=90;
 function restFor(name){
-  const n=name.toLowerCase();
   const core=[PUSH,PULL,LEGS,REST,RETURN].some(s=>s.ex.some(x=>x.n===name&&x.g==='core'));
   if(core) return 30;
-  if(n.includes('calf')) return 60;
-  if(HEAVY.some(h=>n.includes(h))) return 90;
+  if(HEAVY.some(h=>name.toLowerCase().includes(h)) && !name.toLowerCase().includes('calf')) return 60;
   return Math.max(30, 60-(weekPlan(dayIndex(sel)).cut||0));
 }
 function holdSeconds(reps){ const m=String(reps).match(/^(\d+)\s*s/); return m?parseInt(m[1],10):0; }
@@ -2090,6 +2090,9 @@ function ping(){
 /* ===================== wiring ===================== */
 $('tmGo').onclick=()=>{ tmTick?stopT():runT(); };
 $('tmReset').onclick=()=>{ stopT(); spoken.clear(); tmLeft=tmTotal; paint(); };
+/* quick ±15 s on the bar while a countdown runs */
+const nudgeTimer = d => { if(!tmTick) return; tmEnd=Math.max(Date.now()+1000, tmEnd+d*1000); if(d>0) tmTotal+=d; tmLeft=Math.max(0,Math.round((tmEnd-Date.now())/1000)); if(tmLeft>5) spoken.clear(); paint(); buzz(8); };
+$('tmMinus').onclick=()=>nudgeTimer(-15); $('tmPlus').onclick=()=>nudgeTimer(15);
 function paintVoice(){
   const b=$('tmVoice'); if(!b) return;
   const on=state.opt.voice!==false;
@@ -2114,7 +2117,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 19 · 30 Nov 2026';
+  ver.textContent='Version 20 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2263,6 +2266,11 @@ function tickSet(r,n,x,e){
   if(r.sets[n][x]) pulsePip=e.n+'#'+x;
   save(); renderAll();
   if(r.sets[n][x] && x<e.s-1) startTimer(restFor(e.n),t('rest')+' · '+t(e.n));
+  else if(r.sets[n][x] && nowDone && r.gym && r.gym.start && !r.gym.end){
+    /* exercise finished mid-session: a longer break to change station */
+    const exs=sessionExercises(), nx=exs.findIndex((q,qi)=>qi!==n && !(r.sets[qi]||[]).every(Boolean) && (r.sets[qi]||[]).length);
+    if(nx>=0) startTimer(NEXT_REST, t('Next:')+' '+t(exs[nx].n));
+  }
 }
 function toast(html, tone){
   let t=$('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; document.body.appendChild(t); }
@@ -2350,42 +2358,42 @@ function openQueue(ex,r,ph){
 /* Owner's own generated photos, by exercise. Motivation only — the pictogram and the cue stay the form reference.
    Hosted off-site for now; if one fails to load the pictogram shows instead. */
 const PHOTO_BASE='https://d8j0ntlcm91z4.cloudfront.net/user_3Bj7Y96YEAFFlDeCbU2PhJxfSlW/';
-const PHOTO={
-  'Barbell bench press':'hf_20261126_170943_e64b8a33-4f6d-4591-a05a-c863921cf162.png',
-  'Pull-up or lat pulldown':'hf_20261126_170942_011c750b-3da5-433e-ab57-d57ad26ee4fd.png',
-  'Back squat':'hf_20261126_170941_2bea40c7-92f7-4673-977c-f5f5300aad69.png',
-  'Incline dumbbell press':'hf_20261126_172139_e5a817c6-7a94-40bc-81ee-bfda17494f50.png',
-  'Seated dumbbell shoulder press':'hf_20261126_172136_51052fee-c566-4fc6-85c3-50b7fb182273.png',
-  'Cable lateral raise':'hf_20261126_172141_b6e10074-eec0-43d3-98e9-189da80fde5b.png',
-  'Bulgarian split squat':'hf_20261126_172142_404fb7f2-9804-44c6-9c19-60b07a4cec30.png',
-  'Leg extension':'hf_20261126_172146_f953d4f6-017e-4d6a-a2da-a24b9db14729.png',
-  'Standing calf raise':'hf_20261126_172142_cc09c97e-48c6-4f42-8ded-feb86e8d31fa.png',
-  'Standing calf raise — heavy':'hf_20261126_172142_cc09c97e-48c6-4f42-8ded-feb86e8d31fa.png',
-  'Rope triceps pushdown':'hf_20261126_172141_3adf8910-5d52-477a-b61d-4b57e5cf1617.png',
-  'Weighted hanging knee raise':'hf_20261126_172136_196636cb-6df5-49d5-9449-ce0b98fc35fd.png',
-  'Cable crunch':'hf_20261126_172140_8b8cab42-3a98-4ab5-a1f8-303c68d66a9e.png',
-  'Barbell or chest-supported row':'hf_20261126_172142_bed98a77-a6de-487a-a2e8-631c4b90b164.png',
-  'Seated cable row':'hf_20261126_172137_dcc3651c-917d-4fbf-bcd2-ce8f891ebf7b.png',
-  'Barbell hip thrust':'hf_20261126_172138_fc4b99fd-c2c0-46b8-b1cc-afdeb7024e25.png',
-  'Lying leg curl':'hf_20261126_172319_8b9e8680-8e81-4563-b9b0-bbca3284e6ed.png',
-  'Seated calf raise':'hf_20261126_172318_e6e19548-3025-4d1b-8a44-92e1190edb02.png',
-  'Seated calf raise — volume':'hf_20261126_172318_e6e19548-3025-4d1b-8a44-92e1190edb02.png',
-  'Face pull':'hf_20261126_172317_90ea8a4b-a204-4ea5-aff2-9354407a1ddd.png',
-  'Dumbbell curl':'hf_20261126_172315_a33533da-df3b-452d-9a5e-3f4e9669d34d.png',
-  'Hammer curl':'hf_20261126_172316_163276c1-1e16-4d30-96c0-9ecbe0c61cee.png',
-  'Weighted decline sit-up':'hf_20261126_172317_c2f0acad-5e7c-4022-b6d3-51e0fa6f316f.png',
-  'Plank':'hf_20261126_172318_39fc4f19-a5ad-4cbe-a51a-1671715c2bcd.png',
-  'Romanian deadlift':'hf_20261126_172314_54f5f9a3-c61e-4e5a-ac7f-10d2e8a2db83.png',
-  'Leg press':'hf_20261126_172321_a06813d0-7d71-439a-bf8d-bd6e8ca92900.png',
-  'Walking lunge':'hf_20261126_172316_e0c0f040-901c-4ffe-b56f-39a6c2b4e359.png',
-  'Ab wheel rollout':'hf_20261126_172315_b923a65f-54a7-453b-80da-ae895e43bf5a.png',
-  'Hanging leg raise':'hf_20261126_172316_8c9a3319-fdc2-47ab-9ea2-5cdf43c5869d.png',
-  'Easy movement 20–30 min':'hf_20261126_172332_a2023349-a5ab-4670-9a62-d5cd063f77ef.png',
-  'Hollow hold':'hf_20261126_172325_bccfd4f7-0b55-4a06-a51d-1c1bdce0bce8.png',
-  'Reverse crunch':'hf_20261126_172327_8dc680ce-e471-4250-bae5-186f3f1588fc.png',
-  'Side plank':'hf_20261126_172325_11959dba-0b7a-4b60-b239-3af947a8844a.png',
-  'Dead bug':'hf_20261126_172329_c3a298e1-b2ff-4989-99d2-b913ba76658e.png',
-  'Hanging knee raise':'hf_20261126_172324_00e1e834-7bb4-4e30-94dc-15527234fa4c.png'
+const PHOTO={   /* second pass, 30 Nov: same shots, eyes on the lift instead of the camera */
+  'Barbell bench press':'hf_20261130_120535_6439ec02-0eaa-4fda-b239-05f5b4adf2fe.png',
+  'Pull-up or lat pulldown':'hf_20261130_120540_589ecf4e-b41e-4e8b-9167-b095f0e3b483.png',
+  'Back squat':'hf_20261130_120540_2cf2ad80-8804-429f-9415-6d67239b49e2.png',
+  'Incline dumbbell press':'hf_20261130_120536_8c380858-5edb-47a5-8a9f-822c4fed0e80.png',
+  'Seated dumbbell shoulder press':'hf_20261130_120539_c09cd757-d73b-4096-9a59-a5cb7df33479.png',
+  'Cable lateral raise':'hf_20261130_120544_c07a6c1f-a902-44f3-8eec-21f0044ce449.png',
+  'Bulgarian split squat':'hf_20261130_120541_55eef29c-b068-4c6c-bc24-2d36a943fc1d.png',
+  'Leg extension':'hf_20261130_120538_d8e1cebc-4ecd-41b6-9a21-f262785dd76b.png',
+  'Standing calf raise':'hf_20261130_120537_951019ac-2ca7-4877-9f3c-7053ff663387.png',
+  'Standing calf raise — heavy':'hf_20261130_120537_951019ac-2ca7-4877-9f3c-7053ff663387.png',
+  'Rope triceps pushdown':'hf_20261130_120540_a8423816-2397-4dc0-92ff-9e9f8de0786b.png',
+  'Weighted hanging knee raise':'hf_20261130_120542_3c05b3e4-0989-4ba1-9322-91da1d7d2e23.png',
+  'Cable crunch':'hf_20261130_120541_2fbbdf06-3a7f-4e58-ad5f-c24ee9e45dc1.png',
+  'Barbell or chest-supported row':'hf_20261130_120650_c1079f83-7c1f-41e5-b50e-7e5e9f015dae.png',
+  'Seated cable row':'hf_20261130_120648_867cad04-579b-4ee2-8c2f-0f26d1340624.png',
+  'Barbell hip thrust':'hf_20261130_120645_4e747850-7235-4851-be30-804458acca2f.png',
+  'Lying leg curl':'hf_20261130_120644_e15f25e3-cf67-4c33-a616-4a5400646692.png',
+  'Seated calf raise':'hf_20261130_120643_37c84610-8787-4163-a315-c948832b8091.png',
+  'Seated calf raise — volume':'hf_20261130_120643_37c84610-8787-4163-a315-c948832b8091.png',
+  'Face pull':'hf_20261130_120644_2e8bf159-6040-46bd-a5aa-53be9b78d87d.png',
+  'Dumbbell curl':'hf_20261130_120647_58cf6c10-f2c5-4367-8484-25c3932d2f1c.png',
+  'Hammer curl':'hf_20261130_120653_bfab5c56-5505-424d-8e77-6ab4469bc6e2.png',
+  'Weighted decline sit-up':'hf_20261130_120648_d4dbfbc5-9768-49ec-b2e0-968df9ae3e87.png',
+  'Plank':'hf_20261130_120649_fd25ce6f-7b80-46d8-a669-f3e38206b554.png',
+  'Romanian deadlift':'hf_20261130_120645_befb0d01-a162-407a-bcba-903f276826b8.png',
+  'Leg press':'hf_20261130_120647_65cfdc88-9456-43d0-9511-3a9ed2e1beb3.png',
+  'Walking lunge':'hf_20261130_120658_eec0d54e-8895-4917-a1df-56598d97a2f3.png',
+  'Ab wheel rollout':'hf_20261130_120656_ad3b3881-ad85-46bb-b836-2e3a7ec0e379.png',
+  'Hanging leg raise':'hf_20261130_120659_69583736-22c2-4d26-82dc-6303c5d9e86e.png',
+  'Easy movement 20–30 min':'hf_20261130_120656_240dcc19-d15b-4deb-bdae-d0b84fabdf23.png',
+  'Hollow hold':'hf_20261130_120657_14ba3498-ffb6-4b82-91df-6238d81bf52f.png',
+  'Reverse crunch':'hf_20261130_120657_8e22a7ff-38b7-44f9-839a-89651094e8ee.png',
+  'Side plank':'hf_20261130_120658_33589aff-9820-448d-a958-d8b8da9aedd4.png',
+  'Dead bug':'hf_20261130_120656_7583520c-4e3d-45b4-abf9-25ba6d951df1.png',
+  'Hanging knee raise':'hf_20261130_120659_10c9f0a4-aa8c-43f1-8221-8452df7aa1aa.png'
 };
 const photoUrl = name => PHOTO[name] ? PHOTO_BASE+PHOTO[name] : '';
 /* photo if there is one, pictogram underneath as the fallback */

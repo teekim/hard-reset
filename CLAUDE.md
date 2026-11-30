@@ -55,7 +55,7 @@ give it an icon, full-screen mode and offline shell.
 | library / random | `BUILDS` (what each movement does for the physique), `allExercises()`, `renderLibrary()` on Plan (built once). `RANDOM_POOL` + `shuffleWorkout(seed)` → `randomSession(names)`; a day's shuffle is stored in `state.d[k].randomEx` with `override:'random'` so it is stable until re-shuffled |
 | physique ladder | `renderPhysique()` + `silhouette(f)` on Body: the anatomy figure morphing across `STAGES` (bf %), each stage dated from `projection()`. Schematic only — never present it as a photo or a prediction of his body |
 | missed / make-up / Return | `missedSessions()`, `suggestedMakeup()`, `daysSinceLift()`, `needsReturn()` (≥10 days) |
-| timer | `restFor()`: 30 s core, 90 s heavy compounds, 60 s everything else (owner's choice — do not lengthen); spoken 5-4-3-2-1, soft haptics, `Voice` toggle |
+| timer | `restFor()`: 30 s core, 60 s everything else between sets, `NEXT_REST` 90 s after the last set of an exercise while a session runs (owner's choice — do not lengthen); `#tmMinus`/`#tmPlus` nudge a running countdown by 15 s from the dock; spoken 5-4-3-2-1, soft haptics, `Voice` toggle |
 | frame | `heightCm()` (`state.opt.height`, default 186) + `renderFrame()` → BMI, lean mass, FFMI under the weigh-in inputs |
 | resets | session / day / all, `restartFromToday()` |
 
@@ -72,7 +72,7 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 ## Layout rules
 
 - Today / Plan / Body / Food tabs. Each tab has one bold element (session ring, 90 grid, weight chart); keep everything else quiet.
-- Timer + tab bar are fixed in `#dock`. Idle, the timer is one row (time, label, `#tmMore`, Start); presets, Voice and Reset show only with `#timer.open`. While the timer runs it is one row too — do not add to it.
+- Timer + tab bar are fixed in `#dock`. Idle, the timer is one row (time, label, `#tmMore`, Start); presets, Voice and Reset show only with `#timer.open`. While the timer runs it is one row too: time, label, −15, +15, Pause. Do not add more.
 - Today header carries the `#journey` strip (day N of 90, three phase segments). Library groups on Plan are folded `button.lib-g` + `.lib-set`.
 - Do not reintroduce tracked-out all-caps labels on small text; display caps are only for `.disp` headings.
 - Every exercise row is rendered inside `#work` and must keep its ids/classes (`.pip`, `.load input`, `.stp`, `.exhead`) — tests and the swipe guard depend on them.
