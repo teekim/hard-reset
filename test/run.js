@@ -329,11 +329,11 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
     const H = boot({ now: [2026, 11, 28, 20], seed }); await sleep(1500);          // Saturday → Legs, back squat first
     H.click(H.d.getElementById('startCta')); await sleep(300);
-    const im = H.d.querySelector('#player .pl-photo');
+    const im = H.d.querySelector('#player img.pl-photo');
     check('player shows the photo for back squat', !!im && /2cf2ad80/.test(im.getAttribute('src')), im && im.getAttribute('src'));
     check('pictogram stays underneath as fallback', !!H.d.querySelector('#player .pl-hero .pic.big'));
     H.click(H.d.getElementById('plNext')); await sleep(100);
-    { const im2 = H.d.querySelector('#player .pl-photo'); check('next exercise shows its own photo', !!im2 && im2.getAttribute('src') !== im.getAttribute('src') && !!H.d.querySelector('#player .pic.big'), im2 && im2.getAttribute('src')); }
+    { const im2 = H.d.querySelector('#player img.pl-photo'); check('next exercise shows its own photo', !!im2 && im2.getAttribute('src') !== im.getAttribute('src') && !!H.d.querySelector('#player .pic.big'), im2 && im2.getAttribute('src')); }
     check('no script errors', H.errs.length === 0, H.errs.join(' | '));
   }
   console.log('\nv14: every exercise has a photo, swipes');
@@ -515,6 +515,20 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     M.click(M.d.getElementById('startCta')); await sleep(300);
     check('the player header carries the same link', !!M.d.querySelector('#player a.music.mini[href*="37i9dQZF1DX76Wlfdnj7AP"]'));
     check('no script errors', M.errs.length === 0, M.errs.join(' | '));
+  }
+  console.log('\nv23: exercise clips');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 20], seed }); await sleep(1500);
+    const miss = C.w.eval("[PUSH,PULL,LEGS,REST,RETURN].flatMap(s=>s.ex.map(x=>x.n)).filter(n=>!videoUrl(n))");
+    check('every exercise has a clip', miss.length === 0, miss.join(', '));
+    C.click(C.d.getElementById('startCta')); await sleep(300);
+    const v = C.d.querySelector('#player video.pl-video');
+    check('player shows the clip, muted, looping, inline, with the photo as poster', !!v && /\.mp4$/.test(v.getAttribute('src')) && v.hasAttribute('muted') && v.hasAttribute('loop') && v.hasAttribute('playsinline') && /\.png$/.test(v.getAttribute('poster')), v && v.outerHTML.slice(0, 120));
+    check('photo and pictogram stay underneath as fallbacks', !!C.d.querySelector('#player .pl-hero img.pl-photo') && !!C.d.querySelector('#player .pl-hero .pic.big'));
+    v.onerror(); await sleep(50);
+    check('a clip that fails to load gives way to the photo', !C.d.querySelector('#player video') && !C.d.querySelector('#player .pl-hero').classList.contains('hasvid'));
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
   }
   done();
 })();

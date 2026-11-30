@@ -999,3 +999,8 @@ body{background:
 .ms-in input{flex:1;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--bone);padding:10px 12px;font:14px Inter,sans-serif}
 .ms-note{font-size:12px;margin:6px 0 0;color:var(--muted);min-height:1em}
 .ms-note.ok{color:var(--done)} .ms-note.bad{color:#FF6F7D}
+
+/* ---- v23: exercise clips ---- */
+.pl-hero.hasvid img.pl-photo{display:none}
+.pl-video{cursor:pointer;object-fit:cover;background:#000}
+video.lib-photo{background:#000}

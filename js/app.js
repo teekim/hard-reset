@@ -2124,7 +2124,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 22 · 30 Nov 2026';
+  ver.textContent='Version 23 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2424,11 +2424,52 @@ function paintBackdrops(sn){
   if(hero.dataset.img===u) return; hero.dataset.img=u; hero.style.setProperty('--hero-op','0');
   whenLoaded(u,()=>{ if(hero.dataset.img!==u) return; hero.style.setProperty('--hero-img','url("'+u+'")'); hero.style.setProperty('--hero-op', sn.key==='rest'?'.55':'.5'); });
 }
-/* photo if there is one, pictogram underneath as the fallback */
+/* short clips of each lift, filled in below; the photo is the poster and the fallback */
+const VIDEO={
+  'Barbell bench press':'hf_20261130_121333_c4113a82-fef9-41fa-9a80-f76bdce28b27.mp4',
+  'Pull-up or lat pulldown':'hf_20261130_125021_473fe524-642c-469b-90a0-98096b3c8ef1.mp4',
+  'Back squat':'hf_20261130_125023_b21b9689-49b7-4450-b9a0-b030aba70850.mp4',
+  'Incline dumbbell press':'hf_20261130_125021_78235f2c-24db-4a8d-811b-4eb6ac2e8ca6.mp4',
+  'Seated dumbbell shoulder press':'hf_20261130_125021_ea88e04a-b242-4e0c-8203-946244313283.mp4',
+  'Cable lateral raise':'hf_20261130_125020_76ea9271-a5a0-47b5-a718-a3a6208b70e8.mp4',
+  'Bulgarian split squat':'hf_20261130_125022_20d648e4-8172-4ad5-8bf0-0254acb98bdb.mp4',
+  'Leg extension':'hf_20261130_125020_eb9434a8-669d-473f-8df9-09b1cc141e67.mp4',
+  'Standing calf raise':'hf_20261130_125020_3c013bbe-95e9-4aba-95cf-6423223104b6.mp4',
+  'Standing calf raise — heavy':'hf_20261130_125020_3c013bbe-95e9-4aba-95cf-6423223104b6.mp4',
+  'Rope triceps pushdown':'hf_20261130_125025_2e991423-d433-496d-b945-01418af88097.mp4',
+  'Weighted hanging knee raise':'hf_20261130_125021_b87e7988-50c9-4fe0-82b9-88c5075c1ed8.mp4',
+  'Cable crunch':'hf_20261130_125024_6667b51c-eb2c-4288-a51e-066c7e05b18e.mp4',
+  'Barbell or chest-supported row':'hf_20261130_125020_e9efa70a-a3c1-4164-81ef-e83cd658417b.mp4',
+  'Seated cable row':'hf_20261130_125031_6639d66d-467b-4ae2-a1ac-32cbc85051fc.mp4',
+  'Barbell hip thrust':'hf_20261130_125031_9327674b-d5f4-43cf-b1b4-f8ce525afcef.mp4',
+  'Lying leg curl':'hf_20261130_125029_6175ddfa-c6ca-4b24-b7c0-8567b87fc9f5.mp4',
+  'Seated calf raise':'hf_20261130_125029_45528bd0-3956-4b7b-bb4f-27ca1a459c60.mp4',
+  'Seated calf raise — volume':'hf_20261130_125029_45528bd0-3956-4b7b-bb4f-27ca1a459c60.mp4',
+  'Face pull':'hf_20261130_125035_ecc85e9a-2a97-485f-8cee-0b778367bcc0.mp4',
+  'Dumbbell curl':'hf_20261130_125030_61e99a6d-f289-4144-a065-b8eb664347bf.mp4',
+  'Hammer curl':'hf_20261130_125030_4af47f31-59d7-4f9b-bd91-1fb2f819fb5a.mp4',
+  'Weighted decline sit-up':'hf_20261130_125029_6dcc9b10-1d0a-401c-b7f5-7bab09e8681a.mp4',
+  'Plank':'hf_20261130_125030_3418574c-f9eb-4136-9c9c-844ac5564892.mp4',
+  'Romanian deadlift':'hf_20261130_125029_2809b3f2-e1a7-45de-9f2b-d088ce60603e.mp4',
+  'Leg press':'hf_20261130_125029_afece83b-7ff1-49f3-b687-efe9b939e6d6.mp4',
+  'Walking lunge':'hf_20261130_125030_3c8c98c4-9cb1-42fe-93d7-9c2a6af6eab7.mp4',
+  'Ab wheel rollout':'hf_20261130_125039_2aec0c22-590a-4b47-ac07-bb7c7921f9c1.mp4',
+  'Hanging leg raise':'hf_20261130_125039_974cbf5f-e2b6-4525-8894-39b0d5422993.mp4',
+  'Easy movement 20–30 min':'hf_20261130_125038_624331f9-6c0c-4373-ba4d-fdac08276bbe.mp4',
+  'Hollow hold':'hf_20261130_125039_64c08287-495c-4424-9a8d-ddad922dda90.mp4',
+  'Reverse crunch':'hf_20261130_125040_9cb34644-b9b8-4364-a49e-52ec75dbf7ea.mp4',
+  'Side plank':'hf_20261130_125040_c28edbf6-3a6a-4d57-b3c5-fccba4f0a85b.mp4',
+  'Dead bug':'hf_20261130_125039_b0354731-a18c-4a64-827d-ce3e2f6f1a5d.mp4',
+  'Hanging knee raise':'hf_20261130_125039_6d237bd3-d999-414c-b104-2ece77c86ff8.mp4'
+};
+const videoUrl = name => VIDEO[name] ? PHOTO_BASE+VIDEO[name] : '';
+/* clip if there is one, else the photo, with the pictogram underneath as the last fallback */
 function hero(name){
-  const u=photoUrl(name);
+  const u=photoUrl(name), v=videoUrl(name);
   if(!u) return picto(name,'big');
-  return `<div class="pl-hero"><img class="pl-photo" src="${u}" alt="${t(name)}" decoding="async" onerror="this.parentNode.classList.add('nophoto');this.remove()">${picto(name,'big')}</div>`;
+  const img=`<img class="pl-photo" src="${u}" alt="${t(name)}" decoding="async" onerror="this.parentNode.classList.add('nophoto');this.remove()">`;
+  if(!v) return `<div class="pl-hero">${img}${picto(name,'big')}</div>`;
+  return `<div class="pl-hero hasvid"><video class="pl-photo pl-video" src="${v}" poster="${u}" muted loop playsinline autoplay preload="metadata" aria-label="${t(name)}" onerror="this.parentNode.classList.remove('hasvid');this.remove()"></video>${img}${picto(name,'big')}</div>`;
 }
 function openPhoto(u,alt){
   const o=document.createElement('div'); o.id='photoBox'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',alt);
@@ -2522,7 +2563,8 @@ function renderPlayer(){
   $('plUp').onclick=()=>openQueue(ex,r,ph);
   if(plSlide){ const bd=p.querySelector('.pl-body'); if(bd) bd.classList.add(plSlide>0?'in-r':'in-l'); plSlide=0; }
   if(!p.dataset.sw){ p.dataset.sw='1'; bindPlayerSwipe(p); }
-  { const im=p.querySelector('.pl-photo'); if(im) im.onclick=()=>openPhoto(im.src,im.alt); }
+  { const im=p.querySelector('img.pl-photo'); if(im) im.onclick=()=>openPhoto(im.src,im.alt);
+    const vd=p.querySelector('video.pl-video'); if(vd){ vd.onclick=()=>{ if(vd.paused){ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); } else vd.pause(); }; try{ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} } }
   clearInterval(plClockT);
   /* the clock itself is driven by the app-wide session ticker */
   $('plPrev').onclick=()=>{ pIdx--; renderPlayer(); };
@@ -2949,7 +2991,7 @@ function renderLibrary(){
       el.innerHTML=`<button class="exhead" aria-expanded="${!!libOpen[e.n]}">${picto(e.n,'row')}
           <span class="hd"><span class="t">${t(e.n)}</span><span class="s">${e.m.map(t).join(' · ')}${sess.length?' · '+sess.join(', '):''}</span></span>
           <span class="chev" aria-hidden="true"></span></button>
-        <span class="exbody">${photoUrl(e.n)?`<img class="lib-photo" loading="lazy" src="${photoUrl(e.n)}" alt="${t(e.n)}" onerror="this.remove()">`:''}<div class="lib-build">${t(build)}</div><div class="cue">${t(e.c)}</div></span>`;
+        <span class="exbody">${videoUrl(e.n)?`<video class="lib-photo" src="${videoUrl(e.n)}" poster="${photoUrl(e.n)}" muted loop playsinline preload="none" controls></video>`:photoUrl(e.n)?`<img class="lib-photo" loading="lazy" src="${photoUrl(e.n)}" alt="${t(e.n)}" onerror="this.remove()">`:''}<div class="lib-build">${t(build)}</div><div class="cue">${t(e.c)}</div></span>`;
       el.querySelector('.exhead').onclick=()=>{ libOpen[e.n]=!libOpen[e.n]; el.classList.toggle('shut',!libOpen[e.n]); el.querySelector('.exhead').setAttribute('aria-expanded',String(!!libOpen[e.n])); };
       set.appendChild(el);
     });
