@@ -35,7 +35,7 @@ give it an icon, full-screen mode and offline shell.
 |---|---|
 | schedule constants | `START` (from `state.opt.start`), `DAYS=90`, phases, `DELOAD_WEEK=9` |
 | exercise data | `PUSH/PULL/LEGS/REST/RETURN` — `E(name,sets,reps[3 phases],group,muscles[],cue)` |
-| `SESSION`, `sessionFor(d)` | weekday → session, overridable per day via `state.d[k].override` |
+| `SESSION`, `sessionFor(d)` | weekday → session, overridable per day via `state.d[k].override`. A session done a day early (yesterday overridden to today's session, with sets ticked) turns today into recovery (`movedEarly`). The switcher row states the plan and keeps the six options behind Change (`swOpen`) |
 | week by week | `WEEKS` (13 entries: title, description, `rir`, `plus`, technique flags) → `weekPlan(i)`. `sessionFor(d)` = `weekAdjust(baseSessionFor(d), dayIndex(d))`: it returns the session with that week's set counts and a `tech[]` list per exercise (deload included), so every caller sees the same numbers. Week 1 is the plain plan. `renderWeeks()` draws the roadmap on Plan; the week card is the first row of `#work` |
 | `WARM`, `DAILY`, `mealsFor()`, `GYM` | warm-ups; habits (sub-text may be a function of (isTrain, phase)); meals come from slot pools `TB/TL/TD/TS` (training) and `RB/RL/RD/RS` (rest), indexed by the day's position in the plan. Pool sizes are coprime, so all 90 days differ; keep new items within ~30 kcal of their slot so any combination scores the same. Sunday dinner is the free meal; gym 20:00 |
 | `MCOL` | one colour per muscle group — rows (`--mg`), player chips, load bars, heatmap, today strip. Never reuse the session accents for this |
@@ -45,6 +45,8 @@ give it an icon, full-screen mode and offline shell.
 | render | `renderPunch()` (90-day grid), `renderDay()` (Today tab), `renderRing()`, `renderWeightChart()`, `renderLifts()` |
 | tabs | four `.tab[data-tab]` panels in index.html; `showTab()`; last tab remembered in localStorage; swipe on Today changes day |
 | live workout | `#startCta` → `gymStart()` + `openPlayer()`. `renderPlayer()` is a full-screen one-exercise-at-a-time view; `tickSet()` is shared with the row pips; `commitLoad()` logs weight/reps and fires `celebratePR()` on a new PB; rest shows as `.pl-rest` overlay driven by the same timer; header shows one segment per set (`.pl-segs`) and a live m:ss clock (`plElapsed`); `#plUp` is the one-line up-next card and opens `openQueue()` (the whole session, tap to jump); gestures in `bindPlayerSwipe()`: left/right = next/previous exercise (works over the rest overlay), up from the bottom = queue, down = close it; `finishWorkout()` → summary sheet (`#summary`) with volume, PRs, vs-last |
+| session clock | `runningGym()` + `tickSession()` (one 1 s interval) drive every `.sess-clock` and the `#sessPill` in the top bar; a session left running over 5 h is ignored |
+| session review | `logTick()` (called by `tickSet`) writes `r.ev=[[sec since gym start, exercise, set],…]` while a session runs. `sessionReview(r,ex)` turns it into gaps, score (50% sets done, 30% rest vs plan, 20% no stall), `reviewTips()`/`tipText()`; `reviewHTML()` draws the timeline and gap charts in the finish summary; `.row.lastrev` shows last time's focus on the next same session; `renderReviews()`/`showReview(k)` on Plan. A gap includes the set itself (`SET_TIME`) — say so wherever it is shown |
 | anatomy | `anatHalf(w,h)` draws the LEFT half of a tall front/back figure (arm, torso, regions keyed by muscle group) and everything mirrors it. `ANAT` is the default build. Three users: `silhouette(f)` (Body ladder: waist/hips narrow and regions fade in by stage), `anatFigure(view,fillFor)` (Plan heatmap), `muscleFig(group)` (small marker beside muscle names in rows, player and queue; back view for back/post/calves). Change a muscle shape once here |
 | heatmap / milestones | `renderHeat()` (front + back `anatFigure` on Plan, sets this week vs `HEAT_TARGET`), `renderMilestones()` |
 | pictograms | `PICTO` (42 stick-figure SVGs, 48×48, body/gear/head strokes), `ALIAS` name→key, `picto(name,cls)`. Rows, warm-ups, player and library all use it. Draw new ones in the same system; check them on a contact sheet before shipping |
@@ -56,7 +58,7 @@ give it an icon, full-screen mode and offline shell.
 | frame | `heightCm()` (`state.opt.height`, default 186) + `renderFrame()` → BMI, lean mass, FFMI under the weigh-in inputs |
 | resets | session / day / all, `restartFromToday()` |
 
-State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},steps,override}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut,height}, savedAt }`
+State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},ev[],steps,override,randomEx}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,voice,lang,nnShut,height}, savedAt }`
 
 ## Languages
 

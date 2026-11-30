@@ -420,5 +420,42 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('a session done a day early turns its own day into recovery', /Rest/.test(T2.d.querySelector('#work .plan-t .t').textContent) && /a day early/.test(T2.d.querySelector('#work .plan-s').textContent), T2.d.querySelector('#work .row.switcher').textContent.slice(0, 90));
     check('no script errors', T.errs.length === 0 && T2.errs.length === 0, T.errs.concat(T2.errs).join(' | '));
   }
+  console.log('\nv18: session review');
+  {
+    // a finished Push session on Tue 1 Dec: 4+3+3 sets ticked, one long rest block, one stall before the third lift
+    const t0 = new Date(2026, 11, 1, 20, 0, 0).getTime();
+    const ev = [[120,0,0],[330,0,1],[560,0,2],[790,0,3],[900,1,0],[1010,1,1],[1120,1,2],[1620,2,0],[1730,2,1],[1840,2,2]];
+    const day = { daily: [], sets: { 0: [true,true,true,true], 1: [true,true,true], 2: [true,true,true] }, meals: [], warm: {}, load: { 0: { w: 60, r: 8 } }, open: {}, gym: { start: t0, end: t0 + 2000 * 1000 }, ev };
+    const seed = { d: { '2026-12-01': day }, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const db = {};
+    const V = boot({ now: [2026, 12, 8, 19], seed, db }); await sleep(1500);            // the following Tuesday
+    const rv = V.w.eval("sessionReview(state.d['2026-12-01'], sessionFor(new Date(2026,11,1,12)).ex)");
+    check('review reads ten ticks and nine gaps', rv.ev.length === 10 && rv.gaps.length === 9, rv.ev.length + '/' + rv.gaps.length);
+    check('average gap is measured from the taps', Math.round(rv.avg) === Math.round((210+230+230+110+110+110+110) / 7), String(rv.avg));
+    check('the stall before the third lift is found', rv.stall === 500 && rv.stallG.n === 2, rv.stall + ' @' + (rv.stallG && rv.stallG.n));
+    check('score is between 0 and 100 and below perfect', rv.score > 0 && rv.score < 100, String(rv.score));
+    const tips = V.w.eval("reviewTips(sessionReview(state.d['2026-12-01'], sessionFor(new Date(2026,11,1,12)).ex)).map(x=>x.k)");
+    check('tips name the unfinished sets, the long rests and the stall', tips.join(',') === 'left,long,stall', tips.join(','));
+    const lr = V.d.querySelector('#work .row.lastrev');
+    check('next same session opens with last time and a focus', !!lr && /Last time/.test(lr.textContent) && lr.querySelectorAll('.rv-tips li').length === 2, lr && lr.textContent.slice(0, 80));
+    V.click(V.d.querySelector('#tabs button[data-go="plan"]')); await sleep(150);
+    const row = V.d.querySelector('#reviews .rvrow');
+    check('Plan lists the reviewed session', !!row && /Push/.test(row.textContent), row && row.textContent.slice(0, 60));
+    V.click(row); await sleep(150);
+    const sm = V.d.getElementById('summary');
+    check('tapping it opens the review with two graphs', sm && !sm.hidden && sm.querySelectorAll('.rv-svg').length === 2 && sm.querySelectorAll('.rv-svg rect').length > 20, sm && sm.querySelectorAll('.rv-svg rect').length);
+    V.click(V.d.getElementById('smDone')); await sleep(100);
+    // live: ticks during a running session are recorded, unticks removed
+    V.click(V.d.querySelector('#tabs button[data-go="today"]')); await sleep(100);
+    V.click(V.d.getElementById('startCta')); await sleep(300);
+    V.click(V.d.getElementById('plLog')); await sleep(200);
+    V.w.eval('closePlayer()'); await sleep(SETTLE + 200);
+    let st = JSON.parse(db['hardreset-v4']).d['2026-12-08'];
+    check('a set ticked while the clock runs is logged with its time', Array.isArray(st.ev) && st.ev.length === 1 && st.ev[0][1] === 0 && st.ev[0][2] === 0, JSON.stringify(st.ev));
+    V.click(V.d.querySelector('#work .row.ex .pip')); await sleep(SETTLE + 200);
+    st = JSON.parse(db['hardreset-v4']).d['2026-12-08'];
+    check('unticking removes it', st.ev.length === 0, JSON.stringify(st.ev));
+    check('no script errors', V.errs.length === 0, V.errs.join(' | '));
+  }
   done();
 })();

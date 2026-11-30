@@ -328,6 +328,8 @@ Object.assign(I18N.ja,{'reps':'回数','Every meal':'毎食','After each meal':'
 I18N.es['walk / swim / cycle']='caminar / nadar / bici';
 [8,10,12,14,15,16,20].forEach(n=>{ I18N.es[n+'/leg']=n+'/pierna'; I18N.ja[n+'/leg']=n+'回／片脚'; I18N.es[n+'/side']=n+'/lado'; I18N.ja[n+'/side']=n+'回／片側'; });
 [20,30,40,45,60,75,90].forEach(n=>{ I18N.es[n+'s/side']=n+'s/lado'; I18N.ja[n+'s/side']=n+'秒／片側'; I18N.ja[n+'s']=n+'秒'; });
+Object.assign(I18N.es,{"Session score": "Puntuación", "Sets done": "Series hechas", "Rest discipline": "Disciplina de descanso", "Flow between lifts": "Fluidez entre ejercicios", "between sets": "entre series", "plan": "plan", "longest gap": "pausa más larga", "sets per 10 min": "series cada 10 min", "Timeline": "Cronología", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "Cada marca es una serie que marcaste. Los huecos son descanso, preparación o cambio de ejercicio.", "Time between sets": "Tiempo entre series", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "Una barra por pausa, en orden. Incluye la propia serie. La línea blanca es el plan de ese ejercicio; las barras grises son cambios de ejercicio.", "Next time": "La próxima vez", "Last time": "La última vez", "Focus today": "Enfoque de hoy", "Session reviews": "Análisis de sesiones", "tap one to open it": "toca una para abrirla", "Start the session clock and tick each set as you finish it. Your first review appears here.": "Inicia el reloj de sesión y marca cada serie al terminarla. Tu primer análisis aparecerá aquí.", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "Sesión limpia: lista completa y descansos según el plan. Mismo ritmo la próxima vez, y más peso donde llegaste al tope del rango.", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "La puntuación es mitad series hechas, 30% mantener los descansos cerca del plan y 20% no parar entre ejercicios. Se basa en tus toques, así que marca cada serie en cuanto la termines."});
+Object.assign(I18N.ja,{"Session score": "セッションスコア", "Sets done": "完了セット", "Rest discipline": "レストの規律", "Flow between lifts": "種目間の流れ", "between sets": "セット間", "plan": "予定", "longest gap": "最長の間隔", "sets per 10 min": "10分あたりのセット", "Timeline": "タイムライン", "Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.": "1本の線がチェックした1セット。空いた部分はレスト、準備、種目間の移動。", "Time between sets": "セット間の時間", "One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.": "間隔ごとに1本、順番どおり。セット自体の時間を含む。白い線はその種目の予定、灰色のバーは種目の切り替え。", "Next time": "次回に向けて", "Last time": "前回", "Focus today": "今日の重点", "Session reviews": "セッションの振り返り", "tap one to open it": "タップで開く", "Start the session clock and tick each set as you finish it. Your first review appears here.": "セッションの時計を開始し、各セットが終わるたびにチェックする。最初の振り返りがここに表示される。", "Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.": "きれいなセッション：リストは完了、レストも予定どおり。次回も同じペースで、回数の上限に届いた種目は重量を上げる。", "The score is half sets done, 30% keeping rests near the plan, 20% not stalling between lifts. It reads your taps, so tick each set the moment you finish it.": "スコアは完了セットが半分、レストを予定どおり保てたかが30%、種目間で止まらなかったかが20%。タップの時刻から計算するので、セットが終わった瞬間にチェックする。"});
 Object.assign(I18N.es,{"Today's plan": "Plan de hoy", "Switched to": "Cambiado a", "Change": "Cambiar", "Back to plan": "Volver al plan", "This is the planned session for today.": "Esta es la sesión planificada para hoy.", "You switched this day. The plan was": "Has cambiado este día. El plan era", "You did this session a day early, so today is recovery.": "Hiciste esta sesión un día antes, así que hoy toca recuperación.", "The plan is Push on Tuesday, Pull on Thursday, Legs on Saturday. Every other day is recovery. Change a day only to make up a missed session or to train a day early.": "El plan es Empuje el martes, Tirón el jueves y Pierna el sábado. Los demás días son de recuperación. Cambia un día solo para recuperar una sesión perdida o para entrenar un día antes.", "Session time": "Tiempo de sesión"});
 Object.assign(I18N.ja,{"Today's plan": "今日の予定", "Switched to": "変更後", "Change": "変更", "Back to plan": "予定に戻す", "This is the planned session for today.": "今日の予定どおりのセッションです。", "You switched this day. The plan was": "この日は変更済み。元の予定は", "You did this session a day early, so today is recovery.": "このセッションは1日早く実施済みなので、今日は回復の日です。", "The plan is Push on Tuesday, Pull on Thursday, Legs on Saturday. Every other day is recovery. Change a day only to make up a missed session or to train a day early.": "予定は火曜プッシュ、木曜プル、土曜レッグ。それ以外の日は回復。変更するのは、未実施のセッションを取り戻すときか、1日早く行うときだけ。", "Session time": "セッション時間"});
 
@@ -1178,6 +1180,15 @@ function renderDay(){
     strip.hidden=!order.length;
   }
   $('work').innerHTML='';
+  if(LIFT_KEYS[s.key]){
+    const pv=previousSameSession(ymd(sel), s.key), pr=pv?sessionReview(pv.r, sessionFor(pv.d).ex):null;
+    if(pr && !(r.gym&&r.gym.end)){
+      const lc=document.createElement('div'); lc.className='row lastrev';
+      lc.innerHTML=`<span class="txt"><span class="k">${t('Last time')} · ${SESSION_LABEL(s.key)} · ${pv.d.toLocaleDateString(LOCALE(),{day:'numeric',month:'short'})} · ${Math.round(pr.dur/60)} min · ${t('Session score')} ${pr.score}</span>
+        <span class="t">${t('Focus today')}</span><ul class="rv-tips">${reviewTips(pr).slice(0,2).map(tp=>'<li>'+tipText(tp,sessionFor(pv.d).ex)+'</li>').join('')}</ul></span>`;
+      $('work').appendChild(lc);
+    }
+  }
   if(LIFT_KEYS[s.key] || dl){
     const w=weekPlan(i), wc=document.createElement('div');
     wc.className='row wk'+(w.deload?' dl':'');
@@ -1255,7 +1266,7 @@ function renderDay(){
     if(g.start){
       const clr=document.createElement('button');
       clr.className='act'; clr.textContent=t('Clear');
-      clr.onclick=()=>{ delete r.gym; save(); renderAll(); };
+      clr.onclick=()=>{ delete r.gym; delete r.ev; save(); renderAll(); };
       ga.appendChild(clr);
     }
     $('work').appendChild(gr);
@@ -1565,7 +1576,7 @@ function renderDay(){
   const first=Object.keys(state.w).sort()[0];
   $('delta').textContent=(first&&state.w[k])?((state.w[k]-state.w[first])>0?'+':'')+(state.w[k]-state.w[first]).toFixed(1)+' kg '+t('since your first weigh-in'):'';
 }
-function renderAll(){ renderPunch(); renderDay(); renderWeeks(); tickSession(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
+function renderAll(){ renderPunch(); renderDay(); renderWeeks(); tickSession(); renderReviews(); renderWeightChart(); renderLifts(); renderHeat(); renderMilestones(); renderStartCta(); renderPhysique(); renderLibrary(); if(playerOpen) renderPlayer(); }
 
 /* ===================== redesign: ring, tabs, swipe, charts ===================== */
 let pulsePip=null;
@@ -1839,7 +1850,7 @@ function gymLog(k){ const r=rec(k); if(!r.gym) r.gym={}; return r.gym; }
 function gymStart(k){
   const g=gymLog(k);
   if(g.start && !g.end) return;              /* already running */
-  g.start=Date.now(); delete g.end; save(); renderAll();
+  g.start=Date.now(); delete g.end; delete rec(k).ev; save(); renderAll();
 }
 function gymStop(k){
   const g=gymLog(k);
@@ -1923,7 +1934,7 @@ function clearSession(date){
       if(state.pb[e.n]   && state.pb[e.n].d===k)   delete state.pb[e.n];
     }
   });
-  r.sets={}; r.load={}; r.warm={}; r.open={}; delete r.gym;
+  r.sets={}; r.load={}; r.warm={}; r.open={}; delete r.gym; delete r.ev;
 }
 function resetSession(date){ clearSession(date); save(); flush(true); renderAll(); }
 function resetDay(date){
@@ -2064,7 +2075,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   lw.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ setLang(b.dataset.l); lw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===LANG)); }; });
   $('footTools').parentNode.insertBefore(lw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 17 · 30 Nov 2026';
+  ver.textContent='Version 18 · 30 Nov 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('footTools').appendChild(dangerBtn('Restart plan from today','Tap again — today becomes day 1',()=>{
@@ -2206,6 +2217,7 @@ if('serviceWorker' in navigator){
 const prTold={};
 function tickSet(r,n,x,e){
   r.sets[n][x]=!r.sets[n][x];
+  logTick(r,n,x,r.sets[n][x]);
   const nowDone=r.sets[n].every(Boolean);
   if(!r.open) r.open={};
   if(nowDone) delete r.open[n]; else if(r.open[n]===undefined) r.open[n]=true;
@@ -2481,6 +2493,112 @@ function sessionVolume(r, ex){
   ex.forEach((e,n)=>{ const d=(r.sets[n]||[]).filter(Boolean).length, l=r.load[n]; sets+=d; if(l&&l.w&&l.r) vol+=l.w*l.r*d; });
   return {vol:Math.round(vol), sets};
 }
+/* ===================== session review =====================
+   r.ev = [[seconds since the session clock started, exercise index, set index], …]
+   written by tickSet() while a session is running. Optional field: days without it simply have no review.
+   A "gap" is the time from one ticked set to the next, so it includes the set itself (SET_TIME is that allowance). */
+const SET_TIME=40;
+function logTick(r,n,x,on){
+  const g=r.gym; if(!g||!g.start||g.end) return;
+  r.ev=(r.ev||[]).filter(v=>!(v[1]===n&&v[2]===x));
+  if(on) r.ev.push([Math.round((Date.now()-g.start)/1000), n, x]);
+}
+const mmss = sec => { sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); };
+function sessionReview(r, ex){
+  const g=(r&&r.gym)||{}; const ev=((r&&r.ev)||[]).filter(v=>ex[v[1]]).slice().sort((a,b)=>a[0]-b[0]);
+  if(!g.start || ev.length<2) return null;
+  const dur=Math.max(ev[ev.length-1][0], Math.round(((g.end||Date.now())-g.start)/1000));
+  const total=ex.reduce((a,e)=>a+e.s,0), done=ex.reduce((a,e,n)=>a+((r.sets[n]||[]).filter(Boolean).length),0);
+  const gaps=[];
+  for(let q=1;q<ev.length;q++){ const a=ev[q-1], b=ev[q];
+    gaps.push({sec:b[0]-a[0], n:b[1], kind:a[1]===b[1]?'set':'move', target:restFor(ex[b[1]].n)+SET_TIME}); }
+  const setG=gaps.filter(x=>x.kind==='set'), moveG=gaps.filter(x=>x.kind==='move');
+  const avg=setG.length? setG.reduce((a,x)=>a+x.sec,0)/setG.length : 0;
+  const tgt=setG.length? setG.reduce((a,x)=>a+x.target,0)/setG.length : 0;
+  const by={}; setG.forEach(x=>{ (by[x.n]=by[x.n]||[]).push(x); });
+  let worst=null, rushed=null;
+  Object.keys(by).forEach(n=>{ const a=by[n], m=a.reduce((q,x)=>q+x.sec,0)/a.length, over=m-a[0].target;
+    if(over>45 && (!worst||over>worst.over)) worst={n:+n,m,over,target:a[0].target};
+    if(HEAVY.some(h=>ex[n].n.toLowerCase().includes(h)) && m<a[0].target*0.6 && (!rushed||m<rushed.m)) rushed={n:+n,m,target:a[0].target}; });
+  const stallG=moveG.slice().sort((a,b)=>b.sec-a.sec)[0]||null, stall=stallG?stallG.sec:0;
+  const comp=total?done/total:0;
+  const pace=tgt? Math.max(0,1-Math.max(0,avg-tgt)/tgt) : 1;
+  const flow=Math.max(0,1-Math.max(0,stall-240)/480);
+  const score=Math.round(100*(0.5*comp+0.3*pace+0.2*flow));
+  const longest=gaps.slice().sort((a,b)=>b.sec-a.sec)[0];
+  return {ev,dur,total,done,gaps,setG,moveG,avg,tgt,worst,rushed,stallG,stall,comp,pace,flow,score,longest};
+}
+/* up to three things to do differently, most important first */
+function reviewTips(v){
+  const o=[];
+  if(v.done<v.total) o.push({k:'left', n:v.total-v.done});
+  if(v.worst) o.push({k:'long', n:v.worst.n, m:v.worst.m, t:v.worst.target});
+  if(v.rushed) o.push({k:'rush', n:v.rushed.n, m:v.rushed.m, t:v.rushed.target});
+  if(v.stall>300) o.push({k:'stall', n:v.stallG.n, m:v.stall});
+  if(v.dur>85*60) o.push({k:'len', m:v.dur});
+  if(!o.length) o.push({k:'clean'});
+  return o.slice(0,3);
+}
+function tipText(tp, ex){
+  const nm=tp.n!==undefined&&ex[tp.n]?t(ex[tp.n].n):'', m=mmss(tp.m||0), tt=mmss(tp.t||0), min=Math.round((tp.m||0)/60);
+  const J=LANG==='ja', S=LANG==='es';
+  switch(tp.k){
+    case 'left':  return J?`${tp.n}セットが未完了。重量を上げる前に、まずリストをやり切る。`:S?`Dejaste ${tp.n} series sin hacer. Termina la lista antes de subir peso.`:`You left ${tp.n} sets undone. Finish the list before adding weight anywhere.`;
+    case 'long':  return J?`${nm}：セット間が平均${m}。予定は約${tt}。タイマーが終わったら次のセットを始める。`:S?`${nm}: ${m} de media entre series; el plan es ${tt} aprox. Empieza la siguiente serie cuando acabe el temporizador.`:`${nm}: ${m} between sets on average, the plan is about ${tt}. Start the next set when the timer ends.`;
+    case 'rush':  return J?`${nm}：セット間が${m}しかない。高重量種目は約${tt}しっかり取り、最後のセットの質を保つ。`:S?`${nm}: solo ${m} entre series. Tómate unos ${tt} en los ejercicios pesados para que las últimas series salgan fuertes.`:`${nm}: only ${m} between sets. Take about ${tt} on heavy lifts so the last sets stay strong.`;
+    case 'stall': return J?`${nm}の前に${m}空いた。最後のレスト中に次の種目の準備をする。`:S?`Pasaron ${m} antes de ${nm}. Prepara el siguiente puesto durante tu último descanso.`:`${m} passed before ${nm}. Set up the next station during your last rest.`;
+    case 'len':   return J?`セッションは${min}分。予定は75分。補助種目のレストを短くすれば届く。`:S?`La sesión duró ${min} min. El plan son 75. Descansos más cortos en los accesorios te llevarán ahí.`:`The session ran ${min} min. The plan is 75. Shorter rests on the accessory lifts will get you there.`;
+    default:      return t('Clean session: full list, rests on plan. Same pace next time, and more weight wherever you hit the top of the rep range.');
+  }
+}
+function reviewCharts(v, ex){
+  const W=320, x=tm=>(tm/v.dur*W).toFixed(1);
+  /* timeline: a band per exercise from its first to its last set, a mark per set */
+  const span={}; v.ev.forEach(e=>{ const q=span[e[1]]=span[e[1]]||[e[0],e[0]]; q[1]=e[0]; });
+  const bands=Object.keys(span).map(n=>`<rect x="${x(span[n][0])}" y="16" width="${Math.max(3,(span[n][1]-span[n][0])/v.dur*W).toFixed(1)}" height="26" rx="4" fill="${MCOL[ex[n].g]||MCOL.cond}" opacity=".22"/>`).join('');
+  const marks=v.ev.map(e=>`<rect x="${(e[0]/v.dur*W-1.5).toFixed(1)}" y="16" width="3" height="26" rx="1.5" fill="${MCOL[ex[e[1]].g]||MCOL.cond}"/>`).join('');
+  const tl=`<svg viewBox="0 0 ${W} 60" class="rv-svg" role="img" aria-label="${t('Timeline')}"><rect x="0" y="16" width="${W}" height="26" rx="5" class="rv-track"/>${bands}${marks}
+    <text x="0" y="56" class="rv-ax">0:00</text><text x="${W/2}" y="56" class="rv-ax" text-anchor="middle">${mmss(v.dur/2)}</text><text x="${W}" y="56" class="rv-ax" text-anchor="end">${mmss(v.dur)}</text></svg>`;
+  /* gaps: one bar per gap in order; the tick on each bar is the plan for that lift */
+  const H=96, top=Math.max(240, ...v.gaps.map(g=>g.sec)), bw=Math.min(14,(W-24)/Math.max(1,v.gaps.length)), y=sec=>(H-(Math.min(sec,top)/top)*H);
+  const bars=v.gaps.map((g,q)=>{ const bx=24+q*bw, c=g.kind==='move'?'var(--muted)':(MCOL[ex[g.n].g]||MCOL.cond);
+    return `<rect x="${bx.toFixed(1)}" y="${y(g.sec).toFixed(1)}" width="${Math.max(2,bw-2).toFixed(1)}" height="${(H-y(g.sec)).toFixed(1)}" rx="2" fill="${c}" opacity="${g.kind==='move'?.45:(g.sec>g.target+45?1:.7)}"/>`+
+      (g.kind==='set'?`<rect x="${(bx-1).toFixed(1)}" y="${(y(g.target)-.75).toFixed(1)}" width="${bw.toFixed(1)}" height="1.5" class="rv-plan"/>`:''); }).join('');
+  const gp=`<svg viewBox="0 0 ${W} ${H+14}" class="rv-svg" role="img" aria-label="${t('Time between sets')}"><line x1="24" x2="${W}" y1="${H}" y2="${H}" class="rv-base"/>
+    <text x="0" y="9" class="rv-ax">${mmss(top)}</text><text x="0" y="${H}" class="rv-ax">0:00</text>${bars}</svg>`;
+  return {tl,gp};
+}
+function reviewHTML(v, ex){
+  const c=reviewCharts(v,ex), bar=(lab,f)=>`<div class="rv-bar"><span>${t(lab)}</span><i><b style="width:${Math.round(f*100)}%"></b></i><em class="mono">${Math.round(f*100)}</em></div>`;
+  return `<div class="rv">
+    <div class="rv-top"><div class="rv-score"><b class="disp">${v.score}</b><span>${t('Session score')}</span></div>
+      <div class="rv-bars">${bar('Sets done',v.comp)}${bar('Rest discipline',v.pace)}${bar('Flow between lifts',v.flow)}</div></div>
+    <div class="rv-stats"><div><b class="mono">${mmss(v.avg)}</b><span>${t('between sets')} · ${t('plan')} ${mmss(v.tgt)}</span></div>
+      <div><b class="mono">${mmss(v.longest.sec)}</b><span>${t('longest gap')} · ${t(ex[v.longest.n].n)}</span></div>
+      <div><b class="mono">${(v.ev.length/(v.dur/600)).toFixed(1)}</b><span>${t('sets per 10 min')}</span></div></div>
+    <h4>${t('Timeline')}</h4>${c.tl}<p class="rv-note">${t('Each mark is a set you ticked. Empty stretches are rest, set-up or moving between lifts.')}</p>
+    <h4>${t('Time between sets')}</h4>${c.gp}<p class="rv-note">${t('One bar per gap, in order. It includes the set itself. The white line is the plan for that lift; grey bars are changes of exercise.')}</p>
+    <h4>${t('Next time')}</h4><ul class="rv-tips">${reviewTips(v).map(tp=>'<li>'+tipText(tp,ex)+'</li>').join('')}</ul></div>`;
+}
+/* reopen a past session's review from the Plan tab */
+function showReview(k){
+  const d=new Date(k+'T12:00:00'), r=state.d[k]; if(!r) return;
+  const sn=sessionFor(d), v=sessionReview(r, sn.ex); if(!v) return;
+  let sh=$('summary'); if(!sh){ sh=document.createElement('div'); sh.id='summary'; document.body.appendChild(sh); }
+  sh.innerHTML=`<div class="sm-card"><h2 class="disp">${SESSION_LABEL(sn.key)} · ${d.toLocaleDateString(LOCALE(),{day:'numeric',month:'short'})}</h2>${reviewHTML(v,sn.ex)}<button class="pl-go done" id="smDone">${t('Done')}</button></div>`;
+  sh.hidden=false; document.body.classList.add('summary-open');
+  $('smDone').onclick=()=>{ sh.hidden=true; document.body.classList.remove('summary-open'); };
+}
+function renderReviews(){
+  const host=$('reviews'); if(!host) return;
+  const rows=Object.keys(state.d).filter(k=>state.d[k].ev&&state.d[k].ev.length>1).sort().reverse().slice(0,8).map(k=>{
+    const d=new Date(k+'T12:00:00'), sn=sessionFor(d), v=sessionReview(state.d[k], sn.ex); return v?{k,d,sn,v}:null; }).filter(Boolean);
+  if(!rows.length){ host.innerHTML='<p class="rv-empty">'+t('Start the session clock and tick each set as you finish it. Your first review appears here.')+'</p>'; return; }
+  host.innerHTML=rows.map(o=>`<button class="rvrow" data-k="${o.k}"><span class="hd"><span class="t">${SESSION_LABEL(o.sn.key)} · ${o.d.toLocaleDateString(LOCALE(),{weekday:'short',day:'numeric',month:'short'})}</span>
+    <span class="s">${Math.round(o.v.dur/60)} min · ${o.v.done}/${o.v.total} · ${mmss(o.v.avg)} ${t('between sets')}</span></span>
+    <span class="sc"><i><b style="width:${o.v.score}%"></b></i><em class="mono">${o.v.score}</em></span></button>`).join('');
+  host.querySelectorAll('.rvrow').forEach(b=>{ b.onclick=()=>showReview(b.dataset.k); });
+}
 function previousSameSession(k, key){
   const kI=dayIndex(new Date(k+'T12:00:00'));
   for(let i=kI-1;i>=0;i--){ const d=addDays(START,i), rr=state.d[ymd(d)];
@@ -2511,6 +2629,7 @@ function finishWorkout(){
     </div>
     ${prs.length? '<div class="sm-prs">'+prs.map(n=>'<span>'+t(n)+' · '+state.pb[n].w+' kg</span>').join('')+'</div>':''}
     <p class="sm-line">${t(now.sets>=total ? 'Banked. Protein, water, bed by 23:00 — that is where this session actually gets built.' : (now.sets/total>0.7 ? 'Most of it done. Log what is missing or leave it — the next session matters more than this one.' : 'Short session logged. It still counts. Back on schedule next time.'))}</p>
+    ${(()=>{ const v=sessionReview(r,ex); return v?reviewHTML(v,ex):'<p class="rv-empty">'+t('Start the session clock and tick each set as you finish it. Your first review appears here.')+'</p>'; })()}
     <button class="pl-go done" id="smDone">${t('Done')}</button>
   </div>`;
   sh.hidden=false; document.body.classList.add('summary-open');
