@@ -1065,5 +1065,5 @@ body.player-open #neonRail{display:none}
 
 /* v31: food icons under each meal title */
 .food-ic{display:flex;gap:8px;margin:7px 0 5px}
-.food-ic svg{width:24px;height:24px;fill:none;stroke:var(--bone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
-.row.meal.done .food-ic svg{opacity:.35}
+.food-ic svg{width:26px;height:26px;fill:var(--fc,none);fill-opacity:.16;stroke:var(--fc,var(--bone));stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.row.meal.done .food-ic svg{opacity:.4;filter:saturate(.4)}

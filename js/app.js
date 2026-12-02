@@ -458,6 +458,15 @@ const FOOD_ICON={
   mushroom:'<path d="M4 12a8 7 0 0116 0z"/><path d="M10 12v5a2 2 0 004 0v-5"/>',
   tomato:'<circle cx="12" cy="13.5" r="6.3"/><path d="M12 7.2c-1-1.2-2.6-1.2-3.6-.500M12 7.2c1-1.2 2.6-1.2 3.6-.500M12 7.2V4.5"/>'
 };
+/* one colour per kind of food, so a plate reads at a glance: warm reds for meat, blue for fish,
+   yellow for egg, amber for carbs, green for vegetables, purple and pink for fruit, pale blue for dairy */
+const FOOD_COL={
+  chicken:'#FF9B7A', steak:'#FF7468', fish:'#6EC4FF', egg:'#FFD666', tofu:'#EADFC8', pod:'#8FE08A',
+  rice:'#F4C27A', onigiri:'#F4C27A', ricecake:'#F4C27A', bread:'#E9A85C', oats:'#E9B872', potato:'#D9A066', noodles:'#F0B45E',
+  leaf:'#6FDB8C', avocado:'#A6D96A', mushroom:'#D8B99A', tomato:'#FF6B5E',
+  banana:'#FFE35C', apple:'#FF7A90', berries:'#B79CFF',
+  cup:'#A9D8FF', shaker:'#C9A8FF', nuts:'#D99A5B', soup:'#FFA94D', coffee:'#C99A6B', bar:'#E6C07A', free:'#FF2A3C'
+};
 const FOOD_KEY=[
   ['free',/^free meal/], ['bar',/protein bar/], ['oats',/oats|granola|pancake/], ['egg',/eggs?\b|omelette/], ['chicken',/chicken|turkey/], ['steak',/beef|pork/],
   ['fish',/salmon|\bcod\b|tuna|mackerel|white fish|sashimi/], ['onigiri',/onigiri/], ['ricecake',/rice cakes?/], ['rice',/\brice\b(?! cake)|quinoa/], ['potato',/potato/],
@@ -470,7 +479,7 @@ function foodKeys(line){
   FOOD_KEY.forEach(([k,re])=>{ const m=re.exec(s); if(m) hit.push([m.index,k]); });
   return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1]).filter((k,i,a)=>a.indexOf(k)===i).slice(0,4);
 }
-const foodIcons = line => { const ks=foodKeys(line); return ks.length ? `<span class="food-ic" aria-hidden="true">${ks.map(k=>`<svg viewBox="0 0 24 24" data-f="${k}">${FOOD_ICON[k]}</svg>`).join('')}</span>` : ''; };
+const foodIcons = line => { const ks=foodKeys(line); return ks.length ? `<span class="food-ic" aria-hidden="true">${ks.map(k=>`<svg viewBox="0 0 24 24" data-f="${k}" style="--fc:${FOOD_COL[k]||'#F2EFE8'}">${FOOD_ICON[k]}</svg>`).join('')}</span>` : ''; };
 
 function mealsFor(d){
   const dow=d.getDay(), train=sessionFor(d).key!=='rest';
@@ -2383,7 +2392,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 31 · 2 Dec 2026';
+  ver.textContent='Version 32 · 2 Dec 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{

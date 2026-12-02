@@ -676,6 +676,8 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('every meal on all 90 days gets at least one icon', bare.length === 0, bare.join(' | '));
     const bad = C.w.eval("FOOD_KEY.map(k=>k[0]).filter(k=>!FOOD_ICON[k])");
     check('every keyword points at a drawn icon', bad.length === 0, bad.join(','));
+    const nocol = C.w.eval("Object.keys(FOOD_ICON).filter(k=>!/^#[0-9A-F]{6}$/i.test(FOOD_COL[k]||''))");
+    check('every food icon has its own colour', nocol.length === 0, nocol.join(','));
     check('icons follow the order on the plate', C.w.eval("foodKeys('180 g chicken breast, 150 g rice, peppers, kimchi').join()") === 'chicken,rice,leaf', C.w.eval("foodKeys('180 g chicken breast, 150 g rice, peppers, kimchi').join()"));
     check('lookalike words do not mislead', C.w.eval("foodKeys('Apple + 3 rice cakes with honey').join()") === 'apple,ricecake' && C.w.eval("foodKeys('Salad chicken (110 g) + banana').join()") === 'chicken,banana' && C.w.eval("foodKeys('180 g tuna steak or sashimi, 150 g rice, edamame, greens').join()") === 'fish,rice,pod,leaf');
     C.w.eval("showTab('food')"); await sleep(150);
