@@ -425,6 +425,53 @@ const RS=[ /* rest snacks: mid-morning / mid-afternoon / evening */
   [['2 boiled eggs, or 150 g edamame',160,14],['150 g cottage cheese + 10 g almonds',180,21],['Protein bar: under 180 kcal, 15 g protein or more',170,15]],
   [['Casein or whey in water',130,25],['150 g cottage cheese with cinnamon',140,20],['200 g Greek yogurt with cinnamon',130,20]]];
 const TRAIN_POS={2:0,4:1,6:2}, REST_POS={0:0,1:1,3:2,5:3};
+/* ===================== food icons =====================
+   Small line icons for what is on the plate. FOOD_ICON is drawn on a 24 grid in the same stroke as the
+   tab icons; FOOD_KEY maps words in the English meal line (the key, never the translation) to an icon.
+   foodIcons(line) returns up to four, in the order the foods are written. */
+const FOOD_ICON={
+  free:'<circle cx="12" cy="12" r="4.5"/><path d="M4.5 5v14M3 5v3a1.5 1.5 0 003 0V5M20 5v14M20 5c-1.6 1-2.2 3-2.2 6H20"/>',
+  oats:'<path d="M3 11h18a9 9 0 01-18 0z"/><circle cx="8.5" cy="7.5" r=".600"/><circle cx="12" cy="6.2" r=".600"/><circle cx="15.5" cy="7.5" r=".600"/>',
+  egg:'<path d="M12 3c3.5 0 6 5 6 9.5a6 6 0 01-12 0C6 8 8.5 3 12 3z"/>',
+  chicken:'<path d="M14.5 3.5a5.5 5.5 0 013.9 9.4c-2.1 2.1-5.2 2.1-7.3.400l-1.4-1.4c-1.7-2.1-1.7-5.2.400-7.3a5.5 5.5 0 014.4-1.1z"/><path d="M10.4 12.6L7.3 15.7"/><path d="M7.3 15.7a1.6 1.6 0 11-1.5 2.5 1.6 1.6 0 11-1-2.5 1.6 1.6 0 012.5-1z"/>',
+  steak:'<path d="M4.5 9.5C4.5 6 8 4 12.5 4S20 6.5 20 10.5 16.5 20 12 20 4.5 15 4.5 9.5z"/><circle cx="10" cy="10" r="1.7"/>',
+  fish:'<path d="M2.5 12C5.5 8 9 6.5 12.5 6.5S18 9 19 12c-1 3-3 5.5-6.5 5.5S5.5 16 2.5 12z"/><path d="M19 12l3-3v6z"/><circle cx="7.5" cy="11.3" r=".600"/>',
+  rice:'<path d="M3 12h18a9 9 0 01-18 0z"/><path d="M6 12a6 5 0 0112 0"/>',
+  onigiri:'<path d="M12 4c1.5 0 2.5 1 3.5 3l3 5.5c1.5 3-.500 6.5-4 6.5h-5c-3.5 0-5.5-3.5-4-6.5l3-5.5c1-2 2-3 3.5-3z"/><path d="M9.5 19v-4h5v4"/>',
+  ricecake:'<ellipse cx="12" cy="8.5" rx="7" ry="3"/><path d="M5 8.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  potato:'<path d="M7.5 5.5c3-2 8-1 10 2.5s1.5 8-2.5 10-9 .500-10-3.5 0-7.5 2.5-9z"/><circle cx="10" cy="10" r=".600"/><circle cx="14" cy="12.5" r=".600"/><circle cx="10.5" cy="15" r=".600"/>',
+  leaf:'<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19l9-9"/>',
+  bread:'<path d="M5 9a3 3 0 013-3h8a3 3 0 013 3c0 1-.500 2-1 2.5V18H6v-6.5C5.5 11 5 10 5 9z"/>',
+  cup:'<path d="M6 8.5h12L16.5 20h-9z"/><path d="M5 8.5h14M9 5.5h6"/>',
+  shaker:'<path d="M8 8.5h8L15 20H9z"/><path d="M7 8.5v-2h10v2M10 6.5v-2h4v2M9.5 13.5h5"/>',
+  banana:'<path d="M5 5.5c1 7 6 11 14 11.5-2 2.2-5 3-8 2C6 17.5 4 12 5 5.5z"/>',
+  apple:'<path d="M12 8c-2-2-6-1-6 4 0 4 3 8 6 7 3 1 6-3 6-7 0-5-4-6-6-4z"/><path d="M12 8c0-2 1-3.2 2.5-4"/>',
+  berries:'<circle cx="8" cy="14.5" r="3.4"/><circle cx="15.7" cy="15" r="3.4"/><circle cx="12" cy="8" r="3.4"/>',
+  nuts:'<path d="M12 4c4 3 5.2 8 3.2 12-1.2 2.2-5.2 2.2-6.4 0C6.8 12 8 7 12 4z"/><path d="M12 8.5v7"/>',
+  avocado:'<path d="M12 3c2 0 3 2 3.5 4.5C16 10 18 12 18 15a6 6 0 01-12 0c0-3 2-5 2.5-7.5C9 5 10 3 12 3z"/><circle cx="12" cy="14.5" r="2.4"/>',
+  pod:'<path d="M3.5 15.5C6 8 12 5 20.5 5.5 19 13 13 18.5 3.5 15.5z"/><circle cx="9" cy="13.2" r="1.1"/><circle cx="12.5" cy="10.7" r="1.1"/><circle cx="16" cy="8.5" r="1.1"/>',
+  tofu:'<path d="M4 9l8-4 8 4v7l-8 4-8-4z"/><path d="M4 9l8 4 8-4M12 13v7"/>',
+  noodles:'<path d="M3 12h18a9 9 0 01-18 0z"/><path d="M13.5 12L18.5 3M16.5 12l4.5-7.5"/>',
+  soup:'<path d="M3 12h18a9 9 0 01-18 0z"/><path d="M8 8.5c0-1.2 1.2-1.2 1.2-2.5M12 8.5c0-1.2 1.2-1.2 1.2-2.5M16 8.5c0-1.2 1.2-1.2 1.2-2.5"/>',
+  coffee:'<path d="M5 9.5h11v4.5a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M16 10.5h1.5a2.4 2.4 0 010 4.8H16M8.5 6.5c0-1.2 1.2-1.2 1.2-2.5M12 6.5c0-1.2 1.2-1.2 1.2-2.5"/>',
+  bar:'<rect x="3" y="8.5" width="18" height="7" rx="1.5"/><path d="M8.5 8.5v7M13.5 8.5v7"/>',
+  mushroom:'<path d="M4 12a8 7 0 0116 0z"/><path d="M10 12v5a2 2 0 004 0v-5"/>',
+  tomato:'<circle cx="12" cy="13.5" r="6.3"/><path d="M12 7.2c-1-1.2-2.6-1.2-3.6-.500M12 7.2c1-1.2 2.6-1.2 3.6-.500M12 7.2V4.5"/>'
+};
+const FOOD_KEY=[
+  ['free',/^free meal/], ['bar',/protein bar/], ['oats',/oats|granola|pancake/], ['egg',/eggs?\b|omelette/], ['chicken',/chicken|turkey/], ['steak',/beef|pork/],
+  ['fish',/salmon|\bcod\b|tuna|mackerel|white fish|sashimi/], ['onigiri',/onigiri/], ['ricecake',/rice cakes?/], ['rice',/\brice\b(?! cake)|quinoa/], ['potato',/potato/],
+  ['leaf',/spinach|salad(?! chicken)|cabbage|greens|broccoli|vegetables|asparagus|cauliflower|kimchi|cucumber|peppers?\b/], ['bread',/toast|wholegrain/], ['cup',/yogurt|cottage cheese/],
+  ['shaker',/whey|casein|smoothie/], ['banana',/banana/], ['apple',/apple|orange|mandarin/], ['berries',/berries/], ['nuts',/almonds?|walnuts?|peanut/], ['avocado',/avocado/],
+  ['pod',/edamame|chickpeas|lentils|bean sprouts/], ['tofu',/tofu/], ['noodles',/soba|noodles/], ['soup',/miso|hot pot/], ['coffee',/coffee/], ['mushroom',/mushroom/], ['tomato',/tomato/]
+];
+function foodKeys(line){
+  const s=String(line||'').toLowerCase(), hit=[];
+  FOOD_KEY.forEach(([k,re])=>{ const m=re.exec(s); if(m) hit.push([m.index,k]); });
+  return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1]).filter((k,i,a)=>a.indexOf(k)===i).slice(0,4);
+}
+const foodIcons = line => { const ks=foodKeys(line); return ks.length ? `<span class="food-ic" aria-hidden="true">${ks.map(k=>`<svg viewBox="0 0 24 24" data-f="${k}">${FOOD_ICON[k]}</svg>`).join('')}</span>` : ''; };
+
 function mealsFor(d){
   const dow=d.getDay(), train=sessionFor(d).key!=='rest';
   const i=Math.max(0,dayIndex(d)), wk=Math.floor(i/7);
@@ -1644,7 +1691,7 @@ function renderDay(){
     const el=document.createElement('div');
     el.className='row meal'+(r.meals[n]?' done':'');
     el.innerHTML=`<input type="checkbox" class="cb" ${r.meals[n]?'checked':''} aria-label="${m[1]} logged">
-      <span class="txt"><span class="t"><span class="clock mono">${m[0]}</span>${t(m[1])}</span><span class="s">${portion(t(m[2]),m[5])}</span><span class="mac">${m[3]} kcal · ${m[4]} ${t('g protein')}</span></span>
+      <span class="txt"><span class="t"><span class="clock mono">${m[0]}</span>${t(m[1])}</span>${foodIcons(m[2])}<span class="s">${portion(t(m[2]),m[5])}</span><span class="mac">${m[3]} kcal · ${m[4]} ${t('g protein')}</span></span>
       <button class="act logb${r.meals[n]?' on':''}">${t(r.meals[n]?'Logged':'Log')}</button>`;
     const toggle=()=>{ r.meals[n]=!r.meals[n]; save(); renderAll(); };
     el.querySelector('input').onchange=e=>{ r.meals[n]=e.target.checked; save(); renderAll(); };
@@ -2336,7 +2383,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 30 · 1 Dec 2026';
+  ver.textContent='Version 31 · 2 Dec 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{

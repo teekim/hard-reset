@@ -1,6 +1,6 @@
 /* Offline shell: the page and its icons are cached on first visit, so the app
    opens on the train with no signal. Fonts are cached as they arrive. */
-const CACHE = 'hardreset-shell-v30';
+const CACHE = 'hardreset-shell-v31';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));

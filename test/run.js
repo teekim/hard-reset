@@ -668,5 +668,23 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('the women plan never shows the owner in warm-ups', C.w.eval("warmPhoto('Arm circles')") === '' && !/194806|194807|194808|19481/.test(C.d.getElementById('warm').innerHTML));
     check('no script errors', C.errs.length === 0, C.errs.join(' | '));
   }
+  console.log('\nv31: food icons');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 19], seed }); await sleep(1500);
+    const bare = C.w.eval("(()=>{const out=[];for(let i=0;i<90;i++){const d=addDays(new Date(2026,10,30),i);mealsFor(d).forEach(m=>{ if(!foodKeys(m[2]).length) out.push(m[2]); });}return [...new Set(out)];})()");
+    check('every meal on all 90 days gets at least one icon', bare.length === 0, bare.join(' | '));
+    const bad = C.w.eval("FOOD_KEY.map(k=>k[0]).filter(k=>!FOOD_ICON[k])");
+    check('every keyword points at a drawn icon', bad.length === 0, bad.join(','));
+    check('icons follow the order on the plate', C.w.eval("foodKeys('180 g chicken breast, 150 g rice, peppers, kimchi').join()") === 'chicken,rice,leaf', C.w.eval("foodKeys('180 g chicken breast, 150 g rice, peppers, kimchi').join()"));
+    check('lookalike words do not mislead', C.w.eval("foodKeys('Apple + 3 rice cakes with honey').join()") === 'apple,ricecake' && C.w.eval("foodKeys('Salad chicken (110 g) + banana').join()") === 'chicken,banana' && C.w.eval("foodKeys('180 g tuna steak or sashimi, 150 g rice, edamame, greens').join()") === 'fish,rice,pod,leaf');
+    C.w.eval("showTab('food')"); await sleep(150);
+    const rows = [...C.d.querySelectorAll('#food .row.meal')];
+    check('each meal row on the Food tab shows its icons', rows.length >= 5 && rows.every(r => r.querySelectorAll('.food-ic svg').length >= 1), rows.map(r => r.querySelectorAll('.food-ic svg').length).join(','));
+    const J = boot({ now: [2026, 12, 1, 19], seed: { ...seed, opt: { start: '2026-11-30', lang: 'ja' } } }); await sleep(1500);
+    J.w.eval("showTab('food')"); await sleep(150);
+    check('icons are the same in Japanese', J.d.querySelectorAll('#food .food-ic svg').length === C.d.querySelectorAll('#food .food-ic svg').length && J.errs.length === 0);
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
   done();
 })();
