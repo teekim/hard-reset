@@ -456,28 +456,33 @@ const FOOD_ICON={
   coffee:'<path d="M5 9.5h11v4.5a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M16 10.5h1.5a2.4 2.4 0 010 4.8H16M8.5 6.5c0-1.2 1.2-1.2 1.2-2.5M12 6.5c0-1.2 1.2-1.2 1.2-2.5"/>',
   bar:'<rect x="3" y="8.5" width="18" height="7" rx="1.5"/><path d="M8.5 8.5v7M13.5 8.5v7"/>',
   mushroom:'<path d="M4 12a8 7 0 0116 0z"/><path d="M10 12v5a2 2 0 004 0v-5"/>',
+  pork:'<path d="M7 5.500c3.500-2.500 8.500-1.500 10.500 2s1 7.500-2.500 9.500c-1.800 1-3.500.800-4.800 2l-1.700 1.700a1.700 1.700 0 01-2.700-2c.800-1.500-.300-2.800-1.300-4.700C3 11 4 7.500 7 5.500z"/><path d="M9.500 9c1.800-1 4-.500 5 1.500"/>',
+  orange:'<circle cx="12" cy="13.500" r="6.500"/><path d="M12 7c.400-1.700 1.800-2.800 3.600-2.800 0 1.700-1.500 2.800-3.600 2.800z"/><circle cx="12" cy="15.500" r=".600"/>',
+  mandarin:'<ellipse cx="12" cy="14" rx="7.200" ry="5.500"/><path d="M12 8.500v11M8.300 9.500c-1.200 3-1.200 6 0 9M15.700 9.500c1.200 3 1.200 6 0 9M12 8.500c0-1.600.800-2.700 2.200-3.300"/>',
+  lemon:'<path d="M3.500 12C5 8 8 6 12 6s7 2 8.500 6C19 16 16 18 12 18s-7-2-8.500-6z"/><path d="M2.500 12h1M20.500 12h1M9 10.500c.800-.800 1.800-1.200 3-1.200"/>',
+  strawberry:'<path d="M12 8c3.600 0 6.200 1.500 6.200 4.600 0 3.400-3.600 7.400-6.200 7.400s-6.200-4-6.200-7.400C5.800 9.500 8.400 8 12 8z"/><path d="M8.800 6.300L12 8l3.200-1.700M12 8V4.800"/><circle cx="10" cy="12" r=".550"/><circle cx="14" cy="12" r=".550"/><circle cx="12" cy="15.200" r=".550"/>',
   tomato:'<circle cx="12" cy="13.5" r="6.3"/><path d="M12 7.2c-1-1.2-2.6-1.2-3.6-.500M12 7.2c1-1.2 2.6-1.2 3.6-.500M12 7.2V4.5"/>'
 };
 /* one colour per kind of food, so a plate reads at a glance: warm reds for meat, blue for fish,
    yellow for egg, amber for carbs, green for vegetables, purple and pink for fruit, pale blue for dairy */
 const FOOD_COL={
-  chicken:'#FF9B7A', steak:'#FF7468', fish:'#6EC4FF', egg:'#FFD666', tofu:'#EADFC8', pod:'#8FE08A',
+  chicken:'#FF9B7A', steak:'#FF6257', pork:'#FF9EC0', fish:'#6EC4FF', egg:'#FFD666', tofu:'#EADFC8', pod:'#8FE08A',
   rice:'#F4C27A', onigiri:'#F4C27A', ricecake:'#F4C27A', bread:'#E9A85C', oats:'#E9B872', potato:'#D9A066', noodles:'#F0B45E',
   leaf:'#6FDB8C', avocado:'#A6D96A', mushroom:'#D8B99A', tomato:'#FF6B5E',
-  banana:'#FFE35C', apple:'#FF7A90', berries:'#B79CFF',
+  banana:'#FFE35C', apple:'#FF7A90', berries:'#8FA8FF', strawberry:'#FF5C7A', orange:'#FF9838', mandarin:'#FFB648', lemon:'#F6F04A',
   cup:'#A9D8FF', shaker:'#C9A8FF', nuts:'#D99A5B', soup:'#FFA94D', coffee:'#C99A6B', bar:'#E6C07A', free:'#FF2A3C'
 };
 const FOOD_KEY=[
-  ['free',/^free meal/], ['bar',/protein bar/], ['oats',/oats|granola|pancake/], ['egg',/eggs?\b|omelette/], ['chicken',/chicken|turkey/], ['steak',/beef|pork/],
+  ['free',/^free meal/], ['bar',/protein bar/], ['oats',/oats|granola|pancake/], ['egg',/eggs?\b|omelette/], ['chicken',/chicken|turkey/], ['steak',/beef/], ['pork',/pork/],
   ['fish',/salmon|\bcod\b|tuna|mackerel|white fish|sashimi/], ['onigiri',/onigiri/], ['ricecake',/rice cakes?/], ['rice',/\brice\b(?! cake)|quinoa/], ['potato',/potato/],
   ['leaf',/spinach|salad(?! chicken)|cabbage|greens|broccoli|vegetables|asparagus|cauliflower|kimchi|cucumber|peppers?\b/], ['bread',/toast|wholegrain/], ['cup',/yogurt|cottage cheese/],
-  ['shaker',/whey|casein|smoothie/], ['banana',/banana/], ['apple',/apple|orange|mandarin/], ['berries',/berries/], ['nuts',/almonds?|walnuts?|peanut/], ['avocado',/avocado/],
+  ['shaker',/whey|casein|smoothie/], ['banana',/banana/], ['apple',/apple/], ['orange',/orange/], ['mandarin',/mandarin/], ['lemon',/lemon/], ['berries',/blueberries/], ['strawberry',/(?<!blue)berries/], ['nuts',/almonds?|walnuts?|peanut/], ['avocado',/avocado/],
   ['pod',/edamame|chickpeas|lentils|bean sprouts/], ['tofu',/tofu/], ['noodles',/soba|noodles/], ['soup',/miso|hot pot/], ['coffee',/coffee/], ['mushroom',/mushroom/], ['tomato',/tomato/]
 ];
 function foodKeys(line){
   const s=String(line||'').toLowerCase(), hit=[];
   FOOD_KEY.forEach(([k,re])=>{ const m=re.exec(s); if(m) hit.push([m.index,k]); });
-  return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1]).filter((k,i,a)=>a.indexOf(k)===i).slice(0,4);
+  return hit.sort((a,b)=>a[0]-b[0]).map(h=>h[1]).filter((k,i,a)=>a.indexOf(k)===i).slice(0,5);
 }
 const foodIcons = line => { const ks=foodKeys(line); return ks.length ? `<span class="food-ic" aria-hidden="true">${ks.map(k=>`<svg viewBox="0 0 24 24" data-f="${k}" style="--fc:${FOOD_COL[k]||'#F2EFE8'}">${FOOD_ICON[k]}</svg>`).join('')}</span>` : ''; };
 
@@ -2392,7 +2397,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 32 · 2 Dec 2026';
+  ver.textContent='Version 33 · 2 Dec 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
