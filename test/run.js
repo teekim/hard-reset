@@ -763,5 +763,20 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     check('food extras are translated', !/Shopping list|Chicken breast|Swap\b|Skipping the gym|Greek yogurt/.test(tx) && L.errs.length === 0, tx.slice(0, 160));
     check('no script errors', A.errs.length + B.errs.length + C.errs.length + W.errs.length === 0, A.errs.concat(B.errs, C.errs, W.errs).join(' | '));
   }
+  console.log('\nv36: clip sized to its own shape');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30' }, savedAt: 1 };
+    const C = boot({ now: [2026, 12, 1, 20], seed }); await sleep(1500);
+    C.click(C.d.getElementById('startCta')); await sleep(300);
+    const v = C.d.querySelector('#player video.pl-video'), hero = v.parentNode;
+    check('the photo shows until the clip has a size', !hero.classList.contains('vidready'));
+    Object.defineProperty(v, 'videoWidth', { value: 1248 }); Object.defineProperty(v, 'videoHeight', { value: 1664 });
+    let HH = 300; Object.defineProperty(hero, 'clientWidth', { value: 358 }); Object.defineProperty(hero, 'clientHeight', { get: () => HH });
+    v.dispatchEvent(new C.w.Event('loadedmetadata'));
+    check('a 3:4 clip in a 358×300 space gets 225×300, nothing cropped', v.style.width === '225px' && v.style.height === '300px' && hero.classList.contains('vidready'), v.style.width + ' × ' + v.style.height);
+    HH = 900; C.w.fitVideo(v);
+    check('a tall space is limited by the width instead', v.style.width === '358px' && v.style.height === '477px', v.style.width + ' × ' + v.style.height);
+    check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
   done();
 })();

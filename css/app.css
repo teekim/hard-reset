@@ -1133,3 +1133,11 @@ body.player-open #neonRail{display:none}
   #player .pl-plan{font-size:19px;margin-top:4px}
   #player .pl-target{font-size:19px;margin:4px 0 2px}
 }
+
+/* v36: the clip is sized in pixels by fitVideo(); until then the photo shows */
+#player .pl-hero{position:relative}
+#player .pl-hero.hasvid img.pl-photo{display:block}
+#player .pl-hero.hasvid.vidready img.pl-photo{display:none}
+#player .pl-hero.hasvid:not(.vidready) video.pl-video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#player .pl-hero video.pl-video{max-width:none;max-height:none;aspect-ratio:auto;object-fit:fill;flex:none}
+video.lib-photo{aspect-ratio:3/4;object-fit:contain}

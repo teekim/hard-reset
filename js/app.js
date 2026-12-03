@@ -2632,7 +2632,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 35 · 4 Dec 2026';
+  ver.textContent='Version 36 · 4 Dec 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -3071,6 +3071,17 @@ function paintMusic(){
 }
 function closeQueue(){ const q=$('plQueue'); if(q) q.remove(); }
 function closePlayer(){ clearInterval(plClockT); playerOpen=false; document.body.classList.remove('player-open'); const p=$('player'); if(p) p.hidden=true; }
+/* iPhone Safari does not honour object-fit on video reliably, so the clip gets an exact pixel box in its own
+   shape, as large as the space the player leaves for it. The photo shows until the clip has a size. */
+function fitVideo(vd){
+  const hero=vd && vd.parentNode; if(!hero || !vd.videoWidth || !vd.videoHeight) return;
+  const W=hero.clientWidth, H=hero.clientHeight, ar=vd.videoWidth/vd.videoHeight;
+  if(!W || !H) return;
+  let h=H, w=h*ar; if(w>W){ w=W; h=w/ar; }
+  vd.style.width=Math.floor(w)+'px'; vd.style.height=Math.floor(h)+'px';
+  hero.classList.add('vidready');
+}
+window.addEventListener('resize',()=>{ const vd=document.querySelector('#player video.pl-video'); if(vd) fitVideo(vd); });
 function renderPlayer(){
   let p=$('player');
   if(!p){ p=document.createElement('div'); p.id='player'; document.body.appendChild(p); }
@@ -3134,7 +3145,7 @@ function renderPlayer(){
   if(plSlide){ const bd=p.querySelector('.pl-body'); if(bd) bd.classList.add(plSlide>0?'in-r':'in-l'); plSlide=0; }
   if(!p.dataset.sw){ p.dataset.sw='1'; bindPlayerSwipe(p); }
   { const im=p.querySelector('img.pl-photo'); if(im) im.onclick=()=>openPhoto(im.src,im.alt);
-    const vd=p.querySelector('video.pl-video'); if(vd){ vd.addEventListener('loadedmetadata',()=>{ if(vd.videoWidth&&vd.videoHeight) vd.style.aspectRatio=vd.videoWidth+' / '+vd.videoHeight; }); vd.onclick=()=>{ if(vd.paused){ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); } else vd.pause(); }; try{ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} } }
+    const vd=p.querySelector('video.pl-video'); if(vd){ vd.addEventListener('loadedmetadata',()=>fitVideo(vd)); if(vd.readyState>=1) fitVideo(vd); vd.onclick=()=>{ if(vd.paused){ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); } else vd.pause(); }; try{ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} } }
   { const cue=p.querySelector('.pl-cue'); if(cue){ cue.tabIndex=0; cue.setAttribute('role','button'); cue.setAttribute('aria-expanded','false');
       const flip=()=>{ const o=cue.classList.toggle('open'); cue.setAttribute('aria-expanded',String(o)); }; cue.onclick=flip; cue.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); flip(); } }; } }
   clearInterval(plClockT);

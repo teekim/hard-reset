@@ -93,7 +93,7 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 - `touch-action:manipulation` is set app-wide to stop iOS double-tap zoom — do not remove it.
 - Radii: `--r` 12px cards, `--r-sm` 9px controls, `--r-xs` 7px small, 999px chips. No hard corners anywhere.
 - The exercise list is collapsed except the next exercise to do (`.row.ex.next`). Row head: photo thumbnail (`thumb()`, tap = open the player there), name, target, technique chips, progress bar; swipe right ticks the next set, left unticks the last. The day-swipe ignores `.exhead` for that reason.
-- The player fits one screen: `.pl-body` is a flex column and `.pl-hero` takes whatever height is left, with the photo or clip in `object-fit:contain` (clips set their own aspect ratio on load, so nothing is cropped). The cue shows two lines and opens on tap (`.pl-cue.open`). Check 390×844 and 375×667 after any change to the player.
+- The player fits one screen: `.pl-body` is a flex column and `.pl-hero` takes whatever height is left, with the photo in `object-fit:contain`. The clip is sized in exact pixels by `fitVideo()` from its own width and height (iPhone Safari ignores object-fit on video and cropped the head); the photo shows until the clip has a size (`.vidready`). The cue shows two lines and opens on tap (`.pl-cue.open`). Check 390×844 and 375×667 after any change to the player.
 - Exercise rows are three visual rows: head (name + target + primary muscle), set pips with the planned kg under each, log row. Muscle chips are hidden in rows (`.row.ex .muscles{display:none}`) and only shown in the player.
 
 ## Known gaps / next ideas (in priority order)
