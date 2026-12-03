@@ -491,19 +491,229 @@ function foodKeys(line){
 }
 const foodIcons = line => { const ks=foodKeys(line); return ks.length ? `<span class="food-ic" aria-hidden="true">${ks.map(k=>`<svg viewBox="0 0 24 24" data-f="${k}" style="--fc:${FOOD_COL[k]||'#F2EFE8'}">${FOOD_ICON[k]}</svg>`).join('')}</span>` : ''; };
 
-function mealsFor(d){
-  const dow=d.getDay(), train=sessionFor(d).key!=='rest';
-  const i=Math.max(0,dayIndex(d)), wk=Math.floor(i/7);
-  let rows;
-  if(train){
-    const j=wk*3+(TRAIN_POS[dow]!==undefined?TRAIN_POS[dow]:dow%3);
-    rows=[TB[j%TB.length], TS[0][j%3], TL[j%TL.length], TS[1][(j+1)%3], TD[j%TD.length], TS[2][(j+2)%3]];
-  }else{
-    const j=wk*4+(REST_POS[dow]!==undefined?REST_POS[dow]:dow%4);
-    rows=[RB[j%RB.length], RS[0][j%3], RL[j%RL.length], RS[1][(j+1)%3], dow===0?FREE_MEAL:RD[j%RD.length], RS[2][(j+2)%3]];
+/* ===================== food: rest-day switch, swaps, shopping list =====================
+   Food follows the session, with two exceptions on a lifting day:
+   - nothing logged and no session started by 21:00 (or any later day): food drops to rest-day amounts;
+   - r.food pins it by hand: 'rest' (skipping the gym) or 'train' (training late).
+   r.swap = { 't2':3, 'r0':1 } picks another option from the same slot's pool ('t'/'r' = training/rest menu,
+   then the slot number). Pools hold meals of near-equal calories, so a swap never moves the day's total much. */
+const T3=(en,es,ja)=>{ if(!(en in I18N.es)) I18N.es[en]=es; if(!(en in I18N.ja)) I18N.ja[en]=ja; return en; };
+const liftedOn = r => !!(r && Object.values(r.sets||{}).some(v=>v.some(Boolean)));
+function foodAuto(d){
+  if(sessionFor(d).key==='rest') return false;
+  const r=state.d[ymd(d)];
+  if(liftedOn(r) || (r && r.gym && r.gym.start)) return false;
+  const cut=new Date(d); cut.setHours(21,0,0,0);
+  return new Date()>=cut;
+}
+function foodIsTrain(d){
+  if(sessionFor(d).key==='rest') return false;
+  const f=(state.d[ymd(d)]||{}).food;
+  if(f==='rest') return false;
+  if(f==='train') return true;
+  return !foodAuto(d);
+}
+const mealPools = (train, dow) => train ? [TB,TS[0],TL,TS[1],TD,TS[2]] : [RB,RS[0],RL,RS[1], dow===0?[FREE_MEAL]:RD, RS[2]];
+
+/* --- shopping list: the next 7 days of meals, added up --- */
+const SHOP_CAT=[
+  ['meat', T3('Meat and fish','Carne y pescado','肉・魚'), 'chicken'],
+  ['dairy',T3('Eggs and dairy','Huevos y lácteos','卵・乳製品'), 'egg'],
+  ['carb', T3('Rice, bread and grains','Arroz, pan y cereales','米・パン・穀物'), 'rice'],
+  ['veg',  T3('Vegetables','Verduras','野菜'), 'leaf'],
+  ['fruit',T3('Fruit','Fruta','果物'), 'apple'],
+  ['other',T3('Pantry and extras','Despensa y extras','調味料・その他'), 'nuts']
+];
+/* [regex on the meal text, name, category, how it is counted: g = weight, pc = pieces, use = portions] */
+const SHOP=[
+  [/salmon flakes/, T3('Salmon flakes','Salmón en copos','鮭フレーク'),'meat','g'],
+  [/smoked salmon/, T3('Smoked salmon','Salmón ahumado','スモークサーモン'),'meat','g'],
+  [/smoked chicken/,T3('Smoked chicken breast','Pechuga de pollo ahumada','スモークチキン'),'meat','g'],
+  [/salad chicken/, T3('Salad chicken','Pollo de ensalada (konbini)','サラダチキン'),'meat','g'],
+  [/chicken thigh/, T3('Chicken thigh','Muslo de pollo','鶏もも肉'),'meat','g'],
+  [/ground chicken|meatballs|turkey/, T3('Chicken or turkey mince','Carne picada de pollo o pavo','鶏ひき肉'),'meat','g'],
+  [/chicken/,       T3('Chicken breast','Pechuga de pollo','鶏むね肉'),'meat','g'],
+  [/beef/,          T3('Lean beef','Ternera magra','牛赤身肉'),'meat','g'],
+  [/pork/,          T3('Pork loin or tenderloin','Lomo o solomillo de cerdo','豚ロース・ヒレ'),'meat','g'],
+  [/mackerel/,      T3('Mackerel','Caballa','サバ'),'meat','g'],
+  [/salmon/,        T3('Salmon','Salmón','鮭'),'meat','g'],
+  [/\bcod\b|white fish/, T3('White fish (cod)','Pescado blanco (bacalao)','白身魚（タラ）'),'meat','g'],
+  [/tins? tuna/,    T3('Tinned tuna','Atún en lata','ツナ缶'),'meat','pc'],
+  [/tuna/,          T3('Tuna steak or sashimi','Atún fresco o sashimi','マグロ（刺身）'),'meat','g'],
+  [/eggs?\b|omelette|whites/, T3('Eggs','Huevos','卵'),'dairy','pc'],
+  [/greek yogurt/,  T3('Greek yogurt','Yogur griego','ギリシャヨーグルト'),'dairy','g'],
+  [/cottage cheese/,T3('Cottage cheese','Requesón','カッテージチーズ'),'dairy','g'],
+  [/milk/,          T3('Milk','Leche','牛乳'),'dairy','ml'],
+  [/whey|casein/,   T3('Whey or casein (scoops)','Proteína en polvo (cacitos)','プロテイン（杯）'),'dairy','pc'],
+  [/tofu/,          T3('Firm tofu','Tofu firme','木綿豆腐'),'dairy','g'],
+  [/rice cakes?/,   T3('Rice cakes','Tortitas de arroz','ライスケーキ'),'carb','pc'],
+  [/onigiri/,       T3('Onigiri','Onigiri','おにぎり'),'carb','pc'],
+  [/\brice\b/,      T3('Rice (cooked)','Arroz (cocido)','ごはん'),'carb','g'],
+  [/quinoa/,        T3('Quinoa (cooked)','Quinoa (cocida)','キヌア（炊いたもの）'),'carb','g'],
+  [/soba/,          T3('Soba (cooked)','Soba (cocida)','そば（ゆでたもの）'),'carb','g'],
+  [/sweet potato/,  T3('Sweet potato','Boniato','さつまいも'),'carb','g'],
+  [/potato/,        T3('Potatoes','Patatas','じゃがいも'),'carb','g'],
+  [/oats/,          T3('Oats','Avena','オートミール'),'carb','g'],
+  [/granola/,       T3('Granola','Granola','グラノーラ'),'carb','g'],
+  [/wholegrain|toast/, T3('Wholegrain bread (slices)','Pan integral (rebanadas)','全粒粉パン（枚）'),'carb','pc'],
+  [/spinach/,       T3('Spinach','Espinacas','ほうれん草'),'veg','use'],
+  [/salad\b(?! chicken)|greens/, T3('Salad leaves','Hojas de ensalada','サラダ用の葉物'),'veg','use'],
+  [/vegetables/,    T3('Mixed vegetables','Verduras variadas','野菜ミックス'),'veg','use'],
+  [/broccoli/,      T3('Broccoli','Brócoli','ブロッコリー'),'veg','use'],
+  [/cauliflower/,   T3('Cauliflower','Coliflor','カリフラワー'),'veg','use'],
+  [/peppers?\b/,    T3('Peppers','Pimientos','パプリカ'),'veg','use'],
+  [/cucumber/,      T3('Cucumber','Pepino','きゅうり'),'veg','use'],
+  [/cabbage/,       T3('Cabbage','Col','キャベツ'),'veg','use'],
+  [/bean sprouts/,  T3('Bean sprouts','Brotes de soja','もやし'),'veg','use'],
+  [/courgette/,     T3('Courgette','Calabacín','ズッキーニ'),'veg','use'],
+  [/asparagus/,     T3('Asparagus','Espárragos','アスパラガス'),'veg','use'],
+  [/mushrooms?/,    T3('Mushrooms','Champiñones','きのこ'),'veg','use'],
+  [/carrots?/,      T3('Carrots','Zanahorias','にんじん'),'veg','use'],
+  [/onion/,         T3('Onion','Cebolla','玉ねぎ'),'veg','use'],
+  [/tomato(?! sauce)/, T3('Tomatoes','Tomates','トマト'),'veg','use'],
+  [/edamame/,       T3('Edamame','Edamame','枝豆'),'veg','g'],
+  [/chickpeas/,     T3('Chickpeas','Garbanzos','ひよこ豆'),'veg','g'],
+  [/lentils/,       T3('Lentils','Lentejas','レンズ豆'),'veg','g'],
+  [/kimchi/,        T3('Kimchi','Kimchi','キムチ'),'veg','use'],
+  [/banana/,        T3('Bananas','Plátanos','バナナ'),'fruit','pc'],
+  [/apple/,         T3('Apples','Manzanas','りんご'),'fruit','pc'],
+  [/orange/,        T3('Oranges','Naranjas','オレンジ'),'fruit','pc'],
+  [/mandarin/,      T3('Mandarins','Mandarinas','みかん'),'fruit','pc'],
+  [/lemon/,         T3('Lemons','Limones','レモン'),'fruit','pc'],
+  [/avocado/,       T3('Avocados','Aguacates','アボカド'),'fruit','pc'],
+  [/blueberries/,   T3('Blueberries','Arándanos','ブルーベリー'),'fruit','use'],
+  [/berries/,       T3('Berries','Frutos rojos','ベリー類'),'fruit','use'],
+  [/walnuts/,       T3('Walnuts','Nueces','くるみ'),'other','g'],
+  [/almonds/,       T3('Almonds','Almendras','アーモンド'),'other','g'],
+  [/peanut butter/, T3('Peanut butter','Crema de cacahuete','ピーナッツバター'),'other','g'],
+  [/protein bar/,   T3('Protein bars','Barritas de proteína','プロテインバー'),'other','pc'],
+  [/miso/,          T3('Miso','Miso','味噌'),'other','use'],
+  [/tomato sauce/,  T3('Tomato sauce','Salsa de tomate','トマトソース'),'other','use'],
+  [/ponzu/,         T3('Ponzu','Ponzu','ポン酢'),'other','use'],
+  [/\bsoy\b/,       T3('Soy sauce','Salsa de soja','しょうゆ'),'other','use'],
+  [/ginger/,        T3('Ginger','Jengibre','しょうが'),'other','use'],
+  [/sesame/,        T3('Sesame','Sésamo','ごま'),'other','use'],
+  [/olive oil/,     T3('Olive oil','Aceite de oliva','オリーブオイル'),'other','use'],
+  [/honey/,         T3('Honey','Miel','はちみつ'),'other','use'],
+  [/\bjam\b/,       T3('Jam','Mermelada','ジャム'),'other','use'],
+  [/cinnamon/,      T3('Cinnamon','Canela','シナモン'),'other','use'],
+  [/coffee/,        T3('Coffee','Café','コーヒー'),'other','use']
+];
+/* one meal line → [[item index, amount, unit]] where unit is g, ml or pc ('use' items count one per meal) */
+function shopParse(line){
+  let s=String(line||'').toLowerCase();
+  if(/^free meal/.test(s)) return [];
+  s=s.split(' — ')[0].replace(/^(rice bowl|protein pancakes|smoothie|tofu scramble|chicken hot pot):\s/,'').replace(/\((?![^)]*\d)[^)]*\)/g,' ');   /* notes, "Rice bowl:", (fat trimmed) */
+  s=s.replace(/(\S+(?: \S+)?) or [^,+]*/g,'$1');                                      /* "mackerel or salmon" → the first */
+  const out=[];
+  s.split(/,|\s\+\s/).forEach(part=>{
+    const p=part.trim(); if(!p) return;
+    const hits=[];
+    SHOP.forEach((it,ix)=>{ const m=it[0].exec(p); if(m && !hits.some(h=>m.index<h.end && m.index+m[0].length>h.at)) hits.push({ix,at:m.index,end:m.index+m[0].length}); });
+    hits.sort((a,b)=>a.at-b.at);
+    const qs=[...p.matchAll(/(\d+(?:\.\d+)?|½)(?:-|\s?)(g|ml)?\b/g)].map(m=>({at:m.index,v:m[1]==='½'?0.5:parseFloat(m[1]),u:m[2]||'pc'}));
+    let used=-1;
+    hits.forEach((h,hi)=>{
+      const kind=SHOP[h.ix][3], next=hits[hi+1]?hits[hi+1].at:1e9;
+      const before=qs.filter(x=>x.at>used && x.at<h.at), after=qs.filter(x=>x.at>=h.end && x.at<next && x.u!=='pc');
+      /* weights may sit before or after the name ("Leftover chicken 180 g"); a count only ever comes before it */
+      const q = (kind==='g'||kind==='ml') ? (before.filter(x=>x.u!=='pc').pop() || after[0] || before.pop() || null) : (before.pop() || null);
+      if(q && q.at<h.at) used=q.at;
+      if(kind==='use') out.push([h.ix,1,'use']);
+      else if(q && (q.u==='g'||q.u==='ml')) out.push([h.ix,q.v,q.u]);
+      else if(kind==='pc') out.push([h.ix,q?q.v:1,'pc']);
+      else if(q) out.push([h.ix,q.v,'pc']);
+      else out.push([h.ix,1,'use']);
+    });
+  });
+  return out;
+}
+function shopList(from, days){
+  const tot={};
+  for(let n=0;n<days;n++){
+    const d=addDays(from,n);
+    mealsFor(d).forEach(m=>{ shopParse(m[2]).forEach(([ix,v,u])=>{
+      const it=(tot[ix]=tot[ix]||{g:0,ml:0,pc:0,use:0});
+      it[u]+= (u==='g'||u==='ml') ? v*(m[5]||1) : v;
+    }); });
   }
+  return tot;
+}
+const shopAmt = a => {
+  const parts=[];
+  if(a.g) parts.push(a.g>=1000 ? (Math.round(a.g/100)/10)+' kg' : Math.round(a.g/10)*10+' g');
+  if(a.ml) parts.push(a.ml>=1000 ? (Math.round(a.ml/100)/10)+' L' : Math.round(a.ml/10)*10+' ml');
+  if(a.pc) parts.push('× '+(Math.round(a.pc*2)/2));
+  if(a.use) parts.push(a.use+' '+t(a.use===1?'meal':'meals'));
+  return parts.join(' + ');
+};
+T3('meal','comida','食'); T3('meals','comidas','食');
+T3('Shopping list','Lista de la compra','買い物リスト'); T3('next 7 days','próximos 7 días','今後7日間');
+T3('Everything on the menu from today to','Todo lo del menú desde hoy hasta el','今日から次の日までの献立すべて：');
+T3('Ticks are kept on this phone only.','Las marcas se guardan solo en este teléfono.','チェックはこの端末にのみ保存されます。');
+T3('Swap','Cambiar','入れ替え'); T3('Swap this meal for another with the same calories','Cambiar esta comida por otra con las mismas calorías','同じカロリーの別メニューに入れ替える');
+T3('Rest-day food today','Hoy comida de día de descanso','今日は休養日の食事');
+T3('No session logged by 21:00, so food is on rest-day amounts.','No hay sesión registrada a las 21:00, así que la comida pasa a cantidades de día de descanso.','21時までにセッションの記録がないため、食事を休養日の量に切り替えました。');
+T3('Training late','Entreno tarde','遅れてトレーニング');
+T3('Skipping the gym today? Switch to rest-day food.','¿Hoy no vas al gimnasio? Cambia a comida de día de descanso.','今日はジムを休む？休養日の食事に切り替える。');
+T3('Switch','Cambiar','切り替え');
+T3('Food set to rest-day amounts for today.','Comida en cantidades de día de descanso para hoy.','今日は休養日の量に設定済み。');
+T3('Back to training food','Volver a comida de entreno','トレーニング日の食事に戻す');
+T3('Training food kept for tonight.','Se mantiene la comida de entreno esta noche.','今夜はトレーニング日の食事のまま。');
+T3('Undo','Deshacer','元に戻す');
+
+function renderFoodMode(host, d, r){
+  if(sessionFor(d).key==='rest') return;
+  const auto=foodAuto(d), f=r.food;
+  let msg, btn, act;
+  if(f==='rest'){ msg='Food set to rest-day amounts for today.'; btn='Back to training food'; act=()=>{ delete r.food; }; }
+  else if(f==='train' && auto){ msg='Training food kept for tonight.'; btn='Undo'; act=()=>{ delete r.food; }; }
+  else if(auto){ msg='No session logged by 21:00, so food is on rest-day amounts.'; btn='Training late'; act=()=>{ r.food='train'; }; }
+  else if(ymd(d)===ymd(new Date())){ msg='Skipping the gym today? Switch to rest-day food.'; btn='Switch'; act=()=>{ r.food='rest'; }; }
+  else return;
+  const el=document.createElement('div'); el.className='row fmode'+(auto||f==='rest'?' on':'');
+  el.innerHTML=`<span class="txt"><span class="s">${t(msg)}</span></span><button class="act">${t(btn)}</button>`;
+  el.querySelector('button').onclick=()=>{ act(); save(); renderAll(); };
+  host.appendChild(el);
+}
+let shopOpen=false;
+function renderShop(){
+  const host=$('shop'); if(!host) return;
+  const from=new Date(); from.setHours(12,0,0,0);
+  const to=addDays(from,6), key='hr-shop-'+ymd(from);
+  let ticks={}; try{ ticks=JSON.parse(localStorage.getItem(key)||'{}')||{}; }catch(e){ ticks={}; }
+  const tot=shopList(from,7);
+  const ids=Object.keys(tot).map(Number);
+  const done=ids.filter(i=>ticks[i]).length;
+  const day=d=> LANG==='ja' ? (d.getMonth()+1)+'月'+d.getDate()+'日' : d.getDate()+' '+d.toLocaleDateString(LANG==='es'?'es-ES':'en-GB',{month:'short'});
+  host.innerHTML=`<button class="warm-tog shop-tog" id="shopTog" aria-expanded="${shopOpen}" aria-controls="shopBody"><h3 class="disp">${t('Shopping list')}</h3><span class="meta">${t('next 7 days')} · ${done} / ${ids.length}</span><span class="chev" aria-hidden="true"></span></button>
+    <div class="card shop-body" id="shopBody" ${shopOpen?'':'hidden'}>
+      <p class="hint shop-hint">${t('Everything on the menu from today to')} ${day(to)}. ${t('Ticks are kept on this phone only.')}</p>
+      ${SHOP_CAT.map(([c,label,ic])=>{
+        const rows=ids.filter(i=>SHOP[i][2]===c).sort((a,b)=>a-b);
+        if(!rows.length) return '';
+        return `<div class="shop-cat" style="--fc:${FOOD_COL[ic]}"><div class="shop-h"><svg viewBox="0 0 24 24" aria-hidden="true">${FOOD_ICON[ic]}</svg>${t(label)}</div>`+
+          rows.map(i=>`<label class="shop-it${ticks[i]?' done':''}"><input type="checkbox" class="cb" data-i="${i}" ${ticks[i]?'checked':''}><span class="nm">${t(SHOP[i][1])}</span><span class="am mono">${shopAmt(tot[i])}</span></label>`).join('')+'</div>';
+      }).join('')}
+    </div>`;
+  $('shopTog').onclick=()=>{ shopOpen=!shopOpen; renderShop(); };
+  host.querySelectorAll('.shop-it input').forEach(cb=>{ cb.onchange=()=>{
+    if(cb.checked) ticks[cb.dataset.i]=1; else delete ticks[cb.dataset.i];
+    try{ localStorage.setItem(key, JSON.stringify(ticks)); }catch(e){}
+    renderShop(); }; });
+}
+
+function mealsFor(d){
+  const dow=d.getDay(), train=foodIsTrain(d);
+  const i=Math.max(0,dayIndex(d)), wk=Math.floor(i/7);
+  const j = train ? wk*3+(TRAIN_POS[dow]!==undefined?TRAIN_POS[dow]:dow%3) : wk*4+(REST_POS[dow]!==undefined?REST_POS[dow]:dow%4);
+  const base=[j,j,j,j+1,j,j+2], pools=mealPools(train,dow), sw=(state.d[ymd(d)]||{}).swap||{}, tag=train?'t':'r';
   const tm = train ? SLOT_T : SLOT_R, T=targets(), f=train?T.f:T.fr;
-  return rows.map((m,x)=>[tm[x], (train&&x===3)?'Pre-workout':NAMES[x], m[0], f===1?m[1]:Math.round(m[1]*f/5)*5, f===1?m[2]:Math.round(m[2]*f), f]);
+  return pools.map((P,x)=>{
+    const v = sw[tag+x]!=null ? sw[tag+x] : base[x], ii=((v%P.length)+P.length)%P.length, m=P[ii];
+    /* [time, slot name, meal, kcal, protein, portion factor, option index, options in slot, swap key] */
+    return [tm[x], (train&&x===3)?'Pre-workout':NAMES[x], m[0], f===1?m[1]:Math.round(m[1]*f/5)*5, f===1?m[2]:Math.round(m[2]*f), f, ii, P.length, tag+x];
+  });
 }
 
 /* gym slot by weekday — evening beats the heat, early enough to protect sleep */
@@ -1218,6 +1428,7 @@ function renderPunch(){
   $('streak').textContent=streakDays()+' d';
 }
 
+const warmOpen={};   /* which warm-up rows the user opened or closed, this session only */
 function renderWarm(){
   const on=!!state.opt.warm;
   $('warmSw').checked=on;
@@ -1233,14 +1444,30 @@ function renderWarm(){
   $('warmMeta').textContent=wDone+' / '+list.length;
   tog.onclick=()=>{ state.opt.warmShut=!shut; save(); renderWarm(); };
   $('warm').innerHTML='';
+  /* like the exercise list: the next warm-up to do is open, the rest show as one line until tapped */
+  const firstOpen=list.findIndex((w,n)=>!r.warm[n]);
   list.forEach((w,n)=>{
-    const [nm,sub,secs]=w, done=!!r.warm[n];
+    const [nm,sub,secs]=w, done=!!r.warm[n], ok=k+':'+n, ph=warmPhoto(nm);
+    const open = warmOpen[ok]!==undefined ? warmOpen[ok] : n===firstOpen;
     const el=document.createElement('div');
-    el.className='row'+(done?' done':'');
-    el.innerHTML=`<input type="checkbox" class="cb" ${done?'checked':''}>
-      <span class="warm-ph${warmPhoto(nm)?'':' nophoto'}">${warmPhoto(nm)?`<img class="warm-img" src="${warmPhoto(nm)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nophoto');this.remove()">`:''}${picto(nm,'sm')}</span>
-      <span class="txt"><span class="t">${t(nm)}</span><span class="s">${t(sub)}</span><span class="acts"></span></span>`;
-    el.querySelector('input').onchange=e=>{ r.warm[n]=e.target.checked; save(); renderAll(); };
+    el.className='row warm-row'+(done?' done':'')+(open?'':' shut');
+    el.innerHTML=`<input type="checkbox" class="cb" ${done?'checked':''} aria-label="${t(nm)}">
+      <span class="txt">
+        <button class="exhead warm-head" aria-expanded="${open}">
+          <span class="warm-ph${ph?'':' nophoto'}">${ph?`<img class="warm-img" src="${ph}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nophoto');this.remove()">`:''}${picto(nm,'sm')}</span>
+          <span class="hd"><span class="t">${t(nm)}</span>${secs?`<span class="s mono">${fmt(secs)}</span>`:''}</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <span class="exbody">
+          ${ph?`<img class="warm-big" src="${ph}" alt="${t(nm)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+          <span class="s warm-how">${t(sub)}</span>
+          <span class="acts"></span>
+        </span>
+      </span>`;
+    el.querySelector('input').onchange=e=>{ r.warm[n]=e.target.checked; if(e.target.checked) warmOpen[ok]=false; save(); renderAll(); };
+    const head=el.querySelector('.warm-head');
+    head.onclick=()=>{ const nowOpen=el.classList.contains('shut'); warmOpen[ok]=nowOpen; el.classList.toggle('shut',!nowOpen); head.setAttribute('aria-expanded',String(nowOpen)); };
+    { const big=el.querySelector('.warm-big'); if(big) big.onclick=()=>openPhoto(big.src,big.alt); }
     if(secs){
       const b=document.createElement('button');
       b.className='act'; b.textContent=t('Start')+' '+fmt(secs);
@@ -1692,37 +1919,40 @@ function renderDay(){
     t('Training days')+' '+(targets().train+adj).toLocaleString()+' kcal · '+t('rest days')+' '+(targets().rest+adj).toLocaleString()+' kcal. '+nums(t('Protein stays 175 g.')), 'warn');
 
   /* food */
-  const TG=targets();
-  const kc=isF() ? [(isTrain?TG.train:TG.rest).toLocaleString()+' kcal', TG.p+' g P'] : (isTrain?KCAL.train:KCAL.rest).slice();
-  if(adj) kc[0]=((isTrain?TG.train:TG.rest)+adj).toLocaleString()+' kcal';
+  const TG=targets(), fTrain=foodIsTrain(sel);
+  const kc=isF() ? [(fTrain?TG.train:TG.rest).toLocaleString()+' kcal', TG.p+' g P'] : (fTrain?KCAL.train:KCAL.rest).slice();
+  if(adj) kc[0]=((fTrain?TG.train:TG.rest)+adj).toLocaleString()+' kcal';
   $('m3').textContent=kc.join(' · ');
   $('m3').title='No natto or neba-neba foods anywhere in this plan.';
   $('food').innerHTML='';
   const todayMeals=mealsFor(sel);
   if(!Array.isArray(r.meals) || r.meals.length<todayMeals.length) r.meals=(r.meals||[]).concat(Array(todayMeals.length-(r.meals||[]).length).fill(false));
-  const targetK = (isTrain ? TG.train : TG.rest)+adj, targetP = TG.p;
+  const targetK = (fTrain ? TG.train : TG.rest)+adj, targetP = TG.p;
   const gotK = todayMeals.reduce((a,m,n)=>a+(r.meals[n]?m[3]:0),0), gotP = todayMeals.reduce((a,m,n)=>a+(r.meals[n]?m[4]:0),0);
   const sc=document.createElement('div'); sc.className='fscore';
   sc.innerHTML=`<div class="fs-row"><span>${t('Calories')}</span><b>${gotK.toLocaleString()}</b><span class="of">/ ${targetK.toLocaleString()}</span></div><div class="track"><i style="width:${Math.min(100,gotK/targetK*100)}%"></i></div>
     <div class="fs-row"><span>${t('Protein')}</span><b>${gotP} g</b><span class="of">/ ${targetP} g</span></div><div class="track"><i class="p" style="width:${Math.min(100,gotP/targetP*100)}%"></i></div>`;
   $('food').appendChild(sc);
+  renderFoodMode($('food'), sel, r);
   todayMeals.forEach((m,n)=>{
     const el=document.createElement('div');
-    el.className='row meal'+(r.meals[n]?' done':'');
+    el.className='row meal'+(r.meals[n]?' done':''); el.dataset.n=n;
     el.innerHTML=`<input type="checkbox" class="cb" ${r.meals[n]?'checked':''} aria-label="${m[1]} logged">
       <span class="txt"><span class="t"><span class="clock mono">${m[0]}</span>${t(m[1])}</span>${foodIcons(m[2])}<span class="s">${portion(t(m[2]),m[5])}</span><span class="mac">${m[3]} kcal · ${m[4]} ${t('g protein')}</span></span>
-      <button class="act logb${r.meals[n]?' on':''}">${t(r.meals[n]?'Logged':'Log')}</button>`;
+      <span class="mbtns">${m[7]>1&&!r.meals[n]?`<button class="act swapb" aria-label="${t('Swap this meal for another with the same calories')}" title="${t('Swap this meal for another with the same calories')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg>${t('Swap')}</button>`:''}<button class="act logb${r.meals[n]?' on':''}">${t(r.meals[n]?'Logged':'Log')}</button></span>`;
     const toggle=()=>{ r.meals[n]=!r.meals[n]; save(); renderAll(); };
     el.querySelector('input').onchange=e=>{ r.meals[n]=e.target.checked; save(); renderAll(); };
     el.querySelector('.logb').onclick=toggle;
+    { const sb=el.querySelector('.swapb'); if(sb) sb.onclick=()=>{ if(!r.swap) r.swap={}; r.swap[m[8]]=(m[6]+1)%m[7]; save(); renderAll(); }; }
     $('food').appendChild(el);
   });
   const gy=GYM[sel.getDay()] || (isTrain?['20:00','21:15']:null);
   if(gy){
     const el=document.createElement('div'); el.className='row';
     el.innerHTML=`<span class="txt"><span class="t"><span class="clock mono hot">${gy[0]}</span>${t('Gym')} — ${t(s.name)}</span><span class="s">${t('Finish by')} ${gy[1]}. ${t('Lights out')} ${BEDTIME[sel.getDay()]}.</span></span>`;
-    $('food').insertBefore(el, $('food').children[5]);
+    $('food').insertBefore(el, $('food').querySelector('.row.meal[data-n="4"]'));
   }
+  renderShop();
 
 
   /* weight */
@@ -2402,7 +2632,7 @@ document.querySelectorAll('.tm-pre button[data-s]').forEach(b=>{
   mw.innerHTML='<label for="spLink" data-t="Spotify playlist">'+t('Spotify playlist')+'</label><div class="ms-in"><input id="spLink" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button class="act" id="spSave" data-t="Save">'+t('Save')+'</button></div><p class="ms-note" id="spNote"></p>';
   $('footTools').parentNode.insertBefore(mw, $('footTools'));
   const ver=document.createElement('p'); ver.id='ver'; ver.style.cssText='text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0';
-  ver.textContent='Version 34 · 2 Dec 2026';
+  ver.textContent='Version 35 · 4 Dec 2026';
   $('footTools').parentNode.appendChild(ver);
 }
 $('spSave').onclick=()=>{
@@ -2883,7 +3113,7 @@ function renderPlayer(){
         <input id="plR" type="number" step="1" inputmode="numeric" placeholder="${last&&last.r?last.r:'reps'}" value="${cur.r??''}" aria-label="reps">
       </div>`:''}
       ${last? `<div class="pl-last">${t('Last time')} ${last.w} kg × ${last.r??'—'}${state.pb[e.n]?' · '+t('best')+' '+state.pb[e.n].w+' kg':''}</div>`:''}
-      <div class="pl-cue">${t(e.c)}${BUILDS[pictoKey(e.n)]?'<div class="pl-build">'+t(BUILDS[pictoKey(e.n)])+'</div>':''}</div>
+      <div class="pl-cue"><span class="cue-t">${t(e.c)}</span>${BUILDS[pictoKey(e.n)]?'<div class="pl-build">'+t(BUILDS[pictoKey(e.n)])+'</div>':''}</div>
     </div>
     <button class="pl-up" id="plUp" aria-haspopup="dialog">
       ${nextEx? picto(nextEx.n,'row') : '<span class="pl-flag" aria-hidden="true"></span>'}
@@ -2904,7 +3134,9 @@ function renderPlayer(){
   if(plSlide){ const bd=p.querySelector('.pl-body'); if(bd) bd.classList.add(plSlide>0?'in-r':'in-l'); plSlide=0; }
   if(!p.dataset.sw){ p.dataset.sw='1'; bindPlayerSwipe(p); }
   { const im=p.querySelector('img.pl-photo'); if(im) im.onclick=()=>openPhoto(im.src,im.alt);
-    const vd=p.querySelector('video.pl-video'); if(vd){ vd.onclick=()=>{ if(vd.paused){ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); } else vd.pause(); }; try{ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} } }
+    const vd=p.querySelector('video.pl-video'); if(vd){ vd.addEventListener('loadedmetadata',()=>{ if(vd.videoWidth&&vd.videoHeight) vd.style.aspectRatio=vd.videoWidth+' / '+vd.videoHeight; }); vd.onclick=()=>{ if(vd.paused){ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); } else vd.pause(); }; try{ const q=vd.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} } }
+  { const cue=p.querySelector('.pl-cue'); if(cue){ cue.tabIndex=0; cue.setAttribute('role','button'); cue.setAttribute('aria-expanded','false');
+      const flip=()=>{ const o=cue.classList.toggle('open'); cue.setAttribute('aria-expanded',String(o)); }; cue.onclick=flip; cue.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); flip(); } }; } }
   clearInterval(plClockT);
   /* the clock itself is driven by the app-wide session ticker */
   $('plPrev').onclick=()=>{ pIdx--; renderPlayer(); };

@@ -187,7 +187,7 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     const meals = F.d.querySelectorAll('#food .row.meal');
     check('six meal slots on a training day', meals.length === 6, meals.length);
     check('slots are timed around the 20:00 gym', meals[3].textContent.includes('18:15') && meals[4].textContent.includes('21:40'));
-    check('gym row sits between pre-workout and dinner', F.d.querySelector('#food .row:nth-child(6)')?.textContent.includes('Gym'), F.d.querySelector('#food .row:nth-child(6)')?.textContent.slice(0,40));
+    check('gym row sits between pre-workout and dinner', meals[4].previousElementSibling?.textContent.includes('Gym') && meals[3].nextElementSibling === meals[4].previousElementSibling, meals[4].previousElementSibling?.textContent.slice(0,40));
     check('score starts at zero', F.d.querySelector('#food .fs-row b').textContent === '0');
     F.click(meals[0].querySelector('.logb')); await sleep(200);
     const b = F.d.querySelector('#food .row.meal .logb');
@@ -365,7 +365,7 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
   {
     const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-26' }, savedAt: 1 };
     const M = boot({ now: [2026, 11, 27, 20], seed }); await sleep(1500);
-    const days = M.w.eval(`(()=>{ const o=[]; for(let i=0;i<90;i++){ const d=addDays(START,i), m=mealsFor(d); o.push({dow:d.getDay(), train:sessionFor(d).key!=='rest', k:m.reduce((a,x)=>a+x[3],0), p:m.reduce((a,x)=>a+x[4],0), sig:m.map(x=>x[2]).join('|')}); } return o; })()`);
+    const days = M.w.eval(`(()=>{ const o=[]; for(let i=0;i<90;i++){ const d=addDays(START,i), m=mealsFor(d); o.push({dow:d.getDay(), train:foodIsTrain(d), k:m.reduce((a,x)=>a+x[3],0), p:m.reduce((a,x)=>a+x[4],0), sig:m.map(x=>x[2]).join('|')}); } return o; })()`);
     check('every one of the 90 days has its own menu', new Set(days.map(d => d.sig)).size === 90, new Set(days.map(d => d.sig)).size);
     const off = days.filter(d => d.dow !== 0 && Math.abs(d.k - (d.train ? 2450 : 2050)) > 175);
     check('every day lands within 175 kcal of its target (Sunday free meal aside)', off.length === 0, JSON.stringify(off.slice(0, 2)));
@@ -691,6 +691,77 @@ const { boot, sleep, SETTLE, check, done } = require('./harness');
     J.w.eval("showTab('food')"); await sleep(150);
     check('icons are the same in Japanese', J.d.querySelectorAll('#food .food-ic svg').length === C.d.querySelectorAll('#food .food-ic svg').length && J.errs.length === 0);
     check('no script errors', C.errs.length === 0, C.errs.join(' | '));
+  }
+  console.log('\nv35: food mode, swaps, shopping list, warm-ups, player');
+  {
+    const seed = { d: {}, w: {}, bf: {}, pb: {}, last: {}, hist: {}, opt: { start: '2026-11-30', warm: true }, savedAt: 1 };
+    /* Tuesday 1 Dec is a Push day */
+    const A = boot({ now: [2026, 12, 1, 18], seed }); await sleep(1500);
+    const saved = () => JSON.parse(A.db['hardreset-v4']);
+    check('before 21:00 a lifting day keeps training food', A.w.eval('foodIsTrain(sel)') === true && /2,450/.test(A.d.getElementById('m3').textContent));
+    A.w.eval("showTab('food')"); await sleep(100);
+    const fm = A.d.querySelector('#food .row.fmode');
+    check('Food offers a switch for a skipped gym day', !!fm && /Skipping the gym/.test(fm.textContent), fm && fm.textContent);
+    A.click(fm.querySelector('button')); await sleep(SETTLE);
+    check('the switch moves food to rest-day amounts and keeps the session', saved().d['2026-12-01'].food === 'rest' && /2,050/.test(A.d.getElementById('m3').textContent) && A.w.eval("sessionFor(sel).key") === 'push');
+    check('a skipped day still counts as missed for the make-up logic', A.w.eval("isLifting(sel)") === true);
+    A.click(A.d.querySelector('#food .row.fmode button')); await sleep(SETTLE);
+    check('and switches back', saved().d['2026-12-01'].food === undefined && A.w.eval('foodIsTrain(sel)') === true);
+
+    const B = boot({ now: [2026, 12, 1, 21, 30], seed }); await sleep(1500);
+    check('at 21:30 with nothing logged food drops to rest-day by itself', B.w.eval('foodIsTrain(sel)') === false && /2,050/.test(B.d.getElementById('m3').textContent));
+    B.w.eval("showTab('food')"); await sleep(100);
+    B.click(B.d.querySelector('#food .row.fmode button')); await sleep(SETTLE);
+    check('Training late keeps training food', B.w.eval('foodIsTrain(sel)') === true && JSON.parse(B.db['hardreset-v4']).d['2026-12-01'].food === 'train');
+    const C = boot({ now: [2026, 12, 1, 21, 30], seed: { ...seed, d: { '2026-12-01': { daily: [], sets: { 0: [true] }, meals: [], warm: {}, load: {}, open: {} } } } }); await sleep(1500);
+    check('a session with sets logged keeps training food', C.w.eval('foodIsTrain(sel)') === true);
+
+    const before = A.w.eval('mealsFor(sel)');
+    A.click(A.d.querySelector('#food .row.meal[data-n="2"] .swapb')); await sleep(SETTLE);
+    const after = A.w.eval('mealsFor(sel)');
+    check('Swap changes that meal only', after[2][2] !== before[2][2] && after[0][2] === before[0][2] && after[4][2] === before[4][2] && saved().d['2026-12-01'].swap.t2 === (before[2][6] + 1) % before[2][7]);
+    check('a swap stays within 60 kcal of the original', Math.abs(after[2][3] - before[2][3]) <= 60, before[2][3] + ' → ' + after[2][3]);
+    const cyc = A.w.eval("(()=>{ const pools=[TB,TS[0],TL,TS[1],TD,TS[2],RB,RS[0],RL,RS[1],RD,RS[2]]; return pools.map(P=>Math.max(...P.map(m=>m[1]))-Math.min(...P.map(m=>m[1]))); })()");
+    check('every slot pool is within 120 kcal top to bottom', cyc.every(x => x <= 120), cyc.join(','));
+    A.click(A.d.querySelector('#food .row.meal[data-n="0"] .logb')); await sleep(SETTLE);
+    check('a logged meal cannot be swapped', !A.d.querySelector('#food .row.meal[data-n="0"] .swapb'));
+
+    const P = A.w.eval("JSON.stringify(shopParse('2 packs salad chicken (220 g), 150 g edamame, cucumber + tomato'))");
+    const nm = A.w.eval("JSON.stringify(shopParse('2 packs salad chicken (220 g), 150 g edamame, cucumber + tomato').map(x=>[SHOP[x[0]][1],x[1],x[2]]))");
+    check('shopping parser reads weights after the name', nm === JSON.stringify([['Salad chicken', 220, 'g'], ['Edamame', 150, 'g'], ['Cucumber', 1, 'use'], ['Tomatoes', 1, 'use']]), nm);
+    const n2 = A.w.eval("JSON.stringify(shopParse('3 eggs + 2 whites, 1 slice wholegrain toast, ½ avocado').map(x=>[SHOP[x[0]][1],x[1],x[2]]))");
+    check('shopping parser counts eggs, slices and halves', n2 === JSON.stringify([['Eggs', 3, 'pc'], ['Eggs', 2, 'pc'], ['Wholegrain bread (slices)', 1, 'pc'], ['Avocados', 0.5, 'pc']]), n2);
+    const n3 = A.w.eval("JSON.stringify(shopParse('180 g grilled mackerel or salmon, spinach, 80 g rice').map(x=>[SHOP[x[0]][1],x[1],x[2]]))");
+    check('alternatives take the first option', n3 === JSON.stringify([['Mackerel', 180, 'g'], ['Spinach', 1, 'use'], ['Rice (cooked)', 80, 'g']]), n3);
+    const empty = A.w.eval("[...TB,...TL,...TD,...TS.flat(),...RB,...RL,...RD,...RS.flat()].filter(m=>!shopParse(m[0]).length).map(m=>m[0])");
+    check('every meal adds something to the list', empty.length === 0, empty.join(' | '));
+    const tot = A.w.eval("JSON.stringify(shopList(new Date(2026,11,1,12),7))");
+    check('a week of shopping has no broken numbers', !/null|NaN/.test(tot) && Object.keys(JSON.parse(tot)).length > 20, tot.slice(0, 120));
+    check('shopping list starts folded', !!A.d.getElementById('shopTog') && A.d.getElementById('shopBody').hidden);
+    A.click(A.d.getElementById('shopTog')); await sleep(50);
+    const items = A.d.querySelectorAll('#shopBody .shop-it');
+    check('it opens grouped by kind of food', !A.d.getElementById('shopBody').hidden && items.length > 20 && A.d.querySelectorAll('#shopBody .shop-cat').length >= 5);
+    const it0 = items[0].querySelector('input'); it0.checked = true; it0.onchange(); await sleep(50);
+    check('ticking an item keeps it on this phone only', A.d.querySelector('#shopBody .shop-it.done') && /"\d+":1/.test(A.ls['hr-shop-2026-12-01'] || '') && saved().shop === undefined, A.ls['hr-shop-2026-12-01']);
+
+    A.w.eval("showTab('today')"); await sleep(100);
+    const wr = [...A.d.querySelectorAll('#warm .row.warm-row')];
+    check('only the first warm-up is open', wr.length > 3 && !wr[0].classList.contains('shut') && wr.slice(1).every(x => x.classList.contains('shut')));
+    A.click(wr[2].querySelector('.warm-head')); await sleep(30);
+    check('tapping a warm-up opens it with the how-to', !wr[2].classList.contains('shut') && wr[2].querySelector('.warm-how').textContent.length > 10 && wr[2].querySelector('.warm-head').getAttribute('aria-expanded') === 'true');
+    A.click(wr[2].querySelector('.warm-head')); await sleep(30);
+    check('and tapping again closes it', wr[2].classList.contains('shut'));
+    const W = boot({ now: [2026, 12, 1, 19], seed: { ...seed, opt: { start: '2026-11-30', sex: 'f', warm: true } } }); await sleep(1500);
+    W.w.eval("showTab('food')"); await sleep(50);
+    check('women: the list scales to her portions', W.w.eval("shopList(new Date(2026,11,1,12),7)[SHOP.findIndex(x=>x[1]==='Rice (cooked)')].g") < A.w.eval("shopList(new Date(2026,11,1,12),7)[SHOP.findIndex(x=>x[1]==='Rice (cooked)')].g"));
+    W.click(W.d.getElementById('startCta')); await sleep(200);
+    const cue = W.d.querySelector('#player .pl-cue');
+    check('player cue folds to two lines and opens on tap', !!cue && !cue.classList.contains('open') && (W.click(cue), cue.classList.contains('open')) && cue.getAttribute('aria-expanded') === 'true');
+    const L = boot({ now: [2026, 12, 1, 19], seed: { ...seed, opt: { start: '2026-11-30', lang: 'ja', warm: true } } }); await sleep(1500);
+    L.w.eval("showTab('food')"); await sleep(50); L.click(L.d.getElementById('shopTog')); await sleep(50);
+    const tx = L.d.getElementById('shop').textContent + L.d.getElementById('food').textContent;
+    check('food extras are translated', !/Shopping list|Chicken breast|Swap\b|Skipping the gym|Greek yogurt/.test(tx) && L.errs.length === 0, tx.slice(0, 160));
+    check('no script errors', A.errs.length + B.errs.length + C.errs.length + W.errs.length === 0, A.errs.concat(B.errs, C.errs, W.errs).join(' | '));
   }
   done();
 })();

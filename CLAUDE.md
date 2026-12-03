@@ -43,6 +43,7 @@ give it an icon, full-screen mode and offline shell.
 | dog training | Fifth tab (`data-tab="dog"`, `#dogRoot`, `renderDog()`), placed just before `renderAll`. A separate 90-day obedience plan for the owner's Shiba, Tequila, who already knows the basics: `DOG_DRILL` (12 cues), `DOG_WEEKS` (13 weeks × 3 drills with that week's goal), `DOG_HABITS` (walk, two short sessions), `DOG_RULES`. Own log in `state.dog={start,name,d:{[ymd]:[bool×5]}}`, written only through `dogWrite()` and only on a tick, so it never touches the lifting log; `resetAll()` keeps it and restore carries it. Today only, no day navigation. Strings are registered in all three languages where they are written (`D3(en,es,ja)`); `{dog}` is replaced by the name via `dogText()`. `#dogGo` starts a 5 min dock timer. `DOG_PHOTO` (drill key → file) holds one AI picture per drill, generated from two photos on Tequila's own Instagram (@uvxteki) and hotlinked like the others; `onerror` removes it. Recall advice keeps the long line on: do not write anything that suggests off-lead near roads |
 | scroll neon | `#neonRail` (end of app.js): a rail on the right edge that glows and throws sparks while the page scrolls. No pointer events, hidden in the player, off with reduced motion |
 | `WARM`, `DAILY`, `mealsFor()`, `GYM` | warm-ups; habits (sub-text may be a function of (isTrain, phase)); meals come from slot pools `TB/TL/TD/TS` (training) and `RB/RL/RD/RS` (rest), indexed by the day's position in the plan. Pool sizes are coprime, so all 90 days differ; keep new items within ~30 kcal of their slot so any combination scores the same. Sunday dinner is the free meal; gym 20:00 |
+| food mode, swaps, shopping | `foodIsTrain(d)` decides the menu and targets, not the session: a lifting day with no sets and no session started drops to rest-day food from 21:00 (`foodAuto`), and `r.food` ('rest'/'train') pins it by hand from the `.row.fmode` card on Food. The session itself is never changed, so a skipped day still counts as missed for make-ups. `mealPools(train,dow)` + `r.swap={'t2':3}` (t/r menu + slot → option index) power the Swap button; a logged meal cannot be swapped. `SHOP` (regex → item, category, g/ml/pc/use) and `shopParse(line)` read the English meal lines; `shopList(from,7)` adds up the next 7 days (portions scale for the women's plan) and `renderShop()` draws the folded list under Food. Ticks live in localStorage (`hr-shop-<ymd>`), not in state. A new meal line must parse to at least one item (a test walks every pool) |
 | food icons | `FOOD_ICON` (37 line icons; each fruit, each meat and the main vegetables have their own (leaf covers spinach, salad, greens, asparagus, courgette) on a 24 grid, same stroke as the tab icons) and `FOOD_KEY` (words in the English meal line → icon; match the key, never the translation). `FOOD_COL` colours each by kind of food (reds meat, blue fish, yellow egg, amber carbs, green vegetables, purple/pink fruit, pale blue dairy) as stroke plus a faint fill. `foodKeys(line)` returns up to five in the order written, `foodIcons(line)` draws them under the meal title on Food. A new meal must match at least one keyword (a test walks all 90 days); watch lookalikes: rice cakes, salad chicken, tuna steak |
 | `MCOL` | one colour per muscle group — rows (`--mg`), player chips, load bars, heatmap, today strip. Never reuse the session accents for this |
 | `LOADS`, `suggest()`, `verdict()` | per-exercise bodyweight ratios; double progression up/hold/deload; `easingIn()` 85% after a Return |
@@ -69,7 +70,7 @@ give it an icon, full-screen mode and offline shell.
 | frame | `heightCm()` (`state.opt.height`, default 186) + `renderFrame()` → BMI, lean mass, FFMI under the weigh-in inputs |
 | resets | session / day / all, `restartFromToday()` |
 
-State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},ev[],steps,override,randomEx}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,warmShut,voice,lang,nnShut,height,spotify,sex}, dog:{start,name,d}, savedAt }`
+State shape (`state`): `{ d:{[ymd]:{daily[],sets{},meals[],warm{},load{},open{},gym{},ev[],steps,override,randomEx,food,swap{}}}, w:{}, bf:{}, pb:{}, last:{}, hist:{}, opt:{start,warm,warmShut,voice,lang,nnShut,height,spotify,sex}, dog:{start,name,d}, savedAt }`
 
 ## Languages
 
@@ -83,7 +84,7 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 
 - Today / Plan / Body / Food tabs, plus Dog (its own plan, see dog training). Each tab has one bold element (session ring, 90 grid, weight chart); keep everything else quiet.
 - Timer + tab bar are fixed in `#dock`. Idle, the timer is one row (time, label, `#tmMore`, Start); presets, Voice and Reset show only with `#timer.open`. While the timer runs it is one row too: time, label, −15, +15, Pause. Do not add more.
-- Warm-up header: `#warmTog` (title, done count, chevron) folds the list via `state.opt.warmShut` and folds itself when every item is ticked; the `#warmSw` switch beside it turns warm-ups on or off. Keep both.
+- Warm-up header: `#warmTog` (title, done count, chevron) folds the list via `state.opt.warmShut` and folds itself when every item is ticked; the `#warmSw` switch beside it turns warm-ups on or off. Keep both. Each warm-up row (`.row.warm-row`) opens and closes like an exercise row: the first undone one is open, tapping `.warm-head` toggles it (in memory only, `warmOpen`), and the open row shows the big photo, the how-to and the Start button.
 - Today header carries the `#journey` strip (day N of 90, three phase segments). Library groups on Plan are folded `button.lib-g` + `.lib-set`.
 - Do not reintroduce tracked-out all-caps labels on small text; display caps are only for `.disp` headings.
 - Every exercise row is rendered inside `#work` and must keep its ids/classes (`.pip`, `.load input`, `.stp`, `.exhead`) — tests and the swipe guard depend on them.
@@ -92,11 +93,11 @@ scan idea in the tests: render with `opt.lang:'es'` and look for English.
 - `touch-action:manipulation` is set app-wide to stop iOS double-tap zoom — do not remove it.
 - Radii: `--r` 12px cards, `--r-sm` 9px controls, `--r-xs` 7px small, 999px chips. No hard corners anywhere.
 - The exercise list is collapsed except the next exercise to do (`.row.ex.next`). Row head: photo thumbnail (`thumb()`, tap = open the player there), name, target, technique chips, progress bar; swipe right ticks the next set, left unticks the last. The day-swipe ignores `.exhead` for that reason.
+- The player fits one screen: `.pl-body` is a flex column and `.pl-hero` takes whatever height is left, with the photo or clip in `object-fit:contain` (clips set their own aspect ratio on load, so nothing is cropped). The cue shows two lines and opens on tap (`.pl-cue.open`). Check 390×844 and 375×667 after any change to the player.
 - Exercise rows are three visual rows: head (name + target + primary muscle), set pips with the planned kg under each, log row. Muscle chips are hidden in rows (`.row.ex .muscles{display:none}`) and only shown in the player.
 
 ## Known gaps / next ideas (in priority order)
 
-- Meal swaps are in the Notion diet plan, not in the app.
 - Export log as CSV.
 - Native wrapper (Capacitor) if a store listing is ever wanted — the PWA is sufficient today.
 
